@@ -1,0 +1,14 @@
+{
+  "id": "tutorial",
+  "index": 0,
+  "name": { "en": "Training Grounds", "hi": "" },
+  "topic": "how-to-play",
+  "tilemap": "tutorial",
+  "musicKey": "music_placeholder",
+  "paletteId": "default",
+  "keyCount": 2,
+  "artifactId": null,
+  "quiz": { "count": 2, "passPct": 70 },
+  "enemies": [],
+  "modeOverrides": {}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "test-room",
+  "index": 0,
+  "name": { "en": "Training Room", "hi": "" },
+  "topic": "phishing-basics",
+  "tilemap": "test-room",
+  "musicKey": "music_placeholder",
+  "paletteId": "default",
+  "keyCount": 3,
+  "artifactId": null,
+  "quiz": { "count": 2, "passPct": 70 },
+  "enemies": [],
+  "modeOverrides": {}
+}

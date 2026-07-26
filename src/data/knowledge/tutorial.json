@@ -1,0 +1,24 @@
+{
+  "levelId": "tutorial",
+  "topic": "how-to-play",
+  "keys": [
+    {
+      "id": "tut_key_1",
+      "order": 1,
+      "illustrationId": "card_vision_cone",
+      "title": { "en": "Bots See in a Cone", "hi": "" },
+      "explanation": { "en": "Scam Bots only spot you inside their colored vision cone — everywhere else, you're invisible to them.", "hi": "" },
+      "example": { "en": "Time your movement to slip past while the cone points away from you.", "hi": "" },
+      "takeaway": { "en": "Watch the cone, not just the bot.", "hi": "" }
+    },
+    {
+      "id": "tut_key_2",
+      "order": 2,
+      "illustrationId": "card_firewall_warning",
+      "title": { "en": "Traps Always Warn You First", "hi": "" },
+      "explanation": { "en": "Hazards blink or glow before they can hurt you — that warning is your cue to wait.", "hi": "" },
+      "example": { "en": "The firewall beam you just saw flashes before it becomes dangerous.", "hi": "" },
+      "takeaway": { "en": "Never walk into a hazard mid-warning.", "hi": "" }
+    }
+  ]
+}

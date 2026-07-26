@@ -1,0 +1,69 @@
+{
+  "levelId": "level2",
+  "topic": "phishing",
+  "keys": [
+    {
+      "id": "l2_check_address",
+      "order": 1,
+      "illustrationId": "card_email_lookalike",
+      "title": { "en": "Check the Address, Not the Name", "hi": "" },
+      "explanation": { "en": "Scammers fake the display name. Always open and read the actual address behind it.", "hi": "" },
+      "example": { "en": "\"Amazon Support\" can hide behind support@amaz0n-help.com.", "hi": "" },
+      "takeaway": { "en": "Verify the real address before you trust a message.", "hi": "" }
+    },
+    {
+      "id": "l2_hover_links",
+      "order": 2,
+      "illustrationId": "card_hover_link",
+      "title": { "en": "Hover Before You Tap", "hi": "" },
+      "explanation": { "en": "Hovering (or long-pressing on mobile) reveals a link's real destination before you commit to opening it.", "hi": "" },
+      "example": { "en": "A link labeled \"Track your package\" can point anywhere — check first.", "hi": "" },
+      "takeaway": { "en": "Preview a link's real address before tapping.", "hi": "" }
+    },
+    {
+      "id": "l2_urgency_hook",
+      "order": 3,
+      "illustrationId": "card_urgency_clock",
+      "title": { "en": "Urgency Is the Hook", "hi": "" },
+      "explanation": { "en": "Manufactured deadlines push you to act before you think — that pressure is the scam, not the message.", "hi": "" },
+      "example": { "en": "\"Your account closes in 24 hours!\" is designed to rush you past caution.", "hi": "" },
+      "takeaway": { "en": "Slow down when a message pressures you to hurry.", "hi": "" }
+    },
+    {
+      "id": "l2_lookalike_domains",
+      "order": 4,
+      "illustrationId": "card_lookalike_domain",
+      "title": { "en": "Lookalike Domains", "hi": "" },
+      "explanation": { "en": "Scam domains swap letters or add words to look almost identical to the real one.", "hi": "" },
+      "example": { "en": "\"amaz0n.co\" (zero, wrong ending) is not \"amazon.com\".", "hi": "" },
+      "takeaway": { "en": "Read domains letter by letter when something feels off.", "hi": "" }
+    },
+    {
+      "id": "l2_attachments",
+      "order": 5,
+      "illustrationId": "card_attachment",
+      "title": { "en": "Unexpected Attachments", "hi": "" },
+      "explanation": { "en": "An attachment you didn't ask for, from someone unexpected, is a common way to install malware.", "hi": "" },
+      "example": { "en": "\"Invoice_2847.exe\" from an unknown sender is never a real invoice.", "hi": "" },
+      "takeaway": { "en": "Don't open attachments you didn't expect.", "hi": "" }
+    },
+    {
+      "id": "l2_never_asks_password",
+      "order": 6,
+      "illustrationId": "card_no_password_request",
+      "title": { "en": "Banks Never Ask by Mail or SMS", "hi": "" },
+      "explanation": { "en": "Legitimate banks and companies never request your password or OTP through email or text.", "hi": "" },
+      "example": { "en": "A text asking you to \"confirm your password below\" is always fake.", "hi": "" },
+      "takeaway": { "en": "Never send a password or OTP by message.", "hi": "" }
+    },
+    {
+      "id": "l2_report_and_delete",
+      "order": 7,
+      "illustrationId": "card_report_delete",
+      "title": { "en": "Report & Delete", "hi": "" },
+      "explanation": { "en": "Reporting phishing helps others avoid it — and India's cybercrime helpline (1930) exists exactly for this.", "hi": "" },
+      "example": { "en": "Most email apps have a one-tap \"Report phishing\" button.", "hi": "" },
+      "takeaway": { "en": "Report suspicious messages, then delete them.", "hi": "" }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+/* Main Menu / Level Select / Pre-Level — Matrix cyber theme, kept accessible
+   (high contrast, 56px targets, legible body text, honored text-scale). */
+
+#screen-root {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  /* Semi-transparent vignette so the digital rain reads faintly behind the content. */
+  background:
+    radial-gradient(120% 90% at 50% 30%, rgb(5 20 12 / 0.55), rgb(3 8 5 / 0.94) 70%),
+    rgb(3 8 5 / 0.82);
+}
+
+.screen {
+  width: min(92%, 460px);
+  margin: auto;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-ui);
+  color: var(--fg);
+  text-align: center;
+  background: linear-gradient(180deg, rgb(11 21 16 / 0.92), rgb(8 16 12 / 0.92));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    var(--glow),
+    inset 0 0 40px rgb(47 224 122 / 0.05);
+  animation: screen-in var(--transition);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    animation: none;
+  }
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-shadow: var(--glow);
+}
+
+.screen-title::before {
+  content: '> ';
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.screen-subtitle {
+  font-family: var(--font-body);
+  color: var(--fg-dim);
+  margin-bottom: 8px;
+}
+
+.screen-back {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: text-shadow var(--transition);
+}
+
+.screen-back:hover {
+  text-shadow: var(--glow-sm);
+}
+
+/* ---- Level Select ---- */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.level-list-item {
+  min-height: var(--tap-target-min);
+  padding: 14px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgb(19 34 27 / 0.6);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.level-list-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.level-list-item-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.level-list-item--locked {
+  background: rgb(11 18 14 / 0.6);
+  border-color: var(--border);
+  color: var(--fg-dim);
+  cursor: default;
+}
+
+.level-list-item--locked:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+.level-list-item-stars {
+  color: var(--warn);
+  letter-spacing: 2px;
+  text-shadow: var(--glow-warn);
+}
+
+/* ---- Pre-Level mode picker ---- */
+.mode-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.mode-button {
+  min-height: var(--tap-target-min);
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(11 21 16 / 0.7);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.mode-button:hover {
+  border-color: var(--accent-dim);
+}
+
+.mode-button--active {
+  border-color: var(--accent);
+  background: rgb(47 224 122 / 0.12);
+  box-shadow: var(--glow-sm);
+  font-weight: 700;
+}

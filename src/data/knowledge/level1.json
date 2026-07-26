@@ -1,0 +1,60 @@
+{
+  "levelId": "level1",
+  "topic": "passwords",
+  "keys": [
+    {
+      "id": "l1_weak_password",
+      "order": 1,
+      "illustrationId": "card_weak_password",
+      "title": { "en": "Why \"123456\" Fails in Seconds", "hi": "" },
+      "explanation": { "en": "Attackers try the most common passwords first — simple, short passwords are cracked almost instantly.", "hi": "" },
+      "example": { "en": "\"123456\" and \"password\" top every leaked-password list every year.", "hi": "" },
+      "takeaway": { "en": "Never use a password you could guess yourself.", "hi": "" }
+    },
+    {
+      "id": "l1_passphrase",
+      "order": 2,
+      "illustrationId": "card_passphrase",
+      "title": { "en": "Passphrases Beat Passwords", "hi": "" },
+      "explanation": { "en": "A long string of unrelated words is harder to crack than a short, complex-looking password.", "hi": "" },
+      "example": { "en": "\"Blue-Horse-Battery-42!\" beats \"P@ssw0rd\" despite looking simpler.", "hi": "" },
+      "takeaway": { "en": "Go long, not just complicated.", "hi": "" }
+    },
+    {
+      "id": "l1_reuse",
+      "order": 3,
+      "illustrationId": "card_password_reuse",
+      "title": { "en": "One Account, One Password", "hi": "" },
+      "explanation": { "en": "If one site leaks your password, reusing it lets attackers into every other account with the same one.", "hi": "" },
+      "example": { "en": "A leaked shopping-site password gets tried on your email and banking apps automatically.", "hi": "" },
+      "takeaway": { "en": "Never reuse a password across accounts.", "hi": "" }
+    },
+    {
+      "id": "l1_2fa",
+      "order": 4,
+      "illustrationId": "card_2fa",
+      "title": { "en": "What 2FA Is", "hi": "" },
+      "explanation": { "en": "Two-factor authentication adds a second proof — like a code on your phone — so a stolen password alone isn't enough.", "hi": "" },
+      "example": { "en": "Even with your password, a thief still needs the code sent to your phone.", "hi": "" },
+      "takeaway": { "en": "Turn on 2FA wherever it's offered.", "hi": "" }
+    },
+    {
+      "id": "l1_password_manager",
+      "order": 5,
+      "illustrationId": "card_password_manager",
+      "title": { "en": "Password Managers, in One Line", "hi": "" },
+      "explanation": { "en": "A password manager remembers a unique strong password per site, so you only remember one master password.", "hi": "" },
+      "example": { "en": "It fills your login automatically — no more reusing the same password everywhere.", "hi": "" },
+      "takeaway": { "en": "Let a password manager do the remembering.", "hi": "" }
+    },
+    {
+      "id": "l1_shared_devices",
+      "order": 6,
+      "illustrationId": "card_shared_device",
+      "title": { "en": "\"Remember Me\" on Shared Devices", "hi": "" },
+      "explanation": { "en": "Staying logged in on a shared or public computer leaves your account open to whoever uses it next.", "hi": "" },
+      "example": { "en": "A cybercafe or a friend's phone left logged in is an open account, not a convenience.", "hi": "" },
+      "takeaway": { "en": "Never check \"Remember me\" on a device that isn't yours.", "hi": "" }
+    }
+  ]
+}

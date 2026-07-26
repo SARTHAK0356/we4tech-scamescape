@@ -1,0 +1,14 @@
+{
+  "id": "level2",
+  "index": 2,
+  "name": { "en": "The Bait Harbor", "hi": "" },
+  "topic": "phishing",
+  "tilemap": "level2",
+  "musicKey": "music_placeholder",
+  "paletteId": "harbor",
+  "keyCount": 7,
+  "artifactId": null,
+  "quiz": { "count": 6, "passPct": 70 },
+  "enemies": [],
+  "modeOverrides": {}
+}

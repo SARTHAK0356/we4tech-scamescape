@@ -1,0 +1,279 @@
+{
+  "levelId": "level2",
+  "pool": [
+    {
+      "id": "q_l2_001",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_check_address"],
+      "prompt": { "en": "Which sender address is most likely genuine?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "support@amaz0n-help.com", "hi": "" } },
+        { "id": "b", "text": { "en": "care@amazon-refunds.co", "hi": "" } },
+        { "id": "c", "text": { "en": "no-reply@amazon.in", "hi": "" }, "correct": true },
+        { "id": "d", "text": { "en": "amazon@gift-winner.net", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — official domain, nothing bolted on.", "hi": "" },
+        "wrong": { "en": "Lookalike domains add words or swap letters. The official domain stands alone.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_002",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_check_address"],
+      "prompt": { "en": "A display name that looks correct proves the email is genuine.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the display name is easy to fake.", "hi": "" },
+        "wrong": { "en": "Display names can say anything. Always check the actual address.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_003",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_hover_links"],
+      "prompt": { "en": "How can you check a link's real destination before tapping it?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Hover over it (or long-press on mobile)", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Tap it and see what happens", "hi": "" } },
+        { "id": "c", "text": { "en": "Check the sender's profile picture", "hi": "" } },
+        { "id": "d", "text": { "en": "Read the button color", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — that preview shows the real address before you commit.", "hi": "" },
+        "wrong": { "en": "Hovering or long-pressing reveals the actual URL without opening it.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_004",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_hover_links"],
+      "prompt": { "en": "A button labeled \"Track Package\" always links to what it says.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the label means nothing; the underlying link is what matters.", "hi": "" },
+        "wrong": { "en": "Link text can say anything. Preview the real destination first.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_005",
+      "type": "scenario",
+      "difficulty": 2,
+      "relatedKeyIds": ["l2_urgency_hook"],
+      "prompt": { "en": "A text says your account locks in 10 minutes unless you click a link now. What do you do?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Click immediately to avoid losing access", "hi": "" } },
+        { "id": "b", "text": { "en": "Pause, and check the account directly through the official app or site", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Reply asking them to confirm it's real", "hi": "" } },
+        { "id": "d", "text": { "en": "Forward it to a friend for a second opinion", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — verifying independently defuses manufactured urgency.", "hi": "" },
+        "wrong": { "en": "Urgency wants you to skip verification. Go to the official app or site instead.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_006",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_urgency_hook"],
+      "prompt": { "en": "Legitimate companies often threaten to lock your account within minutes.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — that pressure is a scam hallmark.", "hi": "" },
+        "wrong": { "en": "Real companies rarely use minute-by-minute countdowns.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_007",
+      "type": "image",
+      "difficulty": 2,
+      "relatedKeyIds": ["l2_lookalike_domains"],
+      "prompt": { "en": "Which of these domains is the fake lookalike?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "amazon.in", "hi": "" } },
+        { "id": "b", "text": { "en": "amaz0n-support.co", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "amazon.com", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the zero and the extra word both give it away.", "hi": "" },
+        "wrong": { "en": "Look for swapped letters (0 for o) and unnecessary extra words.", "hi": "" }
+      },
+      "imageId": "quiz_domain_compare",
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_008",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l2_lookalike_domains"],
+      "prompt": { "en": "What's a common trick used in lookalike domains?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Swapping a letter for a similar-looking number", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Using a shorter domain name", "hi": "" } },
+        { "id": "c", "text": { "en": "Registering the exact same domain twice", "hi": "" } },
+        { "id": "d", "text": { "en": "Using all capital letters", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — like a 0 for an o, or an extra hyphenated word.", "hi": "" },
+        "wrong": { "en": "Lookalikes swap similar characters or bolt on extra words to seem official.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_009",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_attachments"],
+      "prompt": { "en": "It's safe to open any attachment as long as the email looks professional.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — appearance says nothing about what's actually in the file.", "hi": "" },
+        "wrong": { "en": "A polished-looking email can still carry a malicious attachment.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_010",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l2_attachments"],
+      "prompt": { "en": "You receive an unexpected \"Invoice_2847.exe\" from an unknown sender. What should you do?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Open it to check what it's for", "hi": "" } },
+        { "id": "b", "text": { "en": "Don't open it — delete or report it", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Forward it to see if others got it too", "hi": "" } },
+        { "id": "d", "text": { "en": "Rename the file first, then open it", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — unexpected executable attachments are a classic malware delivery method.", "hi": "" },
+        "wrong": { "en": "An unexpected .exe \"invoice\" is never legitimate — don't open it.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_011",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_never_asks_password"],
+      "prompt": { "en": "Your bank sends a text asking you to \"confirm your password below.\" What is this?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "A routine security check", "hi": "" } },
+        { "id": "b", "text": { "en": "Always a scam", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Normal if the text looks official", "hi": "" } },
+        { "id": "d", "text": { "en": "Safe if you reply in the same thread", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — no bank ever asks for your password by text.", "hi": "" },
+        "wrong": { "en": "Legitimate banks never request your password or OTP through SMS or email.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_012",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_never_asks_password"],
+      "prompt": { "en": "It's normal for a company to email you asking you to reply with your password.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — that request itself is the red flag.", "hi": "" },
+        "wrong": { "en": "No legitimate company ever asks you to send your password by email.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_013",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l2_report_and_delete"],
+      "prompt": { "en": "What should you do after spotting a phishing message?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Report it, then delete it", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Ignore it and leave it in your inbox", "hi": "" } },
+        { "id": "c", "text": { "en": "Reply telling them to stop", "hi": "" } },
+        { "id": "d", "text": { "en": "Forward it to friends as a joke", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — reporting helps flag it for others too.", "hi": "" },
+        "wrong": { "en": "Most email apps have a one-tap report option — use it, then delete.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_014",
+      "type": "spot",
+      "difficulty": 2,
+      "relatedKeyIds": ["l2_report_and_delete"],
+      "prompt": { "en": "Which helpline number handles cybercrime reports in India?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "1930", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "100", "hi": "" } },
+        { "id": "c", "text": { "en": "1800", "hi": "" } },
+        { "id": "d", "text": { "en": "112 only", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — 1930 is India's national cybercrime helpline.", "hi": "" },
+        "wrong": { "en": "1930 is the dedicated cybercrime helpline — worth saving in your contacts.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l2_015",
+      "type": "scenario",
+      "difficulty": 3,
+      "relatedKeyIds": ["l2_check_address", "l2_lookalike_domains"],
+      "prompt": { "en": "An email from \"Amazon Support\" asks you to verify your account at amaz0n-verify.co. What's wrong here?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Nothing — the display name matches Amazon", "hi": "" } },
+        { "id": "b", "text": { "en": "The domain is a lookalike, not the real amazon.in/.com", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Amazon emails are always safe", "hi": "" } },
+        { "id": "d", "text": { "en": "It's fine as long as it asks nicely", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — a matching display name means nothing if the domain is fake.", "hi": "" },
+        "wrong": { "en": "Combine both checks: the display name lied, and the domain is a lookalike.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    }
+  ]
+}

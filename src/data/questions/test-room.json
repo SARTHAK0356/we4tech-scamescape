@@ -1,0 +1,99 @@
+{
+  "levelId": "test-room",
+  "pool": [
+    {
+      "id": "q_test_room_001",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["key_1"],
+      "prompt": { "en": "Which sender address is most likely genuine?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "support@amaz0n-help.com", "hi": "" } },
+        { "id": "b", "text": { "en": "care@amazon-refunds.co", "hi": "" } },
+        { "id": "c", "text": { "en": "no-reply@amazon.in", "hi": "" }, "correct": true },
+        { "id": "d", "text": { "en": "amazon@gift-winner.net", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — official domain, nothing bolted on.", "hi": "" },
+        "wrong": { "en": "Lookalike domains add words or swap letters. The official domain stands alone.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_test_room_002",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["key_1"],
+      "prompt": { "en": "A display name that looks correct proves the email is genuine.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the display name is easy to fake; the address behind it is what matters.", "hi": "" },
+        "wrong": { "en": "Display names can say anything. Always check the actual address.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_test_room_003",
+      "type": "scenario",
+      "difficulty": 2,
+      "relatedKeyIds": ["key_2"],
+      "prompt": {
+        "en": "A text says your account locks in 10 minutes unless you click a link now. What do you do?",
+        "hi": ""
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Click immediately to avoid losing access", "hi": "" } },
+        { "id": "b", "text": { "en": "Pause, and check the account directly through the official app or site", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Reply asking them to confirm it's real", "hi": "" } },
+        { "id": "d", "text": { "en": "Forward it to a friend for a second opinion", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — urgency is the pressure tactic; verifying independently defuses it.", "hi": "" },
+        "wrong": { "en": "Manufactured urgency wants you to skip verification. Go to the official app or site instead.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_test_room_004",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["key_2"],
+      "prompt": { "en": "Legitimate companies often threaten to lock your account within minutes.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — that kind of pressure is a scam hallmark, not standard practice.", "hi": "" },
+        "wrong": { "en": "Real companies rarely use minute-by-minute countdowns. Treat that pressure as a warning sign.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_test_room_005",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["key_3"],
+      "prompt": { "en": "Your bank calls and asks you to read out the OTP you just received. What should you do?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Read it out — it's the bank confirming your identity", "hi": "" } },
+        { "id": "b", "text": { "en": "Refuse — banks never ask for your OTP", "hi": "" }, "correct": true },
+        { "id": "c", "text": { "en": "Text it instead of saying it out loud", "hi": "" } },
+        { "id": "d", "text": { "en": "Ask them to call back in 10 minutes", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — an OTP proves it's you to the real bank's system, never to a caller.", "hi": "" },
+        "wrong": { "en": "No bank or company ever needs your OTP over a call. Refuse and hang up.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    }
+  ]
+}

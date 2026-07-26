@@ -1,0 +1,66 @@
+/* Scam Escape design tokens — "Matrix" cyber theme (dark phosphor-green),
+   built to stay accessible: high-contrast text, legible body font, 56px tap
+   targets, honored text-scale, and reduced-motion support. The cinematic
+   treatment (glow, mono display font, digital rain) lives on decorative
+   surfaces; functional text stays plain and readable. */
+:root {
+  /* Surfaces (dark, layered) */
+  --bg: #050a07; /* deepest — page + gameplay backdrop */
+  --bg-panel: #0b1510; /* modal / screen panels */
+  --bg-raised: #13221b; /* hover / raised controls */
+  --scrim: rgb(2 8 5 / 0.72); /* modal backdrop */
+
+  /* Text */
+  --fg: #d9ffe9; /* primary text — near-white green, AAA on --bg */
+  --fg-dim: #86b79c; /* secondary text — use only for non-essential labels */
+
+  /* Phosphor accent */
+  --accent: #2fe07a;
+  --accent-bright: #5effa0;
+  --accent-dim: #17693f;
+
+  /* Semantic (kept distinct in hue for color-blind safety; always paired with text/icon) */
+  --warn: #ffc145; /* keys, rewards, hints */
+  --danger: #ff5c6c; /* alerts, wrong answers, catches */
+  --info: #4db8e0;
+
+  /* Lines + glow */
+  --border: rgb(95 255 160 / 0.22);
+  --border-strong: rgb(95 255 160 / 0.55);
+  --glow-sm: 0 0 8px rgb(95 255 160 / 0.35);
+  --glow: 0 0 16px rgb(95 255 160 / 0.4);
+  --glow-strong: 0 0 24px rgb(95 255 160 / 0.55);
+  --glow-danger: 0 0 16px rgb(255 92 108 / 0.45);
+  --glow-warn: 0 0 16px rgb(255 193 69 / 0.45);
+
+  /* Typography — mono for display/headings (techy), legible sans for body/buttons (accessibility) */
+  --font-display: 'Courier New', 'Consolas', ui-monospace, monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: var(--font-ui);
+  --text-scale: 1; /* 1 / 1.25 / 1.5 via Settings (M6) */
+  --text-base: calc(18px * var(--text-scale));
+
+  /* Layout */
+  --tap-target-min: 56px;
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  /* Motion */
+  --transition: 160ms ease;
+
+  /* ---- Back-compat aliases (older component rules referenced these names) ---- */
+  --color-ink: var(--bg);
+  --color-paper: var(--fg);
+  --color-teal: var(--accent);
+  --color-coral: var(--danger);
+  --color-amber: var(--warn);
+  --color-sky: var(--info);
+  --color-violet: #9d7cff;
+  --shadow-soft: var(--glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+  }
+}

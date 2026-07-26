@@ -1,0 +1,33 @@
+{
+  "levelId": "test-room",
+  "topic": "phishing-basics",
+  "keys": [
+    {
+      "id": "key_1",
+      "order": 1,
+      "illustrationId": "card_email_lookalike",
+      "title": { "en": "Check the Real Email Address", "hi": "" },
+      "explanation": { "en": "Scammers fake the display name. Always open and read the actual address behind it.", "hi": "" },
+      "example": { "en": "support@amaz0n-help.com looks official — the zero gives it away.", "hi": "" },
+      "takeaway": { "en": "Verify the address before you click.", "hi": "" }
+    },
+    {
+      "id": "key_2",
+      "order": 2,
+      "illustrationId": "card_urgency_clock",
+      "title": { "en": "Urgency Is a Red Flag", "hi": "" },
+      "explanation": { "en": "Scammers create fake deadlines so you act before you think it through.", "hi": "" },
+      "example": { "en": "\"Your account will be locked in 10 minutes!\" is designed to rush you.", "hi": "" },
+      "takeaway": { "en": "Slow down when a message pressures you to hurry.", "hi": "" }
+    },
+    {
+      "id": "key_3",
+      "order": 3,
+      "illustrationId": "card_otp_lock",
+      "title": { "en": "Never Share Your OTP", "hi": "" },
+      "explanation": { "en": "A one-time password is proof it's really you — no bank or company ever needs to ask for it.", "hi": "" },
+      "example": { "en": "A caller claiming to be your bank asks you to \"confirm\" the OTP you just received.", "hi": "" },
+      "takeaway": { "en": "Never tell anyone your OTP, ever.", "hi": "" }
+    }
+  ]
+}

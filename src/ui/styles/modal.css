@@ -1,0 +1,391 @@
+/* Modals, knowledge cards, quiz, results, toast, HUD — Matrix cyber theme.
+   Cinematic surfaces (glow, mono headings) with legible, high-contrast body
+   text and 56px tap targets kept intact for accessibility. */
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--scrim);
+  animation: overlay-in var(--transition);
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .card-panel {
+    animation: none;
+  }
+}
+
+.modal-panel {
+  width: min(92%, 440px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgb(11 21 16 / 0.98), rgb(8 15 11 / 0.98));
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
+  padding: 24px;
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+.modal-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-shadow: var(--glow-sm);
+  margin-bottom: 14px;
+}
+
+.modal-note-strong {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.modal-note {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin-bottom: 16px;
+  color: var(--fg-dim);
+}
+
+/* ---- Canonical button (used across every screen/modal) ---- */
+.modal-button {
+  display: block;
+  width: 100%;
+  min-width: 200px;
+  min-height: var(--tap-target-min);
+  padding: 12px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(23 40 31 / 0.95), rgb(15 27 21 / 0.95));
+  color: var(--accent-bright);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.modal-button:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  background: linear-gradient(180deg, rgb(30 52 40 / 0.98), rgb(19 34 27 / 0.98));
+}
+
+.modal-button:active {
+  transform: scale(0.98);
+}
+
+.modal-panel .modal-button + .modal-button {
+  margin-top: 10px;
+}
+
+/* ---- Knowledge Card (GDD §11.1) ---- */
+.card-panel {
+  width: min(92%, 440px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgb(11 21 16 / 0.98), rgb(8 15 11 / 0.98));
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
+  padding: 24px;
+  text-align: left;
+  font-family: var(--font-body);
+  animation: overlay-in var(--transition);
+}
+
+.card-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(0deg, rgb(47 224 122 / 0.05) 0 2px, transparent 2px 4px),
+    rgb(8 16 12 / 0.9);
+  font-size: 2.6rem;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+  text-shadow: var(--glow-sm);
+  margin-bottom: 10px;
+}
+
+.card-explanation,
+.card-example {
+  font-size: var(--text-base);
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: var(--fg);
+}
+
+.card-example {
+  color: var(--fg-dim);
+  font-style: italic;
+}
+
+.card-takeaway {
+  font-weight: 700;
+  color: var(--warn);
+  text-shadow: var(--glow-warn);
+  padding: 10px 12px;
+  margin: 6px 0 18px;
+  border-left: 3px solid var(--warn);
+  background: rgb(255 193 69 / 0.08);
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 110;
+  background: rgb(8 16 12 / 0.96);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glow-sm);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  animation: toast-in var(--transition);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* ---- Quiz ---- */
+.quiz-panel {
+  width: min(92%, 520px);
+  text-align: left;
+}
+
+.quiz-pips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.quiz-pip {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(95 255 160 / 0.15);
+}
+
+.quiz-pip--active {
+  background: var(--accent);
+  box-shadow: var(--glow-sm);
+}
+
+.quiz-timer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--warn);
+  text-shadow: var(--glow-warn);
+  margin-bottom: 10px;
+}
+
+.quiz-prompt {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  color: var(--fg);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.quiz-option {
+  min-height: var(--tap-target-min);
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(11 21 16 / 0.8);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: var(--glow-sm);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option--eliminated {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.quiz-option--correct {
+  border-color: var(--accent);
+  background: rgb(47 224 122 / 0.16);
+  box-shadow: var(--glow);
+  color: var(--fg);
+}
+
+.quiz-option--wrong {
+  border-color: var(--danger);
+  background: rgb(255 92 108 / 0.16);
+  box-shadow: var(--glow-danger);
+}
+
+.quiz-hint-button {
+  border-color: var(--warn);
+  color: var(--warn);
+  margin-bottom: 12px;
+}
+
+.quiz-hint-button:hover {
+  border-color: var(--warn);
+  box-shadow: var(--glow-warn);
+}
+
+.quiz-feedback {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+}
+
+.quiz-feedback--correct {
+  background: rgb(47 224 122 / 0.1);
+  border-color: var(--accent-dim);
+  color: var(--fg);
+}
+
+.quiz-feedback--wrong {
+  background: rgb(255 92 108 / 0.1);
+  border-color: var(--danger);
+  color: var(--fg);
+}
+
+.quiz-review-button {
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.quiz-review-button:hover {
+  border-color: var(--info);
+  box-shadow: 0 0 16px rgb(77 184 224 / 0.45);
+}
+
+/* ---- Results ---- */
+.quiz-results-stars {
+  font-size: 2.4rem;
+  color: var(--warn);
+  letter-spacing: 6px;
+  text-align: center;
+  text-shadow: var(--glow-warn);
+  margin-bottom: 8px;
+}
+
+/* ---- HUD ---- */
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  font-family: var(--font-display);
+}
+
+.hud-key-counter {
+  pointer-events: auto;
+  background: rgb(5 10 7 / 0.8);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glow-sm);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-pause-button {
+  pointer-events: auto;
+  min-width: var(--tap-target-min);
+  min-height: var(--tap-target-min);
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgb(5 10 7 / 0.8);
+  color: var(--accent-bright);
+  box-shadow: var(--glow-sm);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: box-shadow var(--transition);
+}
+
+.hud-pause-button:hover {
+  box-shadow: var(--glow);
+}

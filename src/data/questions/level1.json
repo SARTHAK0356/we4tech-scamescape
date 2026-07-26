@@ -1,0 +1,243 @@
+{
+  "levelId": "level1",
+  "pool": [
+    {
+      "id": "q_l1_001",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_weak_password"],
+      "prompt": { "en": "Why do simple passwords like \"123456\" get cracked so fast?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Attackers try the most common passwords first", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "They're too short to type", "hi": "" } },
+        { "id": "c", "text": { "en": "They expire automatically", "hi": "" } },
+        { "id": "d", "text": { "en": "Websites block them on sight", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — common passwords are the first thing any attacker tries.", "hi": "" },
+        "wrong": { "en": "Attackers run lists of the most-used passwords first — simple ones fall in seconds.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_002",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_weak_password"],
+      "prompt": { "en": "\"password123\" is safe because it mixes letters and numbers.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — it's still one of the first guesses any attacker makes.", "hi": "" },
+        "wrong": { "en": "Mixing letters and numbers doesn't help if the whole password is still predictable.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_003",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l1_passphrase"],
+      "prompt": { "en": "Which of these is the strongest password?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "P@ssw0rd", "hi": "" } },
+        { "id": "b", "text": { "en": "123456", "hi": "" } },
+        { "id": "c", "text": { "en": "Blue-Horse-Battery-42!", "hi": "" }, "correct": true },
+        { "id": "d", "text": { "en": "qwerty12", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — length beats clever substitutions every time.", "hi": "" },
+        "wrong": { "en": "A long string of unrelated words is far harder to crack than a short, clever-looking one.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_004",
+      "type": "spot",
+      "difficulty": 2,
+      "relatedKeyIds": ["l1_passphrase"],
+      "prompt": { "en": "Spot the strongest of these three passwords.", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "123456", "hi": "" } },
+        { "id": "b", "text": { "en": "P@ssw0rd", "hi": "" } },
+        { "id": "c", "text": { "en": "Blue-Horse-Battery-42!", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — length and unpredictability matter more than symbol tricks.", "hi": "" },
+        "wrong": { "en": "The long passphrase is hardest to crack, even without obvious symbol substitutions.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_005",
+      "type": "scenario",
+      "difficulty": 2,
+      "relatedKeyIds": ["l1_reuse"],
+      "prompt": { "en": "Your friend uses one password for email, banking, and shopping. What's the risk?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "If one site leaks it, all their accounts are exposed", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Nothing — it's more convenient", "hi": "" } },
+        { "id": "c", "text": { "en": "The password gets weaker over time", "hi": "" } },
+        { "id": "d", "text": { "en": "Only the shopping site is at risk", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — one leak becomes access to everything.", "hi": "" },
+        "wrong": { "en": "A leaked password from any one site gets tried on all your friend's other accounts.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_006",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_reuse"],
+      "prompt": { "en": "Reusing the same password everywhere is fine as long as it's a strong password.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — strength doesn't help once that one password leaks.", "hi": "" },
+        "wrong": { "en": "Even a strong password becomes worthless everywhere once it leaks from one site.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_007",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_2fa"],
+      "prompt": { "en": "What does 2FA add on top of your password?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "A second proof, like a code sent to your phone", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "A shorter password requirement", "hi": "" } },
+        { "id": "c", "text": { "en": "Automatic password changes", "hi": "" } },
+        { "id": "d", "text": { "en": "A backup email address", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — a stolen password alone isn't enough with 2FA on.", "hi": "" },
+        "wrong": { "en": "2FA requires a second proof of identity beyond just the password.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_008",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_2fa"],
+      "prompt": { "en": "With 2FA turned on, a stolen password alone is enough to log in.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the attacker also needs your second factor.", "hi": "" },
+        "wrong": { "en": "That's the whole point of 2FA — the password alone shouldn't be enough.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_009",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l1_password_manager"],
+      "prompt": { "en": "What's the main benefit of a password manager?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "A unique strong password per site, one master password to remember", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "It shares your passwords with friends", "hi": "" } },
+        { "id": "c", "text": { "en": "It removes the need for any password", "hi": "" } },
+        { "id": "d", "text": { "en": "It only works on one device", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — unique passwords everywhere, without the memory burden.", "hi": "" },
+        "wrong": { "en": "It generates and remembers a different strong password per site for you.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_010",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_shared_devices"],
+      "prompt": { "en": "It's fine to stay logged in on a shared computer if you trust the other users.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — always log out fully on any device that isn't yours.", "hi": "" },
+        "wrong": { "en": "Trust isn't the issue — anyone who later uses that device can open your account.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_011",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l1_shared_devices"],
+      "prompt": { "en": "What should you do before leaving a shared or public computer?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Log out completely", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Just close the browser tab", "hi": "" } },
+        { "id": "c", "text": { "en": "Lower the screen brightness", "hi": "" } },
+        { "id": "d", "text": { "en": "Nothing — it resets itself", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — closing a tab isn't the same as logging out.", "hi": "" },
+        "wrong": { "en": "Closing the tab often leaves you signed in. Always log out fully.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_012",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l1_weak_password"],
+      "prompt": { "en": "Where do attackers get lists of common passwords to try?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Leaked password databases from other breaches", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "They guess randomly, one at a time", "hi": "" } },
+        { "id": "c", "text": { "en": "Password managers publish them", "hi": "" } },
+        { "id": "d", "text": { "en": "Banks share them with each other", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — old breaches feed the lists attackers try first.", "hi": "" },
+        "wrong": { "en": "Every major breach adds millions of real passwords to lists attackers reuse.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l1_013",
+      "type": "scenario",
+      "difficulty": 3,
+      "relatedKeyIds": ["l1_2fa"],
+      "prompt": { "en": "You get a login code by SMS that you didn't request. What does this most likely mean?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Someone has your password and is trying to log in", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Your phone has a software bug", "hi": "" } },
+        { "id": "c", "text": { "en": "It's a routine security check", "hi": "" } },
+        { "id": "d", "text": { "en": "Nothing — codes arrive randomly sometimes", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — an unrequested code means someone else has your password.", "hi": "" },
+        "wrong": { "en": "An unexpected code is a strong sign someone has your password and is trying to get in.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    }
+  ]
+}

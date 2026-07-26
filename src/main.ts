@@ -1,0 +1,62 @@
+/**
+ * Boot pipeline (GDD §21.2): core services → Phaser.Game → DOM router.
+ */
+
+import Phaser from 'phaser';
+import { gameConfig } from '@/config/gameConfig';
+import { initServices, store, saveService } from '@/core/services';
+import { bus } from '@/core/EventBus';
+import { initKnowledgeCardBridge } from '@/ui/KnowledgeCardBridge';
+import { initRouter } from '@/ui/router';
+import { showMainMenu } from '@/ui/screens/MainMenu';
+import { BootScene } from '@/scenes/BootScene';
+import { PreloadScene } from '@/scenes/PreloadScene';
+import { GameScene } from '@/scenes/GameScene';
+
+// ---- Core services (framework-agnostic) ----
+initServices();
+initKnowledgeCardBridge();
+
+// Apply accessibility settings to the document (text scale drives the --text-scale
+// token; reduced-motion is also honored via CSS media query + MatrixRain). Kept in
+// sync so the M6 Settings screen only has to dispatch SETTING_CHANGED.
+function applyAccessibilitySettings(): void {
+  const { settings } = store.getState().save;
+  document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
+  document.documentElement.dataset.reducedMotion = String(settings.reducedMotion);
+}
+applyAccessibilitySettings();
+store.subscribe((_state, action) => {
+  if (action.type === 'SETTING_CHANGED') applyAccessibilitySettings();
+});
+
+// ---- Phaser game (canvas layer) ----
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'game-root',
+  width: gameConfig.width,
+  height: gameConfig.height,
+  backgroundColor: '#1E2233',
+  roundPixels: true,
+  physics: {
+    default: 'arcade',
+    // tileBias: reduces corner-snag against tilemap AABBs at higher speeds (GDD §7.2).
+    arcade: { debug: false, tileBias: 32 },
+  },
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+  scene: [BootScene, PreloadScene, GameScene],
+});
+
+// ---- DOM router (M5.5 minimal shell; full M6 screens land later) ----
+initRouter((levelId, mode) => game.scene.start('Game', { levelId, mode }));
+bus.on('ui:navigate', ({ screen }) => {
+  if (screen === 'main-menu') showMainMenu();
+});
+
+// Expose for debugging in dev only (`window.__scamEscape.store.getState()`).
+if (import.meta.env.DEV) {
+  (window as unknown as Record<string, unknown>).__scamEscape = { store, saveService };
+}

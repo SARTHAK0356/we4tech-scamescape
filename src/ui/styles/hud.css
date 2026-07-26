@@ -1,0 +1,26 @@
+/* On-canvas touch Interact button — Matrix theme, 72px (≥56 min tap target). */
+.interact-button {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 72px;
+  height: 72px;
+  min-width: var(--tap-target-min);
+  min-height: var(--tap-target-min);
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgb(5 10 7 / 0.82);
+  color: var(--accent-bright);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: var(--glow-sm);
+  z-index: 20;
+  touch-action: none;
+  transition: box-shadow var(--transition);
+}
+
+.interact-button:active {
+  transform: scale(0.94);
+  box-shadow: var(--glow);
+}
