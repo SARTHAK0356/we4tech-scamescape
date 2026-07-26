@@ -63,6 +63,20 @@ describe('GameState reducers', () => {
     expect(s.save.progress.levels['level1']?.guided).toMatchObject({ stars: 3, bestQuizPct: 100, attempts: 2 });
   });
 
+  it('LEVEL_COMPLETED stores ratings independently for each difficulty', () => {
+    let s = started();
+    s = reduce(s, {
+      type: 'LEVEL_COMPLETED', levelId: 'level1', mode: 'guided', stars: 3, quizPct: 100, timeMs: 1, at: T0,
+    });
+    s = reduce(s, {
+      type: 'LEVEL_COMPLETED', levelId: 'level1', mode: 'explorer', stars: 1, quizPct: 70, timeMs: 1, at: T0 + 1,
+    });
+
+    const level = s.save.progress.levels.level1;
+    expect(level?.guided).toMatchObject({ completed: true, stars: 3, bestQuizPct: 100, attempts: 1 });
+    expect(level?.explorer).toMatchObject({ completed: true, stars: 1, bestQuizPct: 70, attempts: 1 });
+  });
+
   it('SETTING_CHANGED patches settings only', () => {
     const s = reduce(createInitialState(T0), {
       type: 'SETTING_CHANGED', patch: { textScale: 1.25, reducedMotion: true }, at: T0 + 1,

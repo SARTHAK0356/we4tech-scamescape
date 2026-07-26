@@ -7,12 +7,17 @@ import { showScreen, startLevel } from '@/ui/router';
 import { showLevelSelect } from '@/ui/screens/LevelSelect';
 import { contentService } from '@/core/ContentService';
 import { store } from '@/core/services';
-import type { Mode } from '@/types/save';
+import type { LevelModeResult, Mode } from '@/types/save';
 
 const MODE_DESCRIPTIONS: Record<Mode, string> = {
   guided: 'Guided — relaxed pace, everything visible',
   explorer: 'Explorer — fog of war, faster and sharper-eyed bots',
 };
+
+function modeRatingText(result: LevelModeResult | undefined): string {
+  if (!result?.completed) return 'Not rated yet';
+  return `Rating: ${'★'.repeat(result.stars)}${'☆'.repeat(3 - result.stars)}`;
+}
 
 export function showPreLevel(levelId: string): void {
   let mode: Mode = store.getState().save.profile.lastMode;
@@ -44,7 +49,14 @@ export function showPreLevel(levelId: string): void {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = m === mode ? 'mode-button mode-button--active' : 'mode-button';
-        btn.textContent = MODE_DESCRIPTIONS[m];
+        const description = document.createElement('span');
+        description.textContent = MODE_DESCRIPTIONS[m];
+        btn.appendChild(description);
+
+        const rating = document.createElement('span');
+        rating.className = 'mode-button-rating';
+        rating.textContent = modeRatingText(store.getState().save.progress.levels[levelId]?.[m]);
+        btn.appendChild(rating);
         btn.addEventListener('click', () => {
           mode = m;
           renderModeButtons();

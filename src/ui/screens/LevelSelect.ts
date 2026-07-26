@@ -11,6 +11,7 @@ import { showPreLevel } from '@/ui/screens/PreLevel';
 import { contentService } from '@/core/ContentService';
 import { store } from '@/core/services';
 import type { State } from '@/core/GameState';
+import type { LevelProgress, Mode } from '@/types/save';
 
 /** Order matters — this is the linear unlock chain, not just a display order. */
 const CAMPAIGN_LEVEL_IDS = ['tutorial', 'level1', 'level2'];
@@ -25,10 +26,15 @@ function isUnlocked(levelId: string, state: State): boolean {
   return false;
 }
 
-function bestStars(levelId: string, state: State): number {
-  const entry = state.save.progress.levels[levelId];
-  if (!entry) return 0;
-  return Math.max(entry.guided.stars, entry.explorer.stars);
+const MODE_LABELS: Record<Mode, string> = {
+  guided: 'Guided',
+  explorer: 'Explorer',
+};
+
+function ratingText(progress: LevelProgress | undefined, mode: Mode): string {
+  const result = progress?.[mode];
+  if (!result?.completed) return `${MODE_LABELS[mode]}: Not rated`;
+  return `${MODE_LABELS[mode]}: ${'★'.repeat(result.stars)}${'☆'.repeat(3 - result.stars)}`;
 }
 
 export function showLevelSelect(): void {
@@ -62,17 +68,26 @@ export function showLevelSelect(): void {
       item.className = unlocked ? 'level-list-item' : 'level-list-item level-list-item--locked';
       item.disabled = !unlocked;
 
-      const stars = bestStars(levelId, state);
       const label = document.createElement('span');
       label.className = 'level-list-item-name';
       label.textContent = unlocked ? name : `🔒 ${name}`;
       item.appendChild(label);
 
-      if (unlocked && stars > 0) {
-        const starsEl = document.createElement('span');
-        starsEl.className = 'level-list-item-stars';
-        starsEl.textContent = '★'.repeat(stars);
-        item.appendChild(starsEl);
+      if (unlocked) {
+        const ratings = document.createElement('span');
+        ratings.className = 'level-list-item-ratings';
+        ratings.setAttribute('aria-label', `Ratings for ${name}`);
+
+        for (const mode of ['guided', 'explorer'] as Mode[]) {
+          const result = state.save.progress.levels[levelId]?.[mode];
+          const rating = document.createElement('span');
+          rating.className = result?.completed
+            ? 'level-list-item-rating level-list-item-rating--rated'
+            : 'level-list-item-rating';
+          rating.textContent = ratingText(state.save.progress.levels[levelId], mode);
+          ratings.appendChild(rating);
+        }
+        item.appendChild(ratings);
       }
 
       if (unlocked) item.addEventListener('click', () => showPreLevel(levelId));
