@@ -27,6 +27,7 @@ import { PauseMenu } from '@/ui/components/PauseMenu';
 import { showQuizScreen } from '@/ui/components/QuizScreen';
 import { showQuizResults } from '@/ui/components/QuizResults';
 import { showLevelCardsPanel } from '@/ui/components/LevelCardsPanel';
+import { showToast } from '@/ui/components/Toast';
 import { showLevelSelect } from '@/ui/screens/LevelSelect';
 import { getLevelTiledMap } from '@/scenes/fixtures/levelMaps';
 import { TILESET_KEY } from '@/utils/textureKeys';
@@ -256,8 +257,7 @@ export class GameScene extends Phaser.Scene {
       onInteract: () => {
         const collected = store.getState().session.keysCollected.length;
         if (collected < this.totalKeys) {
-          // TODO(M6): DOM toast "Knowledge required: n/N" (GDD §6) instead of a console log.
-          console.log(`[GameScene] Door locked: ${collected}/${this.totalKeys} keys collected`);
+          showToast(`Collect all keys before exiting (${collected}/${this.totalKeys})`);
           return;
         }
         this.launchQuiz();
