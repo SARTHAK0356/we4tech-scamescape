@@ -7,7 +7,7 @@ export const gameConfig = Object.freeze({
   width: 960,
   height: 540,
   tileSize: 32,
-  /** Storage keys — `se_` prefix (Scam Escape rebrand; see docs/DECISIONS.md). */
+  /** Storage keys — `se_` prefix (Scam Scape rebrand; see docs/DECISIONS.md). */
   storage: Object.freeze({
     save: 'se_save_v1',
     saveBackup: 'se_save_backup',

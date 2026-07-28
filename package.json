@@ -1,7 +1,7 @@
 {
-  "name": "scam-escape",
+  "name": "scam-scape",
   "version": "0.1.0",
-  "description": "Scam Escape — a stealth-maze game that teaches cyber-awareness",
+  "description": "Scam Scape — a stealth-maze game that teaches cyber-awareness",
   "type": "module",
   "private": true,
   "scripts": {

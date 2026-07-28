@@ -167,6 +167,48 @@
   border-radius: var(--radius-sm);
 }
 
+/* ---- Daily Threat Brief ---- */
+.brief-panel {
+  border-color: var(--warn);
+  box-shadow: 0 0 30px rgb(255 193 69 / 0.14), 0 22px 70px rgb(0 0 0 / 0.5);
+}
+
+.brief-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--warn);
+}
+
+.brief-title {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+  text-shadow: var(--glow-sm);
+}
+
+.brief-body {
+  margin-bottom: 14px;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.brief-action {
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: var(--warn);
+  border-left: 3px solid var(--warn);
+  background: rgb(255 193 69 / 0.08);
+  border-radius: var(--radius-sm);
+  line-height: 1.45;
+}
+
 /* ---- Toast ---- */
 .toast {
   position: absolute;

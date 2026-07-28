@@ -40,6 +40,15 @@ export interface DifficultyConfig {
     joystickScale: number;
   };
   ghostWalkAvailable: boolean;
+  /**
+   * Whether the level's checkpoint pads are spawned at all (GDD §7.3). Guided
+   * keeps them — respawning mid-maze is what makes a catch cost time and
+   * position rather than the whole run. Explorer drops them, so the only
+   * respawn anchor is the level entrance: getting caught costs the full
+   * traversal back, which is the mode's whole point. Keys stay collected
+   * either way (§7.3 "keys retained"), so this is never lost progress.
+   */
+  checkpointsEnabled: boolean;
   interactRadiusPx: number;
   /**
    * Player's fog-of-war reveal radius in tiles (GDD §7.6, §9). `null` = no fog,
@@ -63,6 +72,7 @@ const guided: DifficultyConfig = {
   quiz: { timerSec: 45, hintPolicy: 'perQuestion' },
   ui: { scale: 1.25, joystickScale: 1.2 },
   ghostWalkAvailable: true,
+  checkpointsEnabled: true,
   interactRadiusPx: 48,
   fogRevealTiles: null, // Guided: entire maze visible (GDD §9)
 };
@@ -81,6 +91,7 @@ const explorer: DifficultyConfig = {
   quiz: { timerSec: 20, hintPolicy: 'perQuiz' },
   ui: { scale: 1.0, joystickScale: 1.0 },
   ghostWalkAvailable: false,
+  checkpointsEnabled: false, // Explorer: respawn at the level entrance only
   interactRadiusPx: 48,
   fogRevealTiles: 5, // Explorer: ~5-tile reveal around the player (GDD §7.6)
 };

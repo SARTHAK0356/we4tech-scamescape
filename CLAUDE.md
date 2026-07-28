@@ -1,6 +1,6 @@
-# Scam Escape — Project Instructions
+# Scam Scape — Project Instructions
 
-**Scam Escape** (formerly "Knowledge is the Key") is a top-down 2D stealth-maze game that teaches cyber-awareness. Player navigates mazes, evades Scam Bots, collects Knowledge Keys (cybersecurity lesson cards), and unlocks each level's exit door by passing a quiz on that level's cards.
+**Scam Scape** (formerly "Knowledge is the Key") is a top-down 2D stealth-maze game that teaches cyber-awareness. Player navigates mazes, evades Scam Bots, collects Knowledge Keys (cybersecurity lesson cards), and unlocks each level's exit door by passing a quiz on that level's cards.
 
 **Stack:** Vite + TypeScript + Phaser 3 (canvas gameplay) + vanilla-TS DOM overlays (all textual UI). Capacitor → Android in Phase 2. No React, no backend — offline-first, LocalStorage saves.
 
@@ -24,7 +24,7 @@
 - **`src/core/` imports zero Phaser** — pure TS services (GameState, QuizEngine, SaveService, ContentService…), unit-tested with Vitest.
 - **Engine freeze after M5** — after the quiz engine ships, work becomes content authoring, not engine features.
 - **Hybrid rendering:** Phaser owns the maze canvas; DOM (`#ui-root`) owns menus, cards, quiz, library, settings. They talk via the typed `EventBus`.
-- **Naming:** game title "Scam Escape"; package `scam-escape`; storage keys `se_save_v1`, `se_analytics`, `se_save_backup`.
+- **Naming:** game title "Scam Scape"; package `scam-scape`; storage keys `se_save_v1`, `se_analytics`, `se_save_backup`.
 - **Tiled authoring contract** (GDD §23): layers `floor`/`walls`(collides)/`decor`; object layers `spawns`/`patrols`/`items`/`logic`. Shared prop-name constants in one file.
 - **Accessibility is a launch requirement** (GDD §20), not polish. Guided Mode is designed for 60+ non-gamers first.
 - Verify before committing: `npm run test`, `npm run validate` (content), playable `npm run dev`. Commit at every milestone exit.

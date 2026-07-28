@@ -14,16 +14,21 @@ import type { State } from '@/core/GameState';
 import type { LevelProgress, Mode } from '@/types/save';
 
 /** Order matters — this is the linear unlock chain, not just a display order. */
-const CAMPAIGN_LEVEL_IDS = ['tutorial', 'level1', 'level2'];
+const CAMPAIGN_LEVEL_IDS = ['tutorial', 'level1', 'level2', 'level3'];
+
+/** Each level opens once its predecessor is cleared in either mode (GDD §14). */
+const UNLOCKED_BY: Record<string, string> = {
+  level2: 'level1',
+  level3: 'level2',
+};
 
 function isUnlocked(levelId: string, state: State): boolean {
   if (levelId === 'tutorial') return true;
   if (levelId === 'level1') return state.save.progress.tutorialDone;
-  if (levelId === 'level2') {
-    const l1 = state.save.progress.levels.level1;
-    return Boolean(l1?.guided.completed || l1?.explorer.completed);
-  }
-  return false;
+  const prerequisite = UNLOCKED_BY[levelId];
+  if (!prerequisite) return false;
+  const previous = state.save.progress.levels[prerequisite];
+  return Boolean(previous?.guided.completed || previous?.explorer.completed);
 }
 
 const MODE_LABELS: Record<Mode, string> = {

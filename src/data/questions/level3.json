@@ -1,0 +1,282 @@
+{
+  "levelId": "level3",
+  "pool": [
+    {
+      "id": "q_l3_001",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_subsidy_kyc"],
+      "prompt": { "en": "An SMS says your LPG connection will be deactivated tonight unless you complete KYC through a link. What should you do?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Contact your distributor or use the official app instead", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Open the link quickly before the deadline", "hi": "" } },
+        { "id": "c", "text": { "en": "Reply to the SMS asking if it is genuine", "hi": "" } },
+        { "id": "d", "text": { "en": "Forward it to family so they can complete theirs too", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — eKYC is real, but it happens at the distributor or in the official app, never through a link sent to you.", "hi": "" },
+        "wrong": { "en": "The deadline is the pressure. Real eKYC is done at your distributor or in the official app, not through a texted link.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_002",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_subsidy_kyc"],
+      "prompt": { "en": "Because gas companies genuinely require eKYC, any message asking you to complete it must be genuine.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Exactly — scammers hide behind the real requirement. The requirement being real says nothing about the message.", "hi": "" },
+        "wrong": { "en": "A real rule is exactly what makes the fake message believable. Verify through the distributor, not the message.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_003",
+      "type": "scenario",
+      "difficulty": 2,
+      "relatedKeyIds": ["l3_subsidy_kyc", "l3_booking_otp"],
+      "prompt": { "en": "A KYC page asks for your Aadhaar number, bank account and an OTP, all on one screen. What is the strongest warning sign?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "A KYC form has no reason to need an OTP from your bank", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "The page loads slowly", "hi": "" } },
+        { "id": "c", "text": { "en": "It asks for your Aadhaar number", "hi": "" } },
+        { "id": "d", "text": { "en": "It is written in English", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — the OTP is the giveaway. Identity paperwork never needs a banking code.", "hi": "" },
+        "wrong": { "en": "The OTP is the tell. KYC paperwork has no reason to need a code from your bank.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_004",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_fake_helpline"],
+      "prompt": { "en": "Where is the safest place to find your gas agency's customer care number?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "On your gas bill, the cylinder, or the company's own website", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "The first result in a web search", "hi": "" } },
+        { "id": "c", "text": { "en": "A business listing with good reviews", "hi": "" } },
+        { "id": "d", "text": { "en": "A WhatsApp group for your neighbourhood", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — printed and official sources can't be bought to the top of a results page.", "hi": "" },
+        "wrong": { "en": "Scammers pay to rank fake helplines highly. Use the number on your bill, the cylinder, or the official site.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_005",
+      "type": "scenario",
+      "difficulty": 2,
+      "relatedKeyIds": ["l3_fake_helpline"],
+      "prompt": { "en": "You call a helpline you found online and the agent asks you to install a screen-sharing app so they can fix your booking. What is happening?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "They want to watch your screen and banking session — hang up", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "It is a normal support step; installing it is fine", "hi": "" } },
+        { "id": "c", "text": { "en": "They are checking whether your phone is compatible", "hi": "" } },
+        { "id": "d", "text": { "en": "It is safe as long as you close the app afterwards", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — screen sharing hands over your keystrokes and banking session. No gas agency needs it.", "hi": "" },
+        "wrong": { "en": "Screen-sharing gives them your screen, your typing and your banking session. Genuine support never asks for it.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_006",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_fake_helpline"],
+      "prompt": { "en": "Because you dialled the number yourself, the person who answers must be genuine.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Exactly — the trap is that the fake number was planted where you would look for it.", "hi": "" },
+        "wrong": { "en": "Calling out feels safer, which is the point. The number itself can be planted.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_007",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_booking_otp"],
+      "prompt": { "en": "A caller says your refill is stuck at the depot and needs the OTP on your phone to release it. What do you do?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Refuse — releasing a cylinder never needs an OTP", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Share it, since it only relates to the gas booking", "hi": "" } },
+        { "id": "c", "text": { "en": "Share only the first three digits", "hi": "" } },
+        { "id": "d", "text": { "en": "Share it if they already knew your address", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — an OTP authorises a transaction, never a delivery.", "hi": "" },
+        "wrong": { "en": "No delivery is ever unblocked by an OTP. That code is authorising something else.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_008",
+      "type": "scenario",
+      "difficulty": 3,
+      "relatedKeyIds": ["l3_booking_otp"],
+      "prompt": { "en": "The caller correctly reads out your name, address and last refill date before asking for the OTP. Does that make them genuine?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "No — leaked or bought data is exactly how they earn your trust", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Yes, only the agency could know the refill date", "hi": "" } },
+        { "id": "c", "text": { "en": "Yes, if they also know your distributor's name", "hi": "" } },
+        { "id": "d", "text": { "en": "No, but sharing the OTP is fine once they prove it", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — knowing your details proves they have data, not that they are your agency.", "hi": "" },
+        "wrong": { "en": "Customer data leaks and is resold. Accurate details prove nothing — and never justify sharing an OTP.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_009",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l3_safety_inspection"],
+      "prompt": { "en": "A man in uniform arrives unannounced for a \"mandatory\" gas safety inspection. What is the right first step?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Call your distributor to confirm the visit before letting him start", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Let him work, since inspections are compulsory", "hi": "" } },
+        { "id": "c", "text": { "en": "Ask to see his ID card and accept it as proof", "hi": "" } },
+        { "id": "d", "text": { "en": "Agree if he offers a discount for paying cash", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — one call to the distributor settles it, and uniforms and ID cards are easily faked.", "hi": "" },
+        "wrong": { "en": "Uniforms and ID cards are easy to fake. Verify the visit with your distributor before anyone touches the cylinder.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_010",
+      "type": "tf",
+      "difficulty": 2,
+      "relatedKeyIds": ["l3_safety_inspection"],
+      "prompt": { "en": "Paying a visiting technician in cash without a receipt is fine if he replaced a part.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Exactly — genuine work is charged at fixed rates with a receipt you can check against the agency.", "hi": "" },
+        "wrong": { "en": "No receipt means no record and no way to dispute it. Genuine agency work is receipted at fixed rates.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_011",
+      "type": "mcq",
+      "difficulty": 2,
+      "relatedKeyIds": ["l3_dealership_deposit"],
+      "prompt": { "en": "An advert offers you an LPG distributorship if you pay a refundable security deposit. What does this tell you?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "It is a scam — genuine selection never asks for money up front", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "It is genuine, since the deposit is refundable", "hi": "" } },
+        { "id": "c", "text": { "en": "It is genuine if the website looks professional", "hi": "" } },
+        { "id": "d", "text": { "en": "It is fine as long as you get a receipt", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — oil companies advertise distributorships only on their official portals, and never collect deposits this way.", "hi": "" },
+        "wrong": { "en": "\"Refundable\" is the hook. Genuine distributorship selection never asks you to transfer money up front.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_012",
+      "type": "scenario",
+      "difficulty": 3,
+      "relatedKeyIds": ["l3_dealership_deposit"],
+      "prompt": { "en": "Where should you check whether an LPG distributorship offer is real?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "On the oil company's own official portal", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "By calling the number in the advert", "hi": "" } },
+        { "id": "c", "text": { "en": "By checking whether the website has a padlock icon", "hi": "" } },
+        { "id": "d", "text": { "en": "By asking whoever forwarded you the advert", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — verify through the company's own channel, never through contact details the advert supplied.", "hi": "" },
+        "wrong": { "en": "Anything the advert gives you can be part of the scam. Check the oil company's official portal directly.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_013",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_subsidy_refund_upi"],
+      "prompt": { "en": "You are sent a UPI request to \"receive\" a pending gas subsidy. Approving it with your PIN will:", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Take money out of your account", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Credit the subsidy to your account", "hi": "" } },
+        { "id": "c", "text": { "en": "Only verify your identity", "hi": "" } },
+        { "id": "d", "text": { "en": "Register you for future subsidies", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — a collect request debits you. Money coming in never needs your PIN.", "hi": "" },
+        "wrong": { "en": "A collect request pulls money out. Receiving money never requires your UPI PIN.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_014",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": ["l3_subsidy_refund_upi"],
+      "prompt": { "en": "You need to enter your UPI PIN to receive money into your account.", "hi": "" },
+      "options": [
+        { "id": "true", "text": { "en": "True", "hi": "" } },
+        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+      ],
+      "feedback": {
+        "correct": { "en": "Exactly — the PIN authorises money leaving. Incoming payments need nothing from you.", "hi": "" },
+        "wrong": { "en": "The PIN only ever authorises money going out. If a \"refund\" asks for it, it is a withdrawal.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    },
+    {
+      "id": "q_l3_015",
+      "type": "scenario",
+      "difficulty": 3,
+      "relatedKeyIds": ["l3_subsidy_refund_upi", "l3_fake_helpline"],
+      "prompt": { "en": "After a \"subsidy refund\" debits your account, what is the most useful immediate step?", "hi": "" },
+      "options": [
+        { "id": "a", "text": { "en": "Report it on the 1930 cybercrime helpline straight away", "hi": "" }, "correct": true },
+        { "id": "b", "text": { "en": "Call the number that sent the request and ask for a reversal", "hi": "" } },
+        { "id": "c", "text": { "en": "Wait a few days to see whether it comes back", "hi": "" } },
+        { "id": "d", "text": { "en": "Approve a second request to cancel the first", "hi": "" } }
+      ],
+      "feedback": {
+        "correct": { "en": "Right — reporting fast on 1930 gives the best chance of freezing the money before it moves on.", "hi": "" },
+        "wrong": { "en": "Report on 1930 immediately. Speed decides whether the transfer can be frozen; the scammer's number will only mislead you.", "hi": "" }
+      },
+      "imageId": null,
+      "hotspots": null
+    }
+  ]
+}

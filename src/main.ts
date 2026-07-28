@@ -7,6 +7,7 @@ import { gameConfig } from '@/config/gameConfig';
 import { initServices, store, saveService } from '@/core/services';
 import { bus } from '@/core/EventBus';
 import { initKnowledgeCardBridge } from '@/ui/KnowledgeCardBridge';
+import { initUiClickSfx } from '@/audio/Sfx';
 import { initRouter } from '@/ui/router';
 import { showMainMenu } from '@/ui/screens/MainMenu';
 import { BootScene } from '@/scenes/BootScene';
@@ -16,6 +17,7 @@ import { GameScene } from '@/scenes/GameScene';
 // ---- Core services (framework-agnostic) ----
 initServices();
 initKnowledgeCardBridge();
+initUiClickSfx();
 
 // Apply accessibility settings to the document (text scale drives the --text-scale
 // token; reduced-motion is also honored via CSS media query + MatrixRain). Kept in

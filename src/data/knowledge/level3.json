@@ -1,0 +1,60 @@
+{
+  "levelId": "level3",
+  "topic": "lpg-scams",
+  "keys": [
+    {
+      "id": "l3_subsidy_kyc",
+      "order": 1,
+      "illustrationId": "card_lpg_kyc",
+      "title": { "en": "The eKYC Deadline Message", "hi": "" },
+      "explanation": { "en": "Messages warn that your LPG subsidy or connection stops today unless you finish eKYC through a link. Gas companies do require eKYC, and scammers hide behind that fact — but the real process happens at your distributor or in the official app, never through a link sent to you.", "hi": "" },
+      "example": { "en": "\"Your LPG connection will be deactivated tonight. Complete KYC: bit.ly/lpg-kyc\" — the page then asks for your Aadhaar, bank account and an OTP.", "hi": "" },
+      "takeaway": { "en": "Real eKYC never arrives as a deadline link. Walk into your distributor or use the official app.", "hi": "" }
+    },
+    {
+      "id": "l3_fake_helpline",
+      "order": 2,
+      "illustrationId": "card_lpg_helpline",
+      "title": { "en": "The Number You Searched For", "hi": "" },
+      "explanation": { "en": "Scammers pay to place fake \"gas agency customer care\" numbers at the top of search results and listing sites. You call them, so you already trust them — then they ask you to install a screen-sharing app or pay a small \"reconnection fee\".", "hi": "" },
+      "example": { "en": "A search for your agency's helpline returns a number that answers politely, then asks you to install AnyDesk so they can \"fix the booking\".", "hi": "" },
+      "takeaway": { "en": "Take helpline numbers from your gas bill, the cylinder, or the company's own website — not from search results.", "hi": "" }
+    },
+    {
+      "id": "l3_booking_otp",
+      "order": 3,
+      "illustrationId": "card_lpg_otp",
+      "title": { "en": "The Refill \"Reconfirmation\" OTP", "hi": "" },
+      "explanation": { "en": "A caller says your refill booking failed and reads back real details to sound genuine, then asks for the OTP to reconfirm it. Confirming a gas booking never needs an OTP from you — that code is authorising something else entirely.", "hi": "" },
+      "example": { "en": "\"Your cylinder is stuck at the depot, sir. Just tell me the 6-digit code so I can release it today.\"", "hi": "" },
+      "takeaway": { "en": "No delivery, refill, or refund is ever unblocked by giving someone an OTP.", "hi": "" }
+    },
+    {
+      "id": "l3_safety_inspection",
+      "order": 4,
+      "illustrationId": "card_lpg_inspection",
+      "title": { "en": "The Surprise Safety Check", "hi": "" },
+      "explanation": { "en": "Someone arrives in a uniform claiming a mandatory safety inspection, declares your pipe or regulator unsafe, swaps it for an overpriced part and demands cash. Genuine inspections are arranged through your distributor and charged at fixed, receipted rates.", "hi": "" },
+      "example": { "en": "A \"technician\" replaces a working rubber tube and asks for ₹1,500 in cash, with no receipt and no agency record of the visit.", "hi": "" },
+      "takeaway": { "en": "Call your distributor to verify any visit before letting anyone touch the cylinder — and never pay cash without a receipt.", "hi": "" }
+    },
+    {
+      "id": "l3_dealership_deposit",
+      "order": 5,
+      "illustrationId": "card_lpg_dealership",
+      "title": { "en": "The Distributorship That Costs a Deposit", "hi": "" },
+      "explanation": { "en": "Adverts and calls offer a gas agency dealership in your area for a registration fee or security deposit. Oil companies advertise distributorships only through their own official portals, and no stage of genuine selection asks you to transfer money to an individual.", "hi": "" },
+      "example": { "en": "A polished website invites you to \"book your LPG distributorship\" for a ₹50,000 refundable deposit to a personal account.", "hi": "" },
+      "takeaway": { "en": "A dealership that asks for money up front is a scam. Check the oil company's official portal instead.", "hi": "" }
+    },
+    {
+      "id": "l3_subsidy_refund_upi",
+      "order": 6,
+      "illustrationId": "card_lpg_refund",
+      "title": { "en": "The Subsidy \"Refund\" Request", "hi": "" },
+      "explanation": { "en": "You are told a pending gas subsidy is waiting and sent a UPI collect request or QR code to claim it. Approving a collect request or scanning a QR with your PIN sends money out of your account — it can never bring money in.", "hi": "" },
+      "example": { "en": "\"Your ₹237 subsidy is pending. Approve this request with your UPI PIN to receive it.\" — approving it debits you instead.", "hi": "" },
+      "takeaway": { "en": "Receiving money never needs your UPI PIN. If it asks for the PIN, it is taking, not giving.", "hi": "" }
+    }
+  ]
+}

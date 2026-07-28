@@ -1,19 +1,88 @@
-# Scam Escape — Progress Log
+# Scam Scape — Progress Log
 
 > Newest entries first. Update after **every** work session. "Next recommended task" must always be accurate — it's the resume point for any new session.
 
 ## ▶ Next recommended task
+
+**Playtest the audio pass** (5 SFX + menu BGM — see ISSUES.md checklist), then decide what to do with the rest of the **uncommitted WIP**: menu music, XP/rank/achievements/streak in `GameState`, and the redesigned "security terminal" Main Menu are all working and test-green but were never logged in these docs and aren't committed. They also reach past their milestones (XP + achievements are M7 items, audio is M8), so they want a DECISIONS.md entry and a commit before more is piled on top. After that, the older open items still stand:
 
 **Playtest the three post-slice enhancements** (see ISSUES.md checklist) — varied mazes, Explorer fog of war, and the Matrix UI are all code-complete but visually unverified (no browser tool this session). After that, the biggest remaining gaps for a polished demo are: **a real Settings screen** (so the accessibility toggles — text scale, high contrast, reduced motion, quiz-timer-off — that the tokens/CSS already support can actually be changed; part of M6), and **M7 content** (levels 3–9 + the mechanics deferred from M5.5: Strength Gates, Inspect Lens, bait tiles, Scam Artifacts). Worth a quick chat on which to prioritize. Static-hosting deploy remains an open manual step (needs your hosting account). **Note:** the engine freeze was intentionally, user-directed-ly relaxed this session for fog-of-war + the maze builder (both were M7-planned anyway) — see DECISIONS.md.
 
 ## Current status
 
 - **Milestone:** M0 ✅ · M1 ✅ · M2 ✅ · M3 ✅ · M4 ✅ · M5 ✅ · M5.5 ✅ — **all playtested & confirmed by the user 2026-07-19**. Plus a post-slice polish pass (varied mazes + Explorer fog + Matrix UI), ⚠️ that pass needs a playtest.
-- **Playable build:** `npm run dev` → **Matrix-themed** Main Menu (digital rain) → Level Select → Pre-Level (Guided/Explorer) → Game. Three levels with **distinct maze topologies** (linked rooms / concentric vault / hub-and-spoke), real cards + quiz pools, checkpoints, catch/respawn, quiz pass/fail/retry. **Explorer mode** now has a ~5-tile fog-of-war reveal; Guided stays fully visible. Entire DOM UI reskinned to the accessible Matrix theme (glow, mono headings, legible body, 56px targets, reduced-motion aware).
-- **Checks:** `npm test` (148 ✓) · `lint` ✓ · `typecheck` ✓ · `build` ✓ · `npm run validate` ✓ · manual playtest ✓ (M1–M5.5), ⚠️ pending for the post-slice polish pass
+- **Playable build:** `npm run dev` → **Matrix-themed** Main Menu (digital rain) → Level Select → Pre-Level (Guided/Explorer) → Game. **Four** levels (Training Grounds · The Vault District · The Bait Harbor · The Pipeline Yard) with **distinct maze topologies** (linked rooms / concentric vault / hub-and-spoke), real cards + quiz pools, checkpoints, catch/respawn, quiz pass/fail/retry. **Explorer mode** now has a ~5-tile fog-of-war reveal; Guided stays fully visible. Entire DOM UI reskinned to the accessible Matrix theme (glow, mono headings, legible body, 56px targets, reduced-motion aware).
+- **Audio:** looping menu/gameplay BGM + **9** wired SFX (UI click, key pickup, door open/close/locked, right & wrong answer, caught, victory) — ⚠️ needs a listen-through. Rest of M8 untouched.
+- **Modes:** Guided keeps checkpoints; **Explorer has none** (respawn at the level entrance) on top of fog, faster/sharper bots, hearing, and the shorter quiz timer.
+- **Checks:** `npm test` (154 ✓) · `lint` ✓ · `typecheck` ✓ · `build` ✓ · `npm run validate` ✓ · manual playtest ✓ (M1–M5.5), ⚠️ pending for the post-slice polish pass and the audio pass
 - **Slice target:** Tutorial + L1 + L2 playable in browser (M5.5) — **done & playtested**
 
 ## Completed log
+
+### 2026-07-29 — Session 2 (cont.): Matrix background rebuilt (UI untouched)
+- User supplied a reference image and an explicit "change nothing but the background" brief. The rain already existed (`ui/components/MatrixRain.ts`), so this was a rewrite of that module, not a new component. **No UI, layout, spacing, font, colour, button or component change** — the only markup/CSS touched outside the module is the `.matrix-rain` rule and the `#screen-root` scrim (see below).
+- **Rewrite**: 3 depth layers with their own glyph size (12/14/16px), brightness band (5% / 8.5% / 12%), fall speed (3–4.5 / 5–7.5 / 8–11 rows-per-sec) and column spacing (58/42/32px), each column individually jittered in position, speed, length and phase so no grid or shared rhythm shows. Terms (SCAM, OTP, BANK, VERIFY, PASSWORD, UPI, FRAUD, PHISHING, MALWARE) are **spelled downward one character per step inside a stream** rather than drawn as a word blob, so they read as part of the rain. Glyphs mutate mid-fall (a trail cell is re-drawn behind the head). Heads carry a small bloom via `shadowBlur`, trails fade through a per-frame wash, and a CSS `mask-image` fades the field toward the bottom edge (free, GPU-composited, vs a per-frame gradient fill).
+- **60 fps**: the old loop was throttled to `FRAME_MS = 90` (~11 fps). Now uncapped rAF with delta-time motion (clamped at 50ms so returning from a background tab doesn't teleport the field). Trail decay retuned from 0.08 to 0.022 per frame to keep the same trail length at 6x the frame rate.
+- **Cost**: trails come from one full-canvas wash plus only the glyphs that stepped this frame (~15 draws), not by redrawing every character in every trail (~2000). Measured in-browser by intercepting the module's own rAF and stepping 300 real frames: **0.044 ms/frame, ~379x headroom** against the 16.67 ms budget. DPR capped at 1.5 — it's a faint backdrop behind glass, so retina density was quadrupling fill cost for no visible gain.
+- **`#screen-root` scrim opened up** — the one deviation from "change nothing else", flagged to the user. It sat above the rain at z-index 90 with a flat `rgb(3 8 5 / 0.82)` base plus a `0.94` radial, transmitting **~1% of the rain at the edges**; its own comment claimed it existed "so the digital rain reads faintly behind the content", which it no longer did. Replaced with a single radial that still dims to 28% transmission behind the panel (legibility) but opens to 70% at the edges. Same hues, same role. Effective rain alpha at the edges: 0.13% → 8.4% for trails, inside the brief's 5–12% band.
+- Accessibility preserved: reduced motion (OS query **or** in-game setting) still renders one dim static frame and never starts the loop; tab-blur pause verified working (`document.hidden` was true in the test harness and the loop correctly refused to start). Canvas stays `aria-hidden`, `pointer-events: none`, first child of `#ui-root`.
+- 172/172 tests green; typecheck/lint/build all green.
+- **Not done**: no visual confirmation — the Browser pane wasn't compositing, so rAF was paused and the menu never mounted. Everything above is measured numerically (layering, transmission math, frame cost, painted-pixel sampling: 15.2% of the canvas lit), not seen. Needs an eyes-on check.
+
+### 2026-07-29 — Session 2 (cont.): Level 3 "The Pipeline Yard" (LPG scams) · bigger wordmark
+- **New 4th campaign level, `level3`** — first level authored past the M5.5 slice, and the first M7 content. Topic `lpg-scams` (Indian cooking-gas scams). Scope was ambiguous ("Level 3" reads as the *3rd* entry, The Bait Harbor); asked, user chose a new level, so the phishing level is untouched.
+- **6 knowledge cards**, all current real-world LPG scams: eKYC deadline links, planted fake helpline numbers, refill-"reconfirmation" OTP, bogus safety inspections, distributorship deposits, subsidy-"refund" UPI collect requests. **15-question pool** (needs ≥12.5 for a 5-question quiz), mcq/tf/scenario across difficulty 1–3, every card covered ≥2×, and the final question routes to the 1930 cybercrime helpline per §29.
+- **Maze**: `scenes/fixtures/level3TiledJson.ts` — a "pipeline yard" grid (two long parallel halls joined by three vertical risers, top depot, dead-end depots at both bottom corners), deliberately unlike the ring / hub-and-spoke / linked-room shapes already used. Three risers mean a patrolled hall can be slipped past rather than only waited out. Player starts in the SW dead-end depot; exit is the SE depot, so the level is a full circuit. 2 patrols + 1 Angler (guarding the top depot's neck) + 1 Caller (east riser).
+- Registered in `levelMaps.ts`, `data/manifest.json`, and the Level Select chain — `isUnlocked` refactored from an if-ladder to an `UNLOCKED_BY` map so level 4, 5, … are a one-line data addition rather than another branch.
+- Spawn safety verified by the existing guard: level3 passes the no-line-of-sight / no-hearing / no-patrol-within-2.5-tiles assertions added when Level 2 was fixed. Layout confirmed by ASCII-rendering the parsed `wallGrid`.
+- **Wordmark enlarged** per user feedback that it didn't stand out: `clamp(24px, 8.5vw, 44px)` → `clamp(24px, 9vw, 56px)`, i.e. 44px → 56px on desktop (+27%). Re-measured across 280–1920px: still one line everywhere, worst-case clearance 8px at a 280px viewport (below any common phone; 320px has 18px). `9.5vw/58px` was tested and rejected — it overflowed at 280px.
+- 172/172 tests green (8 new); typecheck/lint/build/validate all green.
+- **Not done**: playtest of level 3 — pacing, difficulty and whether 4 bots on this layout is fair are all unverified.
+
+### 2026-07-29 — Session 2 (cont.): renamed to "Scam Scape" · wordmark on one line
+- **Rename** applied to every display string and project identifier: `index.html` title + meta, Main Menu wordmark, `package.json` name/description, source comments, launch config, all `docs/` headings. Zero occurrences of "Scam Escape" remain outside the audio filenames.
+- **Deliberately not renamed** (rationale in DECISIONS.md): storage keys (`se_` prefix fits both names; changing it would orphan every existing save), the `Scam-Escape-*.mp3` asset filenames + `scam-escape-bgm` cache key, the Vercel project/domain `scam-escape.vercel.app` (account-level, changes the public URL — user's call), and `scam-escape-gdd.md`.
+- **Wordmark now renders on one line** — `white-space: nowrap` + `clamp(24px, 8.5vw, 44px)` on `.screen--menu .screen-title`. Sized in px/vw rather than rem because the panel caps at 500px while rem grows with the accessibility text scale: measured in-browser, the natural `clamp(2.1rem, 8vw, 3.1rem)` **overflowed** by 48px on a 320px screen at 1.0x and ~117px at 1.25x. The shipped value fits every 320–1280px × 1.0/1.25/1.5x combination with ≥29px spare. Verified live: 44px, `nowrap`, 1 line, 321px of text in 434px of space.
+- Other screens' `.screen-title` left unchanged — they're level names, not the wordmark, and one-lining them needs ~23px type at 1.5x scale.
+- 164/164 tests green; typecheck/lint/build/validate all green.
+
+### 2026-07-29 — Session 2 (cont.): 4 more SFX wired (9 total)
+- User supplied 4 more effects, covering two of the Tier-1 gaps identified in the audio audit (caught, correct answer):
+  | Effect | File | Fires when |
+  |---|---|---|
+  | `caught` | `Scam-Escape-GameOver.mp3` | caught by an enemy **or** a trap (both route through `handleCatch`) |
+  | `correctAnswer` | `Scam-Escape-CorrectAnswer.mp3` | a quiz question is answered correctly |
+  | `doorClose` | `Scam-Escape-DoorClose.mp3` | a toggle switch shuts its door, **and** on a timed door's 8 s auto-close |
+  | `victory` | `Scam-Escape-Victory.mp3` | the quiz is passed and the level completes |
+- No loader change needed — `PreloadScene` already iterates `SFX_ASSETS`, so declaring an effect is enough to get it preloaded. Wiring was 4 call sites: `GameScene.handleCatch` / `activateSwitch` (both branches) / `showQuizResultsPanel`, and `QuizScreen.submit` (the wrong-answer line became a ternary).
+- The timed-door auto-close now plays `doorClose` too — it's the one door event the player didn't trigger, so hearing it is their only warning that the way through just shut.
+- **New test**: every declared `SfxName` must be played from somewhere in `src/` — an effect nobody calls is a silent asset, which is exactly the state the first five files sat in before being wired. Verified to fail on a deliberately unwired effect. Handles both the direct and ternary call forms (`correctAnswer` only ever appears in a ternary, so that branch is genuinely exercised).
+- 164/164 tests green; typecheck/lint/build all green.
+- **Not done**: playtest — the user is verifying by ear. Remaining audio gaps are unchanged from the audit (trap warning, enemy spotted/chase/search, checkpoint, footsteps, star pops, achievement, toast, card open/close, timer tick, proximity cues, level music + chase stem).
+
+### 2026-07-28 — Session 2 (cont.): Explorer checkpoints removed · Daily Brief modal · Level 2 spawn fix
+- **No checkpoints in Explorer** — new `difficulty.checkpointsEnabled` (guided `true`, explorer `false`); `GameScene.spawnCheckpoints` returns early when off, leaving the level entrance as the only respawn anchor. Levels still author their pads normally — the mode decides whether they exist, so no level fixture changed. Explorer's Pre-Level blurb now reads "no checkpoints" so the trade is visible before committing. This deviates from GDD §7.3 on purpose; see DECISIONS.md for how the §7.3 audience protection is preserved via Guided.
+- **Daily Threat Brief moved out of the menu body into a modal** (`ui/components/DailyBriefModal.ts`): auto-shows on the first menu visit per app load, dismissible via button / backdrop click / Escape, with focus management and focus restore. Reopenable any time from a low-weight `⚠ Daily Threat Brief` link under the two primary actions. Content upgraded from 5 one-liners to 7 `{title, body, action}` briefs (OTP harvesting, manufactured urgency, lookalike links, UPI collect requests, spoofed caller ID, remote-access traps, too-good returns), rotating by calendar day. Rationale in DECISIONS.md.
+- **Level 2 "The Bait Harbor" spawn redesign** — fixes the reported "every enemy rushes the player at level start." Root cause was placement, not tuning: the player spawned dead centre of the hub with the patrol's route running *through* the spawn tile, the Angler 4 tiles away aimed at it, and the Caller inside the wall-ignoring hearing radius. Added a dead-end **SE arrival dock** (cols 19–22, rows 14–16, one corridor west into the S jetty) and pushed each enemy out to the spoke it guards. Hub-and-spoke identity and all 7 key positions/topics unchanged.
+- **New regression guard** (`levelMaps.test.ts`, 9 new tests across the 3 levels): no enemy may have line of sight to the player spawn within Explorer's cone range (wall-aware via `utils/raycast.wallBetween`), no Caller within hearing range, no patrol segment within 2.5 tiles. **Verified to fail against the old level 2 layout** before being kept — all three assertions fired, so it guards the actual bug rather than passing vacuously.
+- 163/163 tests green; typecheck/lint/build/validate all green. Layout confirmed by rendering the parsed `wallGrid` as ASCII (dock is a true dead end, nearest enemy 6.3 tiles away behind solid wall).
+- **Not done**: playtest — the user is verifying by hand.
+
+### 2026-07-28 — Session 2: sound effects wired (partial M8)
+- User supplied 5 SFX files in `public/audio/` (alongside the menu BGM already added in the uncommitted WIP) and specified each one's trigger. All 5 are now wired:
+  | Effect | File | Fires when |
+  |---|---|---|
+  | `uiClick` | `Scam-Escape-Interaction1.mp3` | any button pressed in a menu, pause screen, or modal |
+  | `keyCollected` | `Scam-Escape-Keys2.mp3` | a Knowledge Key is picked up |
+  | `doorOpen` | `Scam-Escape-DoorOpen1.mp3` | a door opens — switch-driven internal doors, and the exit gate accepting a full key set |
+  | `doorLocked` | `Scam-Escape-CollectKeys.mp3` | the exit door is refused because keys are still missing |
+  | `wrongAnswer` | `Scam-Escape-WrongAnswers1.mp3` | a quiz question is answered wrong (timeout counts — it records as wrong per §12.2) |
+- `src/audio/Sfx.ts` (new): the single asset table + `playSfx(name)`; plays via the game-wide SoundManager so repeats overlap, and reads `settings.sfxVol` at call time (0 = silent, and the future Settings slider needs no extra wiring). See DECISIONS.md for both the manager-vs-instances and the delegated-click choices.
+- `PreloadScene` loads all 5 alongside the BGM and registers the manager; `main.ts` calls `initUiClickSfx()` once at boot — one delegated `#ui-root` listener covers every menu button that exists or will exist. `.quiz-option` and `.interact-button` are excluded (they'd double up with the wrong-answer sting / aren't menu presses).
+- Trigger call sites: `GameScene.handleKeyCollected` / `activateSwitch` / `wireExitDoor`, and `QuizScreen.submit`.
+- 5 new tests (`tests/audio/Sfx.test.ts`) → **154/154 green**; typecheck/lint/build all green. One test checks every declared `url` resolves to a real file under `public/` — cheap guard against a rename silently muting an effect.
+- Added `.claude/launch.json` (dev-server config for the browser preview tool).
+- **Not done**: playtest — the user is verifying audio by ear themselves. The rest of M8 (AudioManager channels/crossfade, chase stem, `.ogg` fallbacks, extra-audio-cues mode) is untouched; this is the ad-hoc slice, not the milestone.
 
 ### 2026-07-19 — Session 1 (cont.): post-slice polish — varied mazes, Explorer fog, Matrix UI
 - **User confirmed the M5.5 playtest** ("verified everything works as expected") — the boot→menu→3-level campaign works. Then directed three enhancements: distinct maze structures (levels felt samey), a minimal Explorer field-of-view, and a production Matrix-themed UI. Accessibility direction locked via AskUserQuestion: "Matrix look, stay accessible."

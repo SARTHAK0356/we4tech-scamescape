@@ -55,6 +55,11 @@ body {
   z-index: 1;
   pointer-events: none;
   display: block;
+  background: #050608;
+  /* Streams fade out toward the bottom edge. Done as a mask rather than a
+     per-frame gradient fill: it's composited on the GPU and costs nothing. */
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgb(0 0 0 / 0.35) 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgb(0 0 0 / 0.35) 92%, transparent 100%);
 }
 
 /* Shared focus ring for keyboard accessibility across all interactive UI */

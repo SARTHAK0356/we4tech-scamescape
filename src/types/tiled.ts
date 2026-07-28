@@ -1,5 +1,5 @@
 /**
- * Minimal Tiled JSON (.tmj) map subset — only the fields the Scam Escape
+ * Minimal Tiled JSON (.tmj) map subset — only the fields the Scam Scape
  * pipeline reads (GDD §23 authoring contract). Not a full Tiled spec type;
  * extend as new fields are actually consumed.
  */

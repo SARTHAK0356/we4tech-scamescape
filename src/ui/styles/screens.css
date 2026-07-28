@@ -9,10 +9,16 @@
   align-items: center;
   justify-content: center;
   overflow-y: auto;
-  /* Semi-transparent vignette so the digital rain reads faintly behind the content. */
+  /* Vignette that dims *behind the panel* for legibility while letting the
+     digital rain read at the edges. The previous flat 0.82 base plus a 0.94
+     radial transmitted ~1% of the rain out there, which made the backdrop look
+     empty — same hues and same role, just no longer opaque. */
   background:
-    radial-gradient(120% 90% at 50% 30%, rgb(5 20 12 / 0.55), rgb(3 8 5 / 0.94) 70%),
-    rgb(3 8 5 / 0.82);
+    radial-gradient(70% 28% at 50% 105%, rgb(34 255 136 / 0.13), transparent 72%),
+    linear-gradient(rgb(34 255 136 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 255 136 / 0.025) 1px, transparent 1px),
+    radial-gradient(95% 75% at 50% 42%, rgb(5 20 12 / 0.72), rgb(3 8 5 / 0.3) 72%);
+  background-size: auto, 48px 48px, 48px 48px, auto, auto;
 }
 
 .screen {
@@ -54,6 +60,9 @@
 .screen-title {
   font-family: var(--font-display);
   font-weight: 700;
+  /* No `nowrap` here on purpose: these headings are level names ("The Vault
+     District"), not the wordmark. Forcing them onto one line needs ~23px type
+     at a 1.5x text scale — wrapping is the better failure. */
   font-size: clamp(1.9rem, 7vw, 2.6rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -71,6 +80,51 @@
   font-family: var(--font-body);
   color: var(--fg-dim);
   margin-bottom: 8px;
+}
+
+/* ---- Main menu: restrained holographic security terminal ---- */
+.screen--menu { position: relative; isolation: isolate; width: min(92%, 500px); gap: 16px; padding: 34px 32px 30px; overflow: hidden; background: repeating-linear-gradient(0deg, transparent 0 4px, rgb(108 255 178 / .035) 5px, transparent 6px), linear-gradient(135deg, rgb(20 20 20 / .66), rgb(6 12 9 / .76)); border: 1px solid rgb(34 255 136 / .35); border-radius: 16px; box-shadow: 0 0 0 1px rgb(108 255 178 / .06) inset, 0 0 34px rgb(34 255 136 / .16), 0 22px 70px rgb(0 0 0 / .45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: terminal-in 700ms cubic-bezier(.2,.8,.2,1) both, scan-lines 7s linear infinite; }
+.screen--menu::before, .screen--menu::after { position: absolute; z-index: -1; width: 22px; height: 22px; content: ''; border-color: rgb(108 255 178 / .72); border-style: solid; }
+.screen--menu::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.screen--menu::after { right: 12px; bottom: 12px; border-width: 0 1px 1px 0; }
+/* The wordmark always reads as one line. Sized in px/vw rather than rem on
+   purpose: `nowrap` plus a panel that stops growing at 500px means a rem-based
+   size overflows once the accessibility text scale reaches 1.25x (measured:
+   ~117px of overflow on a 320px screen). Body and UI text still scale — this
+   caps only the display title, which is already far above reading size. */
+.screen--menu .screen-title { margin-top: 2px; white-space: nowrap; font-size: clamp(24px, 9vw, 56px); letter-spacing: .14em; color: #6cffb2; text-shadow: 0 0 8px rgb(34 255 136 / .5), 0 0 26px rgb(34 255 136 / .23); animation: title-flicker 10s linear infinite; }
+.screen--menu .screen-title::before { display: none; }
+.network-map { position: absolute; inset: 0; z-index: -1; overflow: hidden; opacity: .38; pointer-events: none; background: linear-gradient(24deg, transparent 47%, rgb(34 255 136 / .11) 48%, transparent 49%), linear-gradient(150deg, transparent 48%, rgb(34 255 136 / .08) 49%, transparent 50%); }
+.network-map i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #6cffb2; box-shadow: 0 0 10px #22ff88; animation: node-pulse 4s ease-in-out infinite; }
+.network-map i:nth-child(1) { top: 18%; left: 8%; } .network-map i:nth-child(2) { top: 38%; left: 25%; animation-delay: .7s; } .network-map i:nth-child(3) { top: 12%; left: 48%; animation-delay: 1.5s; } .network-map i:nth-child(4) { top: 30%; right: 12%; animation-delay: 2s; } .network-map i:nth-child(5) { top: 60%; left: 12%; animation-delay: .3s; } .network-map i:nth-child(6) { top: 74%; left: 35%; animation-delay: 2.7s; } .network-map i:nth-child(7) { top: 56%; left: 55%; animation-delay: 1.3s; } .network-map i:nth-child(8) { top: 80%; right: 11%; animation-delay: 3.2s; } .network-map i:nth-child(n+9) { opacity: .5; }
+.menu-operations { display: grid; grid-template-columns: 1fr; gap: 9px; text-align: left; }
+.rank-card { padding: 11px 13px; border: 1px solid rgb(34 255 136 / .18); border-radius: 10px; background: rgb(3 12 7 / .34); }
+.rank-card__eyebrow, .menu-summary strong { display: block; color: rgb(108 255 178 / .62); font: .6rem var(--font-display); letter-spacing: .12em; }
+.rank-card > strong { display: block; margin: 2px 0 7px; color: #d9ffe9; font: 700 .94rem var(--font-display); }
+.rank-card small, .menu-summary small { color: rgb(217 255 233 / .62); font-size: .68rem; line-height: 1.35; }
+.xp-track { height: 3px; margin-bottom: 5px; overflow: hidden; background: rgb(108 255 178 / .1); } .xp-track i { display: block; height: 100%; background: #22ff88; box-shadow: 0 0 8px #22ff88; }
+/* Tertiary action — deliberately quieter than the two primary buttons, but still a 44px target. */
+.menu-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: 10px; background: none; color: rgb(255 193 69 / .82); font: .74rem var(--font-display); letter-spacing: .08em; cursor: pointer; transition: color 200ms ease, background 200ms ease; }
+.menu-link:hover { color: #ffc145; background: rgb(255 193 69 / .08); }
+.menu-link:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.screen--menu .screen-subtitle { margin: 0 0 12px; color: rgb(180 255 213 / .7); font-family: var(--font-display); font-size: .85rem; line-height: 1.6; letter-spacing: .04em; }
+.menu-action { display: flex; align-items: center; justify-content: center; gap: 12px; border-color: rgb(34 255 136 / .35); border-radius: 12px; background: linear-gradient(110deg, rgb(25 38 31 / .7), rgb(9 18 13 / .62)); box-shadow: inset 0 1px 0 rgb(197 255 220 / .06); transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background 250ms ease; animation: action-in 600ms cubic-bezier(.2,.8,.2,1) both; }
+.menu-action:nth-of-type(2) { animation-delay: 100ms; }
+.menu-action:hover { transform: translateY(-3px) scale(1.015); border-color: #6cffb2; background: linear-gradient(110deg, rgb(34 255 136 / .18), rgb(9 18 13 / .7)); box-shadow: 0 0 22px rgb(34 255 136 / .25), inset 0 1px 0 rgb(197 255 220 / .13); }
+.menu-action__icon { color: #6cffb2; font-size: .9em; text-shadow: 0 0 8px rgb(34 255 136 / .7); }
+.menu-summary { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 9px; padding-top: 4px; text-align: left; }
+.menu-summary small { display: block; } .library-orb { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; color: #d9ffe9; font: .7rem var(--font-display); background: radial-gradient(circle, #07150d 57%, transparent 59%), conic-gradient(#22ff88 var(--progress), rgb(34 255 136 / .14) 0); } .library-orb b { font-weight: 700; }
+.streak { border-left: 1px solid rgb(34 255 136 / .16); padding-left: 9px; display: flex; align-items: baseline; gap: 6px; } .streak b { color: #6cffb2; font: 700 .82rem var(--font-display); }
+.menu--accepted { animation: access-granted 220ms ease both; }
+@keyframes terminal-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes action-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes title-flicker { 0%, 91%, 93%, 100% { opacity: 1; } 92% { opacity: .78; } }
+@keyframes scan-lines { to { background-position: 0 48px, 0 0; } }
+@keyframes node-pulse { 0%, 100% { transform: scale(.7); opacity: .2; } 50% { transform: scale(1.4); opacity: .9; } }
+@keyframes access-granted { to { filter: brightness(1.24); transform: translateY(-3px) scale(1.01); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--menu, .screen--menu .screen-title, .menu-action, .network-map i, .menu--accepted { animation: none; }
 }
 
 .screen-back {

@@ -11,7 +11,7 @@ import type { LevelModeResult, Mode } from '@/types/save';
 
 const MODE_DESCRIPTIONS: Record<Mode, string> = {
   guided: 'Guided — relaxed pace, everything visible',
-  explorer: 'Explorer — fog of war, faster and sharper-eyed bots',
+  explorer: 'Explorer — fog of war, faster and sharper-eyed bots, no checkpoints',
 };
 
 function modeRatingText(result: LevelModeResult | undefined): string {

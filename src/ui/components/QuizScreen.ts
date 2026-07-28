@@ -18,6 +18,7 @@ import { store } from '@/core/services';
 import { localize } from '@/types/content';
 import type { Settings } from '@/types/save';
 import { showKnowledgeCardModal } from '@/ui/components/KnowledgeCardModal';
+import { playSfx } from '@/audio/Sfx';
 
 export interface QuizScreenConfig {
   /** null disables the countdown (Settings → quiz timer off, GDD §12.2). */
@@ -83,6 +84,8 @@ export function showQuizScreen(
     answered = true;
     clearTimer();
     session = submitAnswer(session, index, selectedOptionId, Date.now());
+    // Covers a timeout too — `submit(null)` records it as a wrong answer (§12.2).
+    playSfx(session.answers[index]?.correct ? 'correctAnswer' : 'wrongAnswer');
     render();
   }
 

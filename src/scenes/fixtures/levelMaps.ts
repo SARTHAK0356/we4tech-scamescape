@@ -9,6 +9,7 @@ import { buildTestTiledMap } from '@/scenes/fixtures/testLevelTiledJson';
 import { buildTutorialTiledMap } from '@/scenes/fixtures/tutorialTiledJson';
 import { buildLevel1TiledMap } from '@/scenes/fixtures/level1TiledJson';
 import { buildLevel2TiledMap } from '@/scenes/fixtures/level2TiledJson';
+import { buildLevel3TiledMap } from '@/scenes/fixtures/level3TiledJson';
 import type { TiledMapJSON } from '@/types/tiled';
 
 const LEVEL_MAP_BUILDERS: Record<string, () => TiledMapJSON> = {
@@ -16,6 +17,7 @@ const LEVEL_MAP_BUILDERS: Record<string, () => TiledMapJSON> = {
   tutorial: buildTutorialTiledMap,
   level1: buildLevel1TiledMap,
   level2: buildLevel2TiledMap,
+  level3: buildLevel3TiledMap,
 };
 
 export function getLevelTiledMap(levelId: string): TiledMapJSON {

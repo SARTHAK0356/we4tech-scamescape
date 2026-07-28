@@ -1,4 +1,4 @@
-# Scam Escape — Review Later
+# Scam Scape — Review Later
 
 > Deferred decisions, stretch goals, and "good enough for now" shortcuts to revisit. Add a GDD § reference where applicable.
 
@@ -17,6 +17,8 @@
 
 ## Shortcuts taken during development
 
+- **Audio is `.mp3`-only, no channel mixer** (§19, PLAN M8) — `MenuMusic`/`Sfx` read `musicVol`/`sfxVol` straight from the save at call time, which is enough for two independent volumes but isn't the GDD's music/sfx/ui channel abstraction (no crossfade, no chase stem layer, no ducking). The `.ogg`+`.m4a` fallbacks M8 calls for are also missing — fine for Chrome/Android, worth revisiting before iOS Safari. The BGM file is also **5.7 MB**, by far the largest asset in the build; re-encode at a lower bitrate during the M9 perf pass.
+- **No SFX for catch / checkpoint / quiz-correct / level-complete** — the 5 supplied cues cover the triggers the user specified; the GDD's ~24-cue list still has obvious gaps at the moments that most want feedback (getting caught, reaching a checkpoint, answering right, finishing a level). Also §20's "extra audio cues" accessibility mode (proximity ticks, every audio cue having a visual twin) is unbuilt.
 - **Single JS chunk warns >500 kB** (it's Phaser, ~322 kB gzip — expected per §21.1). At M6, code-split DOM screens via dynamic import (§27) and raise `chunkSizeWarningLimit`.
 - **`validate-content.ts` is a stub** — full zod + referential validation lands at M4 (checks listed in the script header).
 - **60 FPS on low-end device not yet verified** — perf ritual starts once there's real content (M2+).

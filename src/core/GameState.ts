@@ -56,6 +56,17 @@ function emptySession(): SessionState {
   return { levelId: null, mode: 'guided', keysCollected: [], catchCount: 0, startedAt: 0 };
 }
 
+function securityTitle(xp: number): string {
+  if (xp >= 1000) return 'Network Sentinel';
+  if (xp >= 500) return 'Threat Hunter';
+  if (xp >= 200) return 'Scam Analyst';
+  return 'Rookie Analyst';
+}
+
+function isoDate(at: number): string {
+  return new Date(at).toISOString().slice(0, 10);
+}
+
 // ---------- Reducers (pure) ----------
 
 export function reduce(state: State, action: Action): State {
@@ -83,9 +94,14 @@ export function reduce(state: State, action: Action): State {
           ? { ...already, views: already.views + 1 }
           : { at: action.at, views: 1, accuracy: { right: 0, wrong: 0 }, lastReviewedAt: null },
       };
+      const firstCollection = !already;
+      const achievements = { ...state.save.progress.achievements };
+      if (firstCollection && Object.keys(collected).length >= 3 && !achievements.intel_collector) {
+        achievements.intel_collector = action.at;
+      }
       return {
         ...state,
-        save: { ...state.save, updatedAt: action.at, knowledge: { collected } },
+        save: { ...state.save, updatedAt: action.at, knowledge: { collected }, progress: { ...state.save.progress, achievements } },
         session: state.session.keysCollected.includes(action.keyId)
           ? state.session
           : { ...state.session, keysCollected: [...state.session.keysCollected, action.keyId] },
@@ -147,22 +163,36 @@ export function reduce(state: State, action: Action): State {
         timeMs: action.timeMs,
         attempts: prevMode.attempts + 1,
       };
+      const firstCompletion = !prevMode.completed;
+      const starGain = Math.max(0, action.stars - prevMode.stars) * 25;
+      const xp = state.save.profile.xp + (firstCompletion ? 100 : 0) + starGain + (action.quizPct === 100 && prevMode.bestQuizPct < 100 ? 50 : 0);
+      const achievements = { ...state.save.progress.achievements };
+      if (firstCompletion && !achievements.first_case) achievements.first_case = action.at;
+      if (action.quizPct === 100 && !achievements.perfect_protocol) achievements.perfect_protocol = action.at;
+      if (state.session.catchCount === 0 && !achievements.clean_escape) achievements.clean_escape = action.at;
+      const today = isoDate(action.at);
+      const yesterday = isoDate(action.at - 86_400_000);
+      const review = state.save.review.lastReviewDate === today
+        ? state.save.review
+        : { lastReviewDate: today, streakDays: state.save.review.lastReviewDate === yesterday ? state.save.review.streakDays + 1 : 1 };
       return {
         ...state,
         save: {
           ...state.save,
           updatedAt: action.at,
-          profile: { ...state.save.profile, lastMode: action.mode },
+          profile: { ...state.save.profile, xp, title: securityTitle(xp), lastMode: action.mode },
           progress: {
             ...state.save.progress,
             // Tutorial completion is tracked as its own flag (§25.4), not just another `levels` entry,
             // since Level Select's unlock chain and the Settings "replay tutorial" toggle both key off it directly.
             tutorialDone: state.save.progress.tutorialDone || action.levelId === 'tutorial',
+            achievements,
             levels: {
               ...state.save.progress.levels,
               [action.levelId]: { ...prev, [action.mode]: next },
             },
           },
+          review,
         },
         session: emptySession(),
       };

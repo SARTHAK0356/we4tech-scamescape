@@ -1,4 +1,4 @@
-# Scam Escape — Complete Implementation Plan
+# Scam Scape — Complete Implementation Plan
 
 > Source of truth for *what* we're building and *in what order*. Tick checkboxes as tasks complete; log details in [PROGRESS.md](PROGRESS.md). Section references (§) point to `scam-escape-gdd.md`. Structure of this file is stable — don't rewrite casually.
 
@@ -115,7 +115,7 @@
 
 ## M7 — Full content & progression (~60 h)
 
-- [ ] Levels 3–9 + Final: Tiled maps + unique mechanics (L3 Expiry Doors · L4 Peel Check · L5 Verify-the-Name Bridges · L6 Two Phones · L7 Guaranteed-Return Vaults · L8 Document Drop · L9 Pressure Meter · Final Guardian Seals)
+- [~] Levels 3–9 + Final: Tiled maps + unique mechanics (L3 Expiry Doors · L4 Peel Check · L5 Verify-the-Name Bridges · L6 Two Phones · L7 Guaranteed-Return Vaults · L8 Document Drop · L9 Pressure Meter · Final Guardian Seals). **Level 3 built** as "The Pipeline Yard" (`level3`) — user-directed **LPG/cooking-gas scam** topic rather than the GDD's original L3 theme, 6 cards + 15 questions, pipeline-grid topology. Its Expiry Doors mechanic is **not** built (same existing-mechanics-only approach as M5.5); levels 4–9 unstarted
 - [ ] Enemy variants: Scanner drone, Collector, Supervisor, Ponzi, Mimic, Director
 - [ ] Themed traps: timer floors, scanner gates, collect-request plates, remote-control zones, conveyors, data-leak puddles, mirror walls
 - [ ] All knowledge cards (~60–70) + question pools (~150) in `data/` (validate in CI)
@@ -124,10 +124,10 @@
 - [ ] Library Review Mode (weighted mini-quiz, streak counter)
 - [ ] *Cut line if overrunning (§31 risk 6): ship 6 levels + Final*
 
-## M8 — Audio (~15 h)
+## M8 — Audio (~15 h) — *started early (ad-hoc pass, user-supplied assets)*
 
-- [ ] `AudioManager`: channels (music/sfx/ui), crossfade, chase stem layer, WebAudio unlock-on-gesture, `.ogg`+`.m4a`
-- [ ] ~24 SFX + music tracks (Kenney/freesound CC0, one coherent pack)
+- [~] `AudioManager`: `src/audio/{MenuMusic,Sfx}.ts` cover looping BGM + one-shot SFX, both honoring the saved `musicVol`/`sfxVol` at call time; WebAudio unlock-on-gesture comes free via Phaser's SoundManager. Still to do here: proper music/sfx/ui **channels**, crossfade, the chase stem layer, and `.ogg`+`.m4a` alongside the current `.mp3`-only assets
+- [~] ~24 SFX + music tracks — 1 BGM + **9** SFX supplied by the user and wired (UI click, key pickup, door open/close/locked, correct & wrong answer, caught, victory). Not from a single CC0 pack; ~15 cues still unauthored — the notable gaps are the enemy-state cues (spotted / chase / search), the trap warning telegraph, checkpoint, footsteps, star pops, achievement, and the §20 accessibility pair (quiz timer tick, proximity cues)
 - [ ] Extra-audio-cues mode (proximity ticks); every audio cue has a visual twin
 
 ## M9 — Polish & test (~35 h)

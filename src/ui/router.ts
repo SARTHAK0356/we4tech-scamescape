@@ -8,6 +8,7 @@
 
 import type { Mode } from '@/types/save';
 import { startMatrixRain, stopMatrixRain } from '@/ui/components/MatrixRain';
+import { startMenuMusic, stopMenuMusic } from '@/audio/MenuMusic';
 
 type StartLevelFn = (levelId: string, mode: Mode) => void;
 let startLevelImpl: StartLevelFn | null = null;
@@ -33,6 +34,7 @@ export function showScreen(render: (root: HTMLDivElement) => void): void {
   root.replaceChildren();
   root.style.display = '';
   startMatrixRain(); // menu screens show the digital-rain backdrop
+  startMenuMusic();
   render(root);
 }
 
@@ -41,6 +43,7 @@ export function hideScreens(): void {
   const root = getScreenRoot();
   root.replaceChildren();
   root.style.display = 'none';
+  stopMenuMusic();
   stopMatrixRain(); // gameplay owns the canvas — no rain over the maze
 }
 

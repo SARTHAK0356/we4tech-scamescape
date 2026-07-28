@@ -30,6 +30,7 @@ import { showLevelCardsPanel } from '@/ui/components/LevelCardsPanel';
 import { showToast } from '@/ui/components/Toast';
 import { showLevelSelect } from '@/ui/screens/LevelSelect';
 import { getLevelTiledMap } from '@/scenes/fixtures/levelMaps';
+import { playSfx } from '@/audio/Sfx';
 import { TILESET_KEY } from '@/utils/textureKeys';
 import type { Mode } from '@/types/save';
 import type { LevelBlueprint } from '@/types/tiled';
@@ -149,7 +150,13 @@ export class GameScene extends Phaser.Scene {
     return { layer, mapWidthPx: map.widthInPixels, mapHeightPx: map.heightInPixels };
   }
 
+  /**
+   * Explorer spawns no pads at all, leaving the level entrance as the only
+   * respawn anchor (see `difficulty.checkpointsEnabled`). Levels still author
+   * their checkpoints normally — the mode decides whether they exist.
+   */
   private spawnCheckpoints(blueprint: LevelBlueprint): void {
+    if (!difficultyConfig[this.mode].checkpointsEnabled) return;
     for (const cp of blueprint.checkpoints) this.checkpointSystem.spawn(cp.id, cp.x, cp.y, this.player);
   }
 
@@ -222,6 +229,7 @@ export class GameScene extends Phaser.Scene {
 
   private handleKeyCollected(key: KnowledgeKey): void {
     if (!key.collect()) return;
+    playSfx('keyCollected');
     const at = Date.now();
     store.dispatch({ type: 'KEY_COLLECTED', keyId: key.keyId, at });
     const collectedInLevel = store.getState().session.keysCollected.length;
@@ -236,15 +244,20 @@ export class GameScene extends Phaser.Scene {
     if (sw.kind === 'toggle') {
       door.setOpen(!door.isOpen());
       sw.setActiveVisual(door.isOpen());
+      playSfx(door.isOpen() ? 'doorOpen' : 'doorClose');
       return;
     }
     // Timed: open now, auto-close after 8s (GDD §7.5) unless re-triggered first.
     door.setOpen(true);
     sw.setActiveVisual(true);
+    playSfx('doorOpen');
     this.time.delayedCall(8000, () => {
       if (door.active) {
         door.setOpen(false);
         sw.setActiveVisual(false);
+        // The auto-close is the one door event the player didn't ask for —
+        // hearing it is the only warning that the way through just shut.
+        playSfx('doorClose');
       }
     });
   }
@@ -257,9 +270,11 @@ export class GameScene extends Phaser.Scene {
       onInteract: () => {
         const collected = store.getState().session.keysCollected.length;
         if (collected < this.totalKeys) {
+          playSfx('doorLocked');
           showToast(`Collect all keys before exiting (${collected}/${this.totalKeys})`);
           return;
         }
+        playSfx('doorOpen');
         this.launchQuiz();
       },
     };
@@ -313,6 +328,7 @@ export class GameScene extends Phaser.Scene {
     const catches = state.session.catchCount;
 
     if (result.passed) {
+      playSfx('victory');
       store.dispatch({
         type: 'LEVEL_COMPLETED',
         levelId: this.levelId,
@@ -343,6 +359,7 @@ export class GameScene extends Phaser.Scene {
     this.catchCooldownUntil = this.time.now + CATCH_COOLDOWN_MS;
     store.dispatch({ type: 'PLAYER_CAUGHT' });
     bus.emit('player:caught', { levelId: this.levelId, catchCount: store.getState().session.catchCount });
+    playSfx('caught');
     this.cameras.main.flash(150, 255, 107, 107);
     this.checkpointSystem.respawn(this.player);
     for (const enemy of this.enemies) enemy.reset();

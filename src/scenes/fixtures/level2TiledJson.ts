@@ -6,9 +6,18 @@
  * (see docs/DECISIONS.md); the first real Angler and first real Caller bots
  * both appear here as the GDD intends, and all 7 key topics are preserved.
  *
- * Layout (25×19): central hub, four spokes (N/S/E/W) to end rooms, plus two
- * diagonal jetty rooms (NE, SW) hung off the N and W ends for the 7th key and
- * the exit.
+ * Layout (25×19): an SE arrival dock (player start, dead-end), a central hub,
+ * four spokes (N/S/E/W) to end rooms, plus two diagonal jetty rooms (NE, SW)
+ * hung off the N and W ends for the 7th key and the exit.
+ *
+ * **The player does not start in the hub.** The hub is the crossroads every
+ * enemy converges on — spawning there put the patrol's own route across the
+ * spawn tile, the Angler four tiles away aimed straight at it, and the Caller
+ * inside hearing range, so the whole squad engaged before the player had
+ * touched a key. Enemies now sit out on the spokes they guard, and the player
+ * arrives from a walled-off dock with no line of sight to any of them
+ * (enforced by `levelMaps.test.ts`, which fails any level whose spawn is
+ * visible or audible at t=0).
  */
 
 import type { TiledMapJSON, TiledObjectLayer } from '@/types/tiled';
@@ -26,6 +35,7 @@ const ROOMS: RoomRect[] = [
   { col: 20, row: 8, w: 4, h: 4 }, // E jetty (cols 20-23, rows 8-11)
   { col: 19, row: 2, w: 4, h: 3 }, // NE jetty (cols 19-22, rows 2-4)
   { col: 2, row: 14, w: 4, h: 3 }, // SW jetty (cols 2-5, rows 14-16)
+  { col: 19, row: 14, w: 4, h: 3 }, // SE arrival dock (cols 19-22, rows 14-16)
 ];
 
 const CORRIDORS: CorridorSeg[] = [
@@ -35,6 +45,7 @@ const CORRIDORS: CorridorSeg[] = [
   { from: [14, 9], to: [20, 9] }, // hub → E
   { from: [14, 2], to: [19, 2] }, // N → NE
   { from: [2, 11], to: [2, 14] }, // W → SW
+  { from: [19, 16], to: [14, 16] }, // SE dock → S jetty (the only way out of the dock)
 ];
 
 export function buildLevel2TiledMap(): TiledMapJSON {
@@ -44,18 +55,21 @@ export function buildLevel2TiledMap(): TiledMapJSON {
     type: 'objectgroup',
     name: 'spawns',
     objects: [
-      o.player(12, 9), // start in the hub
-      // First real Angler — a lighthouse-style sweeper guarding the E spoke.
-      o.angler('harbor_angler', 16, 9, { sweepDegPerSec: 25, arcDeg: 120, facingDeg: 180 }),
-      o.patrolEnemy('harbor_patrol', 'patrol_h1', 9, 9), // roams the E–W spine
-      o.caller('harbor_caller', null, 12, 13), // first real Caller, on the S spoke
+      o.player(20, 15), // SE arrival dock — walled off from every patrol route
+      // First real Angler — a lighthouse sweeper guarding the far end of the E
+      // spoke, so the E jetty's key costs a timed run past it.
+      o.angler('harbor_angler', 18, 9, { sweepDegPerSec: 25, arcDeg: 120, facingDeg: 180 }),
+      o.patrolEnemy('harbor_patrol', 'patrol_h1', 6, 9), // starts at the far W end of the spine
+      o.caller('harbor_caller', null, 3, 10), // first real Caller, listening in the W jetty
     ],
   };
 
   const patrols: TiledObjectLayer = {
     type: 'objectgroup',
     name: 'patrols',
-    objects: [o.patrol('patrol_h1', true, [[6, 9], [18, 9]])],
+    // Sweeps the E–W spine through the hub — the level's main timing problem,
+    // met on the player's terms once they walk up the S spoke.
+    objects: [o.patrol('patrol_h1', true, [[6, 9], [16, 9]])],
   };
 
   const items: TiledObjectLayer = {
@@ -66,7 +80,7 @@ export function buildLevel2TiledMap(): TiledMapJSON {
       o.key('l2_hover_links', 21, 3), // NE
       o.key('l2_urgency_hook', 22, 9), // E
       o.key('l2_lookalike_domains', 2, 9), // W
-      o.key('l2_attachments', 12, 16), // S
+      o.key('l2_attachments', 12, 16), // S — the first key on the route out of the dock
       o.key('l2_report_and_delete', 13, 10), // hub
       o.key('l2_never_asks_password', 3, 15), // SW
     ],
@@ -76,7 +90,7 @@ export function buildLevel2TiledMap(): TiledMapJSON {
     type: 'objectgroup',
     name: 'logic',
     objects: [
-      o.checkpoint('cp_h1', 11, 9), // hub
+      o.checkpoint('cp_h1', 11, 10), // hub, one row off the patrol lane so respawns aren't instant re-catches
       o.checkpoint('cp_h2', 4, 15), // near exit
       o.trap('trap_h1', 12, 5, 2000), // N spoke
       o.trap('trap_h2', 7, 9, 1700), // W spoke
