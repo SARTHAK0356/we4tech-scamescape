@@ -8,6 +8,7 @@ import { initServices, store, saveService } from '@/core/services';
 import { bus } from '@/core/EventBus';
 import { initKnowledgeCardBridge } from '@/ui/KnowledgeCardBridge';
 import { initUiClickSfx } from '@/audio/Sfx';
+import { initInstallPrompt } from '@/ui/installPrompt';
 import { initRouter } from '@/ui/router';
 import { showMainMenu } from '@/ui/screens/MainMenu';
 import { BootScene } from '@/scenes/BootScene';
@@ -18,6 +19,22 @@ import { GameScene } from '@/scenes/GameScene';
 initServices();
 initKnowledgeCardBridge();
 initUiClickSfx();
+// Must run before the first menu renders — `beforeinstallprompt` fires early
+// and is only offered once.
+initInstallPrompt();
+
+/**
+ * Service worker: offline play + installability. Registered only for real
+ * builds — in dev it would serve stale modules and fight Vite's HMR.
+ */
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Offline support is an enhancement; a failed registration must never
+      // block the game from starting.
+    });
+  });
+}
 
 // Apply accessibility settings to the document (text scale drives the --text-scale
 // token; reduced-motion is also honored via CSS media query + MatrixRain). Kept in
@@ -38,7 +55,9 @@ const game = new Phaser.Game({
   parent: 'game-root',
   width: gameConfig.width,
   height: gameConfig.height,
-  backgroundColor: '#1E2233',
+  // Matches `--bg` in tokens.css, so letterbox bars and any gap around the maze
+  // read as the same surface as the menus rather than the old navy.
+  backgroundColor: '#050A07',
   roundPixels: true,
   physics: {
     default: 'arcade',

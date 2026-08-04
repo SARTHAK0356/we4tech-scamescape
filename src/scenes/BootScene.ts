@@ -10,7 +10,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.cameras.main.setBackgroundColor('#1E2233');
+    this.cameras.main.setBackgroundColor('#050A07');
     this.add
       .text(this.scale.width / 2, this.scale.height / 2, 'SCAM ESCAPE', {
         fontFamily: 'sans-serif',

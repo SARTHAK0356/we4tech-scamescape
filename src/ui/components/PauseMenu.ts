@@ -5,6 +5,7 @@
 
 import { showLevelCardsPanel } from '@/ui/components/LevelCardsPanel';
 import { showLibrary } from '@/ui/components/Library';
+import { isFullscreen, isFullscreenSupported, isStandaloneApp, toggleFullscreen } from '@/ui/fullscreen';
 
 export class PauseMenu {
   private overlay: HTMLDivElement | null = null;
@@ -30,8 +31,22 @@ export class PauseMenu {
       this.makeButton('Resume', () => this.hide()),
       this.makeButton("This level's cards", () => showLevelCardsPanel(this.levelId, () => {})),
       this.makeButton('Knowledge Library', () => showLibrary(() => {})),
-      this.makeButton('Quit to Level Select', () => this.quit()),
     );
+
+    // Reachable mid-level, so entering or leaving fullscreen doesn't mean
+    // quitting back to the main menu. Hidden where it can't work (iPhone
+    // Safari) or is meaningless (already installed as an app).
+    if (isFullscreenSupported() && !isStandaloneApp()) {
+      const label = (): string => (isFullscreen() ? 'Exit Fullscreen' : 'Fullscreen');
+      const btn = this.makeButton(label(), () => {
+        void toggleFullscreen().then(() => {
+          btn.textContent = label();
+        });
+      });
+      panel.appendChild(btn);
+    }
+
+    panel.appendChild(this.makeButton('Quit to Level Select', () => this.quit()));
 
     overlay.appendChild(panel);
     document.getElementById('ui-root')?.appendChild(overlay);

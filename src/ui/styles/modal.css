@@ -392,9 +392,10 @@
 /* ---- HUD ---- */
 .hud {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  /* Clears notches / rounded corners on phones held in landscape. */
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
   display: flex;
   justify-content: space-between;
   align-items: flex-start;

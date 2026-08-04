@@ -6,6 +6,7 @@
 
 import Phaser from 'phaser';
 import { normalize, type Vec2 } from '@/utils/geometry';
+import { PALETTE } from '@/utils/textureKeys';
 
 const BASE_RADIUS = 96;
 const THUMB_RADIUS = 40;
@@ -30,12 +31,12 @@ export class VirtualJoystick {
     this.centerY = height - MARGIN - r;
 
     this.base = scene.add
-      .circle(this.centerX, this.centerY, r, 0x1e2233, 0.25)
+      .circle(this.centerX, this.centerY, r, PALETTE.wall, 0.35)
       .setScrollFactor(0)
       .setDepth(1000)
-      .setStrokeStyle(2, 0xf7f9fc, 0.4);
+      .setStrokeStyle(2, PALETTE.accent, 0.5);
     this.thumb = scene.add
-      .circle(this.centerX, this.centerY, THUMB_RADIUS * scale, 0xf7f9fc, 0.55)
+      .circle(this.centerX, this.centerY, THUMB_RADIUS * scale, PALETTE.accentBright, 0.6)
       .setScrollFactor(0)
       .setDepth(1001);
 

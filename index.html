@@ -8,6 +8,24 @@
     />
     <meta name="description" content="Scam Scape — a stealth-maze game that teaches cyber-awareness." />
     <title>Scam Scape</title>
+
+    <!-- Tints the browser chrome / Android task switcher to match the game's darkest surface. -->
+    <meta name="theme-color" content="#050A07" />
+
+    <!-- iOS has no manifest `display` support: these are what make an
+         added-to-home-screen launch open chromeless instead of in Safari. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Scam Scape" />
+
+    <!-- Favicons. The generated favicon.svg is deliberately not referenced: it is a
+         1.5 MB base64 raster wrapped in an <svg> (no vector paths), so it renders
+         identically to the 8.7 KB PNG below at 170x the transfer cost. -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" sizes="any" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/src/ui/styles/tokens.css" />
     <link rel="stylesheet" href="/src/ui/styles/base.css" />
     <link rel="stylesheet" href="/src/ui/styles/hud.css" />
@@ -21,6 +39,12 @@
       <div id="game-root"></div>
       <!-- All textual UI (menus, cards, quiz, library…) renders here, above the canvas -->
       <div id="ui-root"></div>
+      <!-- Shown by CSS only on portrait touch screens; rotating dismisses it. -->
+      <div id="rotate-gate" role="alertdialog" aria-labelledby="rotate-gate-title">
+        <span class="rotate-gate__icon" aria-hidden="true">⟳</span>
+        <strong id="rotate-gate-title">Rotate your device</strong>
+        <p>Scam Scape is played in landscape. Turn your phone sideways to start.</p>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

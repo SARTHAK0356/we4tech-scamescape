@@ -10,7 +10,11 @@
 html,
 body {
   height: 100%;
+  /* dvh tracks mobile browser chrome as it collapses on scroll; `100%` stays as
+     the fallback for browsers that don't know the unit. */
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none; /* no pull-to-refresh / rubber-banding mid-game */
   background: var(--bg);
   font-family: var(--font-ui);
   font-size: var(--text-base);
@@ -23,6 +27,69 @@ body {
 #app {
   position: relative;
   height: 100%;
+  height: 100dvh;
+}
+
+/* ---- Rotate gate: portrait on a touch device ----
+   The maze is a 16:9 landscape view, so in portrait it collapses to an
+   unplayable strip. CSS-only and stateless on purpose — rotating the device
+   dismisses it, so there is nothing to get stuck in. `pointer: coarse` keeps it
+   off narrow desktop windows, which resize fine. */
+#rotate-gate {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  #rotate-gate .rotate-gate__icon {
+    font-size: 3rem;
+    color: var(--accent-bright);
+    text-shadow: var(--glow);
+    animation: rotate-hint 2.4s ease-in-out infinite;
+  }
+
+  #rotate-gate strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-bright);
+  }
+
+  #rotate-gate p {
+    max-width: 28ch;
+    color: var(--fg-dim);
+    line-height: 1.5;
+  }
+}
+
+@keyframes rotate-hint {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(78deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rotate-gate .rotate-gate__icon {
+    animation: none;
+  }
 }
 
 /* Phaser canvas layer */

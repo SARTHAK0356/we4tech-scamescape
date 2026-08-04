@@ -7,14 +7,50 @@
  * stays framework-agnostic and test-friendly).
  */
 
+/**
+ * Canvas palette — mirrors the DOM theme in `ui/styles/tokens.css` so the maze
+ * and the menus read as one product. This replaces the GDD §18 "Friendly
+ * Flat-Tech" palette (near-white `paper` floors on navy `ink` walls), which
+ * left gameplay rendering effectively in light mode while every menu was dark.
+ *
+ * Depth here comes from *edge light*, not fill luminance: on a dark theme every
+ * surface sits near-black, so walls are separated from floor by a lit rim
+ * rather than by being the darkest fill (the §18 rule, restated for a dark
+ * scene). Hazard/reward hues stay hue-distinct for colour-blind safety and are
+ * always paired with a shape, never colour alone.
+ */
 export const PALETTE = Object.freeze({
-  ink: 0x1e2233,
-  paper: 0xf7f9fc,
-  teal: 0x19b5a3,
-  coral: 0xff6b6b,
+  /** Deepest surface — matches `--bg`, and the Phaser canvas clear colour. */
+  void: 0x050a07,
+  /** Wall fill: the solid mass of the maze. */
+  wall: 0x050b08,
+  /** Wall rim light — what actually makes walls legible on a dark floor. */
+  wallEdge: 0x1f7a4a,
+  /** Wall top highlight, brightest structural line. */
+  wallEdgeLit: 0x2fe07a,
+  /** Walkable floor. */
+  floor: 0x0a140e,
+  /** Floor grid detail — kept under the §18 "≤8% contrast" rule so it never reads as an obstacle. */
+  floorGrid: 0x12211a,
+
+  /** Phosphor accents — `--accent` / `--accent-bright` / `--accent-dim`. */
+  accent: 0x2fe07a,
+  accentBright: 0x5effa0,
+  accentDim: 0x17693f,
+  /** Near-white green, `--fg` — highest-contrast mark in the scene. */
+  fg: 0xd9ffe9,
+
+  /** Semantic, hue-distinct (`--warn` / `--danger` / `--info`). */
   amber: 0xffc145,
-  sky: 0x4d9de0,
-  violet: 0x7c6ff0,
+  danger: 0xff5c6c,
+  info: 0x4db8e0,
+  /**
+   * Pushed magenta-ward from the DOM token's `#9d7cff`: as bot-variant colours,
+   * violet and the Caller's blue sat only 59° apart in hue, which is tight under a
+   * colour-vision deficiency. At `#c47cff` the three bot hues are ≥77° apart. The
+   * visor *shape* differs per variant too, so variant is never colour-only.
+   */
+  violet: 0xc47cff,
 });
 
 export const PLAYER_TEXTURE_KEYS = Object.freeze({

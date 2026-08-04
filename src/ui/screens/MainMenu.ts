@@ -4,6 +4,61 @@ import { showLibrary } from '@/ui/components/Library';
 import { store } from '@/core/services';
 import { contentService } from '@/core/ContentService';
 import { showDailyBrief, showDailyBriefOnFirstLoad } from '@/ui/components/DailyBriefModal';
+import { isFullscreen, isFullscreenSupported, isStandaloneApp, onFullscreenChange, toggleFullscreen } from '@/ui/fullscreen';
+import { canPromptInstall, isIosSafari, onInstallAvailabilityChange, promptInstall } from '@/ui/installPrompt';
+import { showToast } from '@/ui/components/Toast';
+
+/**
+ * Device-control button (fullscreen / install). Styled as a real outlined
+ * button rather than a ghost link — as a faint link the fullscreen option went
+ * unnoticed, which on a phone is the one control that most changes how the game
+ * feels.
+ */
+function utilityButton(icon: string, label: string, onClick: () => void): HTMLButtonElement {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-device-btn';
+  const i = document.createElement('span');
+  i.setAttribute('aria-hidden', 'true');
+  i.textContent = icon;
+  const text = document.createElement('span');
+  text.textContent = label;
+  btn.append(i, text);
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
+/**
+ * Fullscreen + install controls. Both are device-dependent, so each is only
+ * rendered where it can actually do something:
+ *   - Fullscreen is hidden when already installed (the OS gives full screen
+ *     anyway) and on iPhone Safari, which has no Fullscreen API.
+ *   - Install shows a real button on Chrome/Android once `beforeinstallprompt`
+ *     has fired, and Share-sheet instructions on iOS, which has no such event.
+ */
+function buildDeviceControls(row: HTMLDivElement): void {
+  row.replaceChildren();
+  const installed = isStandaloneApp();
+
+  if (!installed && isFullscreenSupported()) {
+    const label = isFullscreen() ? 'Exit Fullscreen' : 'Fullscreen';
+    row.appendChild(utilityButton('⛶', label, () => void toggleFullscreen()));
+  }
+
+  if (!installed && canPromptInstall()) {
+    row.appendChild(
+      utilityButton('⬇', 'Install App', () => {
+        void promptInstall();
+      }),
+    );
+  } else if (!installed && isIosSafari()) {
+    row.appendChild(
+      utilityButton('⬇', 'Install App', () => {
+        showToast('Tap Share, then "Add to Home Screen" to install.');
+      }),
+    );
+  }
+}
 
 export function showMainMenu(): void {
   showScreen((root) => {
@@ -16,15 +71,28 @@ export function showMainMenu(): void {
     for (let i = 0; i < 12; i++) network.appendChild(document.createElement('i'));
     wrap.appendChild(network);
 
+    /**
+     * Two column groups, in the same DOM order as the flat layout they replace.
+     * On normal screens `.menu-col` is `display: contents`, so these wrappers
+     * vanish and the panel stacks exactly as before — they only become real
+     * columns on short (phone-landscape) viewports, where a single stack
+     * overflowed by ~265px and forced scrolling.
+     */
+    const infoCol = document.createElement('div');
+    infoCol.className = 'menu-col menu-col--info';
+    const actionCol = document.createElement('div');
+    actionCol.className = 'menu-col menu-col--actions';
+    wrap.append(infoCol, actionCol);
+
     const title = document.createElement('h1');
     title.className = 'screen-title';
     title.textContent = 'Scam Scape';
-    wrap.appendChild(title);
+    infoCol.appendChild(title);
 
     const subtitle = document.createElement('p');
     subtitle.className = 'screen-subtitle';
     subtitle.textContent = 'Learn to spot scams — one maze at a time.';
-    wrap.appendChild(subtitle);
+    infoCol.appendChild(subtitle);
 
     const state = store.getState();
     const hasProgress = state.save.progress.tutorialDone || Object.keys(state.save.progress.levels).length > 0;
@@ -37,7 +105,7 @@ export function showMainMenu(): void {
     const operations = document.createElement('div');
     operations.className = 'menu-operations';
     operations.innerHTML = `<div class="rank-card"><span class="rank-card__eyebrow">SECURITY RANK // LVL ${level}</span><strong>${state.save.profile.title}</strong><div class="xp-track"><i style="width:${xpProgress / 2}%"></i></div><small>${xpProgress} / 200 XP to next clearance</small></div>`;
-    wrap.appendChild(operations);
+    infoCol.appendChild(operations);
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
@@ -47,7 +115,7 @@ export function showMainMenu(): void {
       wrap.classList.add('menu--accepted');
       window.setTimeout(() => showLevelSelect(), 220);
     });
-    wrap.appendChild(playBtn);
+    actionCol.appendChild(playBtn);
 
     const libraryBtn = document.createElement('button');
     libraryBtn.type = 'button';
@@ -57,7 +125,17 @@ export function showMainMenu(): void {
       wrap.classList.add('menu--accepted');
       window.setTimeout(() => showLibrary(() => {}), 220);
     });
-    wrap.appendChild(libraryBtn);
+    actionCol.appendChild(libraryBtn);
+
+    // Fullscreen / install. Rebuilt on change so the label follows the actual
+    // state and the install button appears the moment Chrome offers it.
+    const deviceRow = document.createElement('div');
+    deviceRow.className = 'menu-device-row';
+    buildDeviceControls(deviceRow);
+    actionCol.appendChild(deviceRow);
+    const rebuild = (): void => buildDeviceControls(deviceRow);
+    const offFullscreen = onFullscreenChange(rebuild);
+    const offInstall = onInstallAvailabilityChange(rebuild);
 
     // Secondary weight on purpose: the brief is available, not in the way.
     const briefBtn = document.createElement('button');
@@ -65,12 +143,22 @@ export function showMainMenu(): void {
     briefBtn.className = 'menu-link';
     briefBtn.innerHTML = '<span aria-hidden="true">⚠</span><span>Daily Threat Brief</span>';
     briefBtn.addEventListener('click', () => showDailyBrief());
-    wrap.appendChild(briefBtn);
+    actionCol.appendChild(briefBtn);
+
+    // Screens are torn down by `replaceChildren`, so drop the document-level
+    // listeners when this menu leaves the DOM.
+    new MutationObserver((_records, observer) => {
+      if (!wrap.isConnected) {
+        offFullscreen();
+        offInstall();
+        observer.disconnect();
+      }
+    }).observe(document.getElementById('ui-root')!, { childList: true, subtree: true });
 
     const summary = document.createElement('div');
     summary.className = 'menu-summary';
     summary.innerHTML = `<span class="library-orb" style="--progress:${allCards.length ? (cardCount / allCards.length) * 360 : 0}deg"><b>${cardCount}</b></span><span><strong>INTEL FILES</strong><small>${cardCount}/${allCards.length} collected</small></span><span class="streak"><b>STREAK ${state.save.review.streakDays}</b><small>day mission streak</small></span>`;
-    wrap.appendChild(summary);
+    actionCol.appendChild(summary);
     root.appendChild(wrap);
 
     // After the menu is mounted, so the brief lands on top of a drawn screen

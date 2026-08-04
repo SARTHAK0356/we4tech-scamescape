@@ -1,8 +1,16 @@
 /**
- * Procedurally generates greybox textures so gameplay systems are provable
- * before real art exists (GDD §18 sourcing plan: Kenney CC0 greybox → real
- * art later). All colors pull from the §18 palette. See docs/REVIEW-LATER.md
- * — replaced wholesale once real sprite sheets land (M7 content push).
+ * Procedurally generates the maze's canvas art from `PALETTE` (utils/textureKeys.ts),
+ * which mirrors the DOM theme in `ui/styles/tokens.css` — so the gameplay view and
+ * the menus read as one product rather than two.
+ *
+ * Everything is drawn with Phaser `Graphics`, which has no blur, so *glow is faked*
+ * by stacking a few progressively larger shapes at low alpha under each bright
+ * element (`glowCircle` / `glowRoundedRect`). That is what gives the phosphor look
+ * without shaders or image assets.
+ *
+ * Sprite dimensions are deliberately unchanged from the greybox versions (player 28,
+ * enemy 26, key 22, tile 32) — hitboxes, `setSize` calls and placement maths all key
+ * off these, so this is a pure repaint with no gameplay consequences.
  *
  * Phaser-dependent — keep pure constants in utils/textureKeys.ts instead.
  */
@@ -39,7 +47,45 @@ export {
 
 const PLAYER_SIZE = 28;
 
-/** Player: teal rounded body + a white wedge pointing in the facing direction (GDD §7.9 idle/walk stand-in). */
+/** Stacked translucent discs under a bright element — a blur-free bloom. */
+function glowCircle(
+  g: Phaser.GameObjects.Graphics,
+  x: number,
+  y: number,
+  radius: number,
+  color: number,
+  layers = 3,
+  strength = 0.22,
+): void {
+  for (let i = layers; i >= 1; i--) {
+    g.fillStyle(color, strength / (i + 1));
+    g.fillCircle(x, y, radius + i * 2.5);
+  }
+}
+
+/** Rounded-rect equivalent of `glowCircle`, for the bot bodies and prop tiles. */
+function glowRoundedRect(
+  g: Phaser.GameObjects.Graphics,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  color: number,
+  layers = 3,
+  strength = 0.2,
+): void {
+  for (let i = layers; i >= 1; i--) {
+    const pad = i * 2;
+    g.fillStyle(color, strength / (i + 1));
+    g.fillRoundedRect(x - pad, y - pad, w + pad * 2, h + pad * 2, r + pad);
+  }
+}
+
+/**
+ * Player: a lit phosphor core with a bright facing wedge — the highest-contrast
+ * thing on screen, so the player never gets lost against the maze (GDD §7.9).
+ */
 export function generatePlayerTextures(scene: Phaser.Scene): void {
   const dirs: Record<keyof typeof PLAYER_TEXTURE_KEYS, number> = {
     down: 90,
@@ -50,25 +96,28 @@ export function generatePlayerTextures(scene: Phaser.Scene): void {
   for (const [dir, angleDeg] of Object.entries(dirs)) {
     const key = PLAYER_TEXTURE_KEYS[dir as keyof typeof PLAYER_TEXTURE_KEYS];
     const g = scene.make.graphics({ x: 0, y: 0 }, false);
-    const r = PLAYER_SIZE / 2;
-    g.fillStyle(PALETTE.teal, 1);
-    g.fillCircle(r, r, r);
-    g.lineStyle(2, PALETTE.ink, 1);
-    g.strokeCircle(r, r, r - 1);
+    const c = PLAYER_SIZE / 2;
+    const bodyR = 9;
 
+    glowCircle(g, c, c, bodyR, PALETTE.accentBright, 3, 0.3);
+    g.fillStyle(PALETTE.accentDim, 1);
+    g.fillCircle(c, c, bodyR);
+    g.lineStyle(2, PALETTE.accentBright, 1);
+    g.strokeCircle(c, c, bodyR);
+
+    // Facing wedge in near-white green — reads at a glance even inside the fog radius.
     const angle = Phaser.Math.DegToRad(angleDeg);
-    const tipX = r + Math.cos(angle) * (r - 3);
-    const tipY = r + Math.sin(angle) * (r - 3);
-    const baseAngle1 = angle + Phaser.Math.DegToRad(140);
-    const baseAngle2 = angle - Phaser.Math.DegToRad(140);
-    g.fillStyle(PALETTE.paper, 1);
+    const tip = { x: c + Math.cos(angle) * (bodyR + 3), y: c + Math.sin(angle) * (bodyR + 3) };
+    const a1 = angle + Phaser.Math.DegToRad(145);
+    const a2 = angle - Phaser.Math.DegToRad(145);
+    g.fillStyle(PALETTE.fg, 1);
     g.fillTriangle(
-      tipX,
-      tipY,
-      r + Math.cos(baseAngle1) * 4,
-      r + Math.sin(baseAngle1) * 4,
-      r + Math.cos(baseAngle2) * 4,
-      r + Math.sin(baseAngle2) * 4,
+      tip.x,
+      tip.y,
+      c + Math.cos(a1) * 5,
+      c + Math.sin(a1) * 5,
+      c + Math.cos(a2) * 5,
+      c + Math.sin(a2) * 5,
     );
 
     g.generateTexture(key, PLAYER_SIZE, PLAYER_SIZE);
@@ -76,125 +125,189 @@ export function generatePlayerTextures(scene: Phaser.Scene): void {
   }
 }
 
-/** 2-frame tileset (floor, wall) laid out side by side so Tilemap.addTilesetImage slices it automatically. */
+/**
+ * 2-frame tileset (floor, wall) side by side so `Tilemap.addTilesetImage` slices it.
+ *
+ * Walls are separated from floor by a lit rim rather than by fill luminance: on a
+ * dark theme every fill sits near-black, so an edge is what actually communicates
+ * "solid". Floor detail stays under the §18 ≤8%-contrast rule so it never reads as
+ * an obstacle.
+ */
 export function generateTileset(scene: Phaser.Scene, tileSize: number): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // Frame 0: floor
-  g.fillStyle(PALETTE.paper, 1);
+  // Frame 0: floor — faint grid, like a dim terminal substrate.
+  g.fillStyle(PALETTE.floor, 1);
   g.fillRect(0, 0, tileSize, tileSize);
-  g.lineStyle(1, 0xd8dee9, 1);
-  g.strokeRect(0.5, 0.5, tileSize - 1, tileSize - 1);
+  g.lineStyle(1, PALETTE.floorGrid, 1);
+  g.beginPath();
+  g.moveTo(tileSize - 0.5, 0);
+  g.lineTo(tileSize - 0.5, tileSize);
+  g.moveTo(0, tileSize - 0.5);
+  g.lineTo(tileSize, tileSize - 0.5);
+  g.strokePath();
+  // Centre tick — barely-there detail that keeps large floors from looking flat.
+  g.fillStyle(PALETTE.floorGrid, 1);
+  g.fillRect(tileSize / 2 - 1, tileSize / 2 - 1, 2, 2);
 
-  // Frame 1: wall (darkest value in scene, per GDD §18)
-  g.fillStyle(PALETTE.ink, 1);
-  g.fillRect(tileSize, 0, tileSize, tileSize);
-  g.lineStyle(1, 0x343a52, 1);
-  g.strokeRect(tileSize + 0.5, 0.5, tileSize - 1, tileSize - 1);
+  // Frame 1: wall — dark mass, rim-lit so the maze geometry is unmistakable.
+  const wx = tileSize;
+  g.fillStyle(PALETTE.wall, 1);
+  g.fillRect(wx, 0, tileSize, tileSize);
+  g.lineStyle(2, PALETTE.wallEdge, 0.55);
+  g.strokeRect(wx + 1, 1, tileSize - 2, tileSize - 2);
+  g.lineStyle(1, PALETTE.wallEdgeLit, 0.4);
+  g.beginPath();
+  g.moveTo(wx + 2, 1.5);
+  g.lineTo(wx + tileSize - 2, 1.5);
+  g.strokePath();
 
   g.generateTexture(TILESET_KEY, tileSize * 2, tileSize);
   g.destroy();
 }
 
-/** Placeholder interactable prop (amber = "interactable" language, GDD §7.5). */
+/** Interactable prop — amber is the "you can use this" language (GDD §7.5). */
 export function generateLeverTexture(scene: Phaser.Scene): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   const size = 24;
+  const inset = 4;
+  const box = size - inset * 2;
+  glowRoundedRect(g, inset, inset, box, box, 4, PALETTE.amber, 3, 0.3);
+  g.fillStyle(PALETTE.wall, 1);
+  g.fillRoundedRect(inset, inset, box, box, 4);
+  g.lineStyle(2, PALETTE.amber, 1);
+  g.strokeRoundedRect(inset, inset, box, box, 4);
   g.fillStyle(PALETTE.amber, 1);
-  g.fillRoundedRect(0, 0, size, size, 4);
-  g.lineStyle(2, PALETTE.ink, 1);
-  g.strokeRoundedRect(1, 1, size - 2, size - 2, 4);
+  g.fillRect(size / 2 - 1.5, inset + 3, 3, box - 6);
   g.generateTexture(LEVER_TEXTURE_KEY, size, size);
   g.destroy();
 }
 
-/** Knowledge Key: amber diamond (GDD §7.8: bob + glow pulse applied by the entity itself). */
+/** Knowledge Key: amber diamond with a lit core (bob + pulse are applied by the entity). */
 export function generateKeyTexture(scene: Phaser.Scene): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   const size = 22;
-  const half = size / 2;
+  const c = size / 2;
+  const r = 7;
+
+  glowCircle(g, c, c, r, PALETTE.amber, 3, 0.34);
+  const diamond = (rad: number) => [
+    { x: c, y: c - rad },
+    { x: c + rad, y: c },
+    { x: c, y: c + rad },
+    { x: c - rad, y: c },
+  ];
   g.fillStyle(PALETTE.amber, 1);
-  g.fillPoints(
-    [
-      { x: half, y: 0 },
-      { x: size, y: half },
-      { x: half, y: size },
-      { x: 0, y: half },
-    ],
-    true,
-  );
-  g.lineStyle(2, PALETTE.ink, 1);
-  g.strokePoints(
-    [
-      { x: half, y: 1 },
-      { x: size - 1, y: half },
-      { x: half, y: size - 1 },
-      { x: 1, y: half },
-    ],
-    true,
-  );
+  g.fillPoints(diamond(r), true);
+  g.fillStyle(PALETTE.fg, 0.9);
+  g.fillPoints(diamond(r * 0.42), true);
   g.generateTexture(KEY_TEXTURE_KEY, size, size);
   g.destroy();
 }
 
-/** Door: locked (coral, closed padlock look) vs unlocked (teal, open) — GDD §7.5. */
+/** Door: locked reads as a barred hazard, unlocked as an open lit gateway (GDD §7.5). */
 export function generateDoorTextures(scene: Phaser.Scene, tileSize: number): void {
-  const draw = (key: string, color: number, openGap: boolean): void => {
+  const draw = (key: string, color: number, open: boolean): void => {
     const g = scene.make.graphics({ x: 0, y: 0 }, false);
-    g.fillStyle(color, 1);
-    if (openGap) {
-      g.fillRect(0, 0, tileSize * 0.3, tileSize);
-      g.fillRect(tileSize * 0.7, 0, tileSize * 0.3, tileSize);
+    g.fillStyle(PALETTE.wall, 1);
+    g.fillRect(0, 0, tileSize, tileSize);
+
+    if (open) {
+      // Two lit jambs with a clear gap between them — the way through.
+      glowRoundedRect(g, 0, 0, tileSize * 0.26, tileSize, 2, color, 2, 0.3);
+      glowRoundedRect(g, tileSize * 0.74, 0, tileSize * 0.26, tileSize, 2, color, 2, 0.3);
+      g.fillStyle(color, 1);
+      g.fillRect(0, 0, tileSize * 0.26, tileSize);
+      g.fillRect(tileSize * 0.74, 0, tileSize * 0.26, tileSize);
     } else {
+      g.fillStyle(color, 0.18);
       g.fillRect(0, 0, tileSize, tileSize);
+      // Horizontal bars: a shape difference, so locked/unlocked isn't colour-only.
+      g.fillStyle(color, 1);
+      for (let i = 0; i < 4; i++) g.fillRect(2, 4 + i * 8, tileSize - 4, 3);
+      g.lineStyle(2, color, 1);
+      g.strokeRect(1, 1, tileSize - 2, tileSize - 2);
     }
-    g.lineStyle(2, PALETTE.ink, 1);
-    g.strokeRect(1, 1, tileSize - 2, tileSize - 2);
     g.generateTexture(key, tileSize, tileSize);
     g.destroy();
   };
-  draw(DOOR_TEXTURE_KEYS.locked, PALETTE.coral, false);
-  draw(DOOR_TEXTURE_KEYS.unlocked, PALETTE.teal, true);
+  draw(DOOR_TEXTURE_KEYS.locked, PALETTE.danger, false);
+  draw(DOOR_TEXTURE_KEYS.unlocked, PALETTE.accentBright, true);
 }
 
-/** Checkpoint pad: teal ring on the floor (GDD §7.3: glowing floor pads). */
+/** Checkpoint pad: a lit ring on the floor (GDD §7.3). */
 export function generateCheckpointTexture(scene: Phaser.Scene, tileSize: number): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
-  const r = tileSize * 0.4;
-  g.lineStyle(4, PALETTE.teal, 1);
-  g.strokeCircle(tileSize / 2, tileSize / 2, r);
+  const c = tileSize / 2;
+  const r = tileSize * 0.32;
+  for (let i = 3; i >= 1; i--) {
+    g.lineStyle(2 + i * 2, PALETTE.accent, 0.12 / i);
+    g.strokeCircle(c, c, r);
+  }
+  g.lineStyle(3, PALETTE.accentBright, 1);
+  g.strokeCircle(c, c, r);
+  g.fillStyle(PALETTE.accentBright, 0.85);
+  g.fillCircle(c, c, 2.5);
   g.generateTexture(CHECKPOINT_TEXTURE_KEY, tileSize, tileSize);
   g.destroy();
 }
 
-/** Firewall beam: thin coral bar; phase (safe/warning/active) is applied at runtime via alpha/tint. */
+/** Firewall beam: hot core inside a danger-coloured bloom; phase is tinted at runtime. */
 export function generateFirewallTexture(scene: Phaser.Scene): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   const w = 30;
   const h = 8;
-  g.fillStyle(PALETTE.coral, 1);
-  g.fillRect(0, 0, w, h);
+  for (let i = 3; i >= 1; i--) {
+    g.fillStyle(PALETTE.danger, 0.2 / i);
+    g.fillRect(0, h / 2 - (h / 2 + i * 1.5), w, h + i * 3);
+  }
+  g.fillStyle(PALETTE.danger, 1);
+  g.fillRect(0, 1, w, h - 2);
+  g.fillStyle(PALETTE.fg, 0.75);
+  g.fillRect(0, h / 2 - 1, w, 2);
   g.generateTexture(FIREWALL_TEXTURE_KEY, w, h);
   g.destroy();
 }
 
-/** Enemy body: coral square with a variant-colored visor stripe (violet/sky) so bot types are distinguishable at a glance. */
+/**
+ * Scam Bots: one silhouette family (dark rounded chassis + lit visor) so *colour and
+ * accessory*, not shape-reading, carry the variant — GDD §18. Hues stay far apart for
+ * colour-blind safety, and the visor shape differs per variant as a second channel.
+ */
 export function generateEnemyTextures(scene: Phaser.Scene): void {
   const size = 26;
-  const visorColors: Record<keyof typeof ENEMY_TEXTURE_KEYS, number> = {
-    patrol: PALETTE.coral,
+  const variants: Record<keyof typeof ENEMY_TEXTURE_KEYS, number> = {
+    patrol: PALETTE.danger,
     angler: PALETTE.violet,
-    caller: PALETTE.sky,
+    caller: PALETTE.info,
   };
-  for (const [variant, visor] of Object.entries(visorColors)) {
+  for (const [variant, accent] of Object.entries(variants)) {
     const key = ENEMY_TEXTURE_KEYS[variant as keyof typeof ENEMY_TEXTURE_KEYS];
     const g = scene.make.graphics({ x: 0, y: 0 }, false);
-    g.fillStyle(PALETTE.ink, 1);
-    g.fillRoundedRect(0, 0, size, size, 6);
-    g.lineStyle(2, visor, 1);
-    g.strokeRoundedRect(1, 1, size - 2, size - 2, 6);
-    g.fillStyle(visor, 1);
-    g.fillRect(size * 0.2, size * 0.4, size * 0.6, size * 0.2);
+    const inset = 3;
+    const box = size - inset * 2;
+
+    glowRoundedRect(g, inset, inset, box, box, 6, accent, 3, 0.26);
+    g.fillStyle(PALETTE.wall, 1);
+    g.fillRoundedRect(inset, inset, box, box, 6);
+    g.lineStyle(2, accent, 0.95);
+    g.strokeRoundedRect(inset, inset, box, box, 6);
+
+    // Visor: full bar (patrol), narrow lamp (angler), split earpieces (caller).
+    g.fillStyle(accent, 1);
+    const vy = inset + box * 0.34;
+    const vh = box * 0.22;
+    if (variant === 'angler') {
+      g.fillRect(inset + box * 0.34, vy, box * 0.32, vh);
+    } else if (variant === 'caller') {
+      g.fillRect(inset + box * 0.1, vy, box * 0.24, vh);
+      g.fillRect(inset + box * 0.66, vy, box * 0.24, vh);
+    } else {
+      g.fillRect(inset + box * 0.14, vy, box * 0.72, vh);
+    }
+    g.fillStyle(PALETTE.fg, 0.5);
+    g.fillRect(inset + box * 0.14, vy, box * 0.72, 1);
+
     g.generateTexture(key, size, size);
     g.destroy();
   }

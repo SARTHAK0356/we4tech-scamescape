@@ -9,6 +9,9 @@
   align-items: center;
   justify-content: center;
   overflow-y: auto;
+  /* Keep menu panels clear of notches and home indicators. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
   /* Vignette that dims *behind the panel* for legibility while letting the
      digital rain read at the edges. The previous flat 0.82 base plus a 0.94
      radial transmitted ~1% of the rain out there, which made the backdrop look
@@ -107,6 +110,160 @@
 .menu-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: 10px; background: none; color: rgb(255 193 69 / .82); font: .74rem var(--font-display); letter-spacing: .08em; cursor: pointer; transition: color 200ms ease, background 200ms ease; }
 .menu-link:hover { color: #ffc145; background: rgb(255 193 69 / .08); }
 .menu-link:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+/* Device controls (fullscreen / install). Outlined and phosphor-lit rather than
+   ghost links: fullscreen is the highest-impact control on a phone, and as a
+   faint link it was being missed entirely. */
+.menu-device-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.menu-device-row:empty { display: none; }
+.menu-device-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 1 1 auto; min-height: 44px; padding: 8px 16px;
+  border: 1px solid rgb(34 255 136 / .55); border-radius: 10px;
+  background: rgb(34 255 136 / .09); color: #6cffb2;
+  font: 700 .78rem var(--font-display); letter-spacing: .08em; cursor: pointer;
+  box-shadow: inset 0 0 12px rgb(34 255 136 / .07);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.menu-device-btn:hover { border-color: #6cffb2; background: rgb(34 255 136 / .18); box-shadow: 0 0 16px rgb(34 255 136 / .28); transform: translateY(-1px); }
+.menu-device-btn:active { transform: translateY(0); }
+.menu-device-btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.menu-device-btn > span:first-child { font-size: 1em; }
+
+/* On touch devices fullscreen matters most, so give it full width and a
+   pulse on first paint to draw the eye once. */
+@media (pointer: coarse) {
+  .menu-device-btn { flex: 1 0 100%; min-height: 48px; font-size: .82rem; }
+  .menu-device-row > .menu-device-btn:first-child { animation: device-btn-attention 2.6s ease-out 3; }
+}
+
+@keyframes device-btn-attention {
+  0%, 100% { box-shadow: inset 0 0 12px rgb(34 255 136 / .07); }
+  50% { box-shadow: 0 0 18px rgb(34 255 136 / .45), inset 0 0 12px rgb(34 255 136 / .12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-device-row > .menu-device-btn:first-child { animation: none; }
+}
+
+/* The column wrappers are inert until the short-viewport rules below claim them,
+   so the default (tall) layout is exactly the flat stack it has always been. */
+.menu-col { display: contents; }
+
+/* ---- Short viewports (phones held in landscape) ----
+   A phone in landscape is ~360px tall. The menu stacked to 606px there and the
+   pre-level panel to 501px, so both scrolled — and a menu you have to scroll to
+   find "Play" in is a menu that failed. These screens have a fixed, knowable
+   amount of content, so they should *fit*; only genuine lists (Level Select,
+   Knowledge Library) are allowed to scroll. Wide-but-short means the space is
+   horizontal, so the fixed screens go two-column and the vertical padding,
+   gaps and display type all tighten. Tap targets stay at the 56px minimum. */
+@media (max-height: 560px) {
+  .screen {
+    padding: 14px 18px;
+    gap: 8px;
+  }
+
+  .screen-title {
+    font-size: clamp(1.3rem, 4.2vh, 1.7rem);
+  }
+
+  .screen-subtitle {
+    font-size: 0.78rem;
+    margin-bottom: 0;
+  }
+
+  /* Main menu: identity on the left, actions on the right. */
+  .screen--menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    column-gap: 18px;
+    width: min(96%, 660px);
+    padding: 14px 18px;
+  }
+
+  .menu-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .screen--menu .screen-title {
+    margin-top: 0;
+    font-size: clamp(20px, 6.5vh, 34px);
+  }
+
+  .rank-card {
+    padding: 8px 10px;
+  }
+
+  .rank-card > strong {
+    margin: 1px 0 5px;
+  }
+
+  /* Compact the secondary rows so the two 56px actions keep their full size. */
+  .menu-link {
+    min-height: 36px;
+    padding: 4px;
+  }
+
+  .menu-summary {
+    gap: 7px;
+    padding-top: 0;
+  }
+
+  /* Pre-level: the two mode cards sit side by side instead of stacked. */
+  .screen--pre-level .mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+/* Very short (older/smaller phones in landscape, ~320px tall): drop decorative
+   text and squeeze chrome rather than let anything essential fall off screen.
+   Primary buttons keep the 56px tap-target minimum throughout — the space comes
+   out of padding, gaps and ornament, never out of what you have to hit. */
+@media (max-height: 430px) {
+  .screen--menu .screen-subtitle {
+    display: none;
+  }
+
+  .screen {
+    padding: 8px 14px;
+    gap: 6px;
+  }
+
+  .screen--menu {
+    column-gap: 14px;
+    padding: 8px 14px;
+  }
+
+  .menu-col {
+    gap: 6px;
+  }
+
+  .screen-back {
+    padding: 2px 4px;
+    font-size: 0.85rem;
+  }
+
+  .mode-toggle {
+    margin: 0;
+  }
+
+  .screen--pre-level .mode-button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .mode-button-rating {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+}
 .screen--menu .screen-subtitle { margin: 0 0 12px; color: rgb(180 255 213 / .7); font-family: var(--font-display); font-size: .85rem; line-height: 1.6; letter-spacing: .04em; }
 .menu-action { display: flex; align-items: center; justify-content: center; gap: 12px; border-color: rgb(34 255 136 / .35); border-radius: 12px; background: linear-gradient(110deg, rgb(25 38 31 / .7), rgb(9 18 13 / .62)); box-shadow: inset 0 1px 0 rgb(197 255 220 / .06); transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background 250ms ease; animation: action-in 600ms cubic-bezier(.2,.8,.2,1) both; }
 .menu-action:nth-of-type(2) { animation-delay: 100ms; }

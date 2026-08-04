@@ -4,6 +4,7 @@
  */
 
 import { showScreen, startLevel } from '@/ui/router';
+import { requestFullscreenOnGesture } from '@/ui/fullscreen';
 import { showLevelSelect } from '@/ui/screens/LevelSelect';
 import { contentService } from '@/core/ContentService';
 import { store } from '@/core/services';
@@ -70,7 +71,13 @@ export function showPreLevel(levelId: string): void {
     startBtn.type = 'button';
     startBtn.className = 'modal-button';
     startBtn.textContent = 'Start';
-    startBtn.addEventListener('click', () => startLevel(levelId, mode));
+    startBtn.addEventListener('click', () => {
+      // Requested first, while this click still counts as user activation —
+      // and deliberately not awaited, so a denied or slow request can never
+      // delay the level starting.
+      void requestFullscreenOnGesture();
+      startLevel(levelId, mode);
+    });
     wrap.appendChild(startBtn);
 
     root.appendChild(wrap);

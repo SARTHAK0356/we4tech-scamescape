@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "Scam Scape",
+  "short_name": "Scam Scape",
+  "description": "A stealth-maze game that teaches cyber-awareness.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "theme_color": "#050A07",
+  "background_color": "#050A07",
+  "categories": ["games", "education"],
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
