@@ -6,6 +6,24 @@
 
 export type Mode = 'guided' | 'explorer';
 
+/**
+ * Supported locales (GDD §21.13). Hindi and Marathi are separate languages that
+ * happen to share the Devanagari script — never treat one as a variant of the
+ * other. Any locale may be partially translated: missing strings fall back to
+ * `en` (see `localize()` in types/content.ts and `t()` in core/i18n.ts), so a
+ * half-translated build is always playable rather than broken.
+ */
+export type Locale = 'en' | 'hi' | 'mr';
+
+export const LOCALES: readonly Locale[] = ['en', 'hi', 'mr'];
+
+/** Shown in the language picker — each in its own language, as convention requires. */
+export const LOCALE_LABELS: Readonly<Record<Locale, string>> = Object.freeze({
+  en: 'English',
+  hi: 'हिन्दी',
+  mr: 'मराठी',
+});
+
 export interface LevelModeResult {
   completed: boolean;
   stars: 0 | 1 | 2 | 3;
@@ -37,7 +55,7 @@ export interface Settings {
   extraAudioCues: boolean;
   reducedMotion: boolean;
   quizTimer: boolean;
-  locale: 'en' | 'hi';
+  locale: Locale;
   joystickSide: 'left' | 'right';
   joystickScale: number;
   tapToMove: boolean;

@@ -34,6 +34,7 @@ import { playSfx } from '@/audio/Sfx';
 import { TILESET_KEY } from '@/utils/textureKeys';
 import type { Mode } from '@/types/save';
 import type { LevelBlueprint } from '@/types/tiled';
+import { t } from '@/core/i18n';
 
 interface GameSceneData {
   levelId: string;
@@ -271,7 +272,7 @@ export class GameScene extends Phaser.Scene {
         const collected = store.getState().session.keysCollected.length;
         if (collected < this.totalKeys) {
           playSfx('doorLocked');
-          showToast(`Collect all keys before exiting (${collected}/${this.totalKeys})`);
+          showToast(t('toast.collectKeys', { collected, total: this.totalKeys }));
           return;
         }
         playSfx('doorOpen');

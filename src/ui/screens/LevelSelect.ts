@@ -12,6 +12,8 @@ import { contentService } from '@/core/ContentService';
 import { store } from '@/core/services';
 import type { State } from '@/core/GameState';
 import type { LevelProgress, Mode } from '@/types/save';
+import { currentLocale, t } from '@/core/i18n';
+import { localize } from '@/types/content';
 
 /** Order matters — this is the linear unlock chain, not just a display order. */
 const CAMPAIGN_LEVEL_IDS = ['tutorial', 'level1', 'level2', 'level3'];
@@ -31,15 +33,11 @@ function isUnlocked(levelId: string, state: State): boolean {
   return Boolean(previous?.guided.completed || previous?.explorer.completed);
 }
 
-const MODE_LABELS: Record<Mode, string> = {
-  guided: 'Guided',
-  explorer: 'Explorer',
-};
-
 function ratingText(progress: LevelProgress | undefined, mode: Mode): string {
   const result = progress?.[mode];
-  if (!result?.completed) return `${MODE_LABELS[mode]}: Not rated`;
-  return `${MODE_LABELS[mode]}: ${'★'.repeat(result.stars)}${'☆'.repeat(3 - result.stars)}`;
+  const modeLabel = t(mode === 'guided' ? 'mode.guided' : 'mode.explorer');
+  if (!result?.completed) return t('levelSelect.notRated', { mode: modeLabel });
+  return t('levelSelect.rating', { mode: modeLabel, stars: `${'★'.repeat(result.stars)}${'☆'.repeat(3 - result.stars)}` });
 }
 
 export function showLevelSelect(): void {
@@ -50,13 +48,13 @@ export function showLevelSelect(): void {
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'screen-back';
-    back.textContent = '← Back';
+    back.textContent = t('action.back');
     back.addEventListener('click', () => showMainMenu());
     wrap.appendChild(back);
 
     const title = document.createElement('h1');
     title.className = 'screen-title';
-    title.textContent = 'Select a Level';
+    title.textContent = t('levelSelect.title');
     wrap.appendChild(title);
 
     const state = store.getState();
@@ -65,7 +63,7 @@ export function showLevelSelect(): void {
 
     for (const levelId of CAMPAIGN_LEVEL_IDS) {
       const meta = contentService.getLevelMeta(levelId);
-      const name = meta?.name.en ?? levelId;
+      const name = meta ? localize(meta.name, currentLocale()) : levelId;
       const unlocked = isUnlocked(levelId, state);
 
       const item = document.createElement('button');

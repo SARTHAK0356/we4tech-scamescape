@@ -7,6 +7,39 @@ import { showDailyBrief, showDailyBriefOnFirstLoad } from '@/ui/components/Daily
 import { isFullscreen, isFullscreenSupported, isStandaloneApp, onFullscreenChange, toggleFullscreen } from '@/ui/fullscreen';
 import { canPromptInstall, isIosSafari, onInstallAvailabilityChange, promptInstall } from '@/ui/installPrompt';
 import { showToast } from '@/ui/components/Toast';
+import { t } from '@/core/i18n';
+import { securityRankKey } from '@/core/GameState';
+import { LOCALES, LOCALE_LABELS, type Locale } from '@/types/save';
+
+/**
+ * Language picker. Each option is labelled in its own language (हिन्दी, not
+ * "Hindi") — someone who needs the switch may not read the current one.
+ * Switching dispatches `SETTING_CHANGED`; `main.ts` re-mounts the screen, so
+ * the menu redraws around the picker and the change is immediately visible.
+ */
+function buildLanguagePicker(): HTMLDivElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'menu-lang';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', t('menu.language'));
+
+  const active = store.getState().save.settings.locale;
+  for (const locale of LOCALES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = locale === active ? 'menu-lang__btn menu-lang__btn--active' : 'menu-lang__btn';
+    btn.textContent = LOCALE_LABELS[locale];
+    btn.lang = locale;
+    btn.setAttribute('aria-pressed', String(locale === active));
+    if (locale !== active) {
+      btn.addEventListener('click', () => {
+        store.dispatch({ type: 'SETTING_CHANGED', patch: { locale: locale as Locale }, at: Date.now() });
+      });
+    }
+    wrap.appendChild(btn);
+  }
+  return wrap;
+}
 
 /**
  * Device-control button (fullscreen / install). Styled as a real outlined
@@ -41,20 +74,20 @@ function buildDeviceControls(row: HTMLDivElement): void {
   const installed = isStandaloneApp();
 
   if (!installed && isFullscreenSupported()) {
-    const label = isFullscreen() ? 'Exit Fullscreen' : 'Fullscreen';
+    const label = isFullscreen() ? t('menu.exitFullscreen') : t('menu.fullscreen');
     row.appendChild(utilityButton('⛶', label, () => void toggleFullscreen()));
   }
 
   if (!installed && canPromptInstall()) {
     row.appendChild(
-      utilityButton('⬇', 'Install App', () => {
+      utilityButton('⬇', t('menu.install'), () => {
         void promptInstall();
       }),
     );
   } else if (!installed && isIosSafari()) {
     row.appendChild(
-      utilityButton('⬇', 'Install App', () => {
-        showToast('Tap Share, then "Add to Home Screen" to install.');
+      utilityButton('⬇', t('menu.install'), () => {
+        showToast(t('menu.installIosHint'));
       }),
     );
   }
@@ -91,7 +124,7 @@ export function showMainMenu(): void {
 
     const subtitle = document.createElement('p');
     subtitle.className = 'screen-subtitle';
-    subtitle.textContent = 'Learn to spot scams — one maze at a time.';
+    subtitle.textContent = t('app.tagline');
     infoCol.appendChild(subtitle);
 
     const state = store.getState();
@@ -104,13 +137,13 @@ export function showMainMenu(): void {
 
     const operations = document.createElement('div');
     operations.className = 'menu-operations';
-    operations.innerHTML = `<div class="rank-card"><span class="rank-card__eyebrow">SECURITY RANK // LVL ${level}</span><strong>${state.save.profile.title}</strong><div class="xp-track"><i style="width:${xpProgress / 2}%"></i></div><small>${xpProgress} / 200 XP to next clearance</small></div>`;
+    operations.innerHTML = `<div class="rank-card"><span class="rank-card__eyebrow">${t('menu.rankEyebrow', { level })}</span><strong>${t(securityRankKey(xp))}</strong><div class="xp-track"><i style="width:${xpProgress / 2}%"></i></div><small>${t('menu.xpToNext', { current: xpProgress, max: 200 })}</small></div>`;
     infoCol.appendChild(operations);
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'modal-button menu-action';
-    playBtn.innerHTML = `<span class="menu-action__icon" aria-hidden="true">▶</span><span>${hasProgress ? 'Continue' : 'Play'}</span>`;
+    playBtn.innerHTML = `<span class="menu-action__icon" aria-hidden="true">▶</span><span>${hasProgress ? t('action.continue') : t('action.play')}</span>`;
     playBtn.addEventListener('click', () => {
       wrap.classList.add('menu--accepted');
       window.setTimeout(() => showLevelSelect(), 220);
@@ -120,7 +153,7 @@ export function showMainMenu(): void {
     const libraryBtn = document.createElement('button');
     libraryBtn.type = 'button';
     libraryBtn.className = 'modal-button menu-action';
-    libraryBtn.innerHTML = '<span class="menu-action__icon" aria-hidden="true">⌘</span><span>Knowledge Library</span>';
+    libraryBtn.innerHTML = `<span class="menu-action__icon" aria-hidden="true">⌘</span><span>${t('menu.library')}</span>`;
     libraryBtn.addEventListener('click', () => {
       wrap.classList.add('menu--accepted');
       window.setTimeout(() => showLibrary(() => {}), 220);
@@ -141,7 +174,7 @@ export function showMainMenu(): void {
     const briefBtn = document.createElement('button');
     briefBtn.type = 'button';
     briefBtn.className = 'menu-link';
-    briefBtn.innerHTML = '<span aria-hidden="true">⚠</span><span>Daily Threat Brief</span>';
+    briefBtn.innerHTML = `<span aria-hidden="true">⚠</span><span>${t('menu.dailyBrief')}</span>`;
     briefBtn.addEventListener('click', () => showDailyBrief());
     actionCol.appendChild(briefBtn);
 
@@ -155,9 +188,11 @@ export function showMainMenu(): void {
       }
     }).observe(document.getElementById('ui-root')!, { childList: true, subtree: true });
 
+    actionCol.appendChild(buildLanguagePicker());
+
     const summary = document.createElement('div');
     summary.className = 'menu-summary';
-    summary.innerHTML = `<span class="library-orb" style="--progress:${allCards.length ? (cardCount / allCards.length) * 360 : 0}deg"><b>${cardCount}</b></span><span><strong>INTEL FILES</strong><small>${cardCount}/${allCards.length} collected</small></span><span class="streak"><b>STREAK ${state.save.review.streakDays}</b><small>day mission streak</small></span>`;
+    summary.innerHTML = `<span class="library-orb" style="--progress:${allCards.length ? (cardCount / allCards.length) * 360 : 0}deg"><b>${cardCount}</b></span><span><strong>${t('menu.intelFiles')}</strong><small>${t('menu.intelCollected', { collected: cardCount, total: allCards.length })}</small></span><span class="streak"><b>${t('menu.streak', { days: state.save.review.streakDays })}</b><small>${t('menu.streakLabel')}</small></span>`;
     actionCol.appendChild(summary);
     root.appendChild(wrap);
 

@@ -5,17 +5,60 @@
       "id": "q_tut_001",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["tut_key_1"],
-      "prompt": { "en": "What do Scam Bots use to see you?", "hi": "" },
+      "relatedKeyIds": [
+        "tut_key_1"
+      ],
+      "prompt": {
+        "en": "What do Scam Bots use to see you?",
+        "hi": "स्कैम बॉट आपको देखने के लिए क्या इस्तेमाल करते हैं?",
+        "mr": "स्कॅम बॉट तुम्हाला पाहण्यासाठी काय वापरतात?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "A vision cone", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "A motion sensor", "hi": "" } },
-        { "id": "c", "text": { "en": "Sound alone", "hi": "" } },
-        { "id": "d", "text": { "en": "Radar that sees through walls", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "A vision cone",
+            "hi": "एक दृष्टि-शंकु",
+            "mr": "एक दृष्टी-शंकू"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A motion sensor",
+            "hi": "एक मोशन सेंसर",
+            "mr": "एक मोशन सेन्सर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Sound alone",
+            "hi": "सिर्फ़ आवाज़",
+            "mr": "फक्त आवाज"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Radar that sees through walls",
+            "hi": "दीवारों के आर-पार देखने वाला रडार",
+            "mr": "भिंतींपलीकडे पाहणारा रडार"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — stay out of the cone and they can't spot you.", "hi": "" },
-        "wrong": { "en": "Bots see through a cone in front of them — everywhere else, you're invisible.", "hi": "" }
+        "correct": {
+          "en": "Right — stay out of the cone and they can't spot you.",
+          "hi": "सही — शंकु से बाहर रहें और वे आपको देख नहीं पाएँगे।",
+          "mr": "बरोबर — शंकूबाहेर राहा आणि ते तुम्हाला पाहू शकणार नाहीत."
+        },
+        "wrong": {
+          "en": "Bots see through a cone in front of them — everywhere else, you're invisible.",
+          "hi": "बॉट अपने सामने बने शंकु से देखते हैं — बाक़ी हर जगह आप अदृश्य हैं।",
+          "mr": "बॉट त्यांच्यासमोरील शंकूतून पाहतात — बाकी सर्वत्र तुम्ही दिसत नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -24,15 +67,44 @@
       "id": "q_tut_002",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["tut_key_2"],
-      "prompt": { "en": "Hazards like the firewall beam are dangerous with no warning at all.", "hi": "" },
+      "relatedKeyIds": [
+        "tut_key_2"
+      ],
+      "prompt": {
+        "en": "Hazards like the firewall beam are dangerous with no warning at all.",
+        "hi": "फ़ायरवॉल किरण जैसे ख़तरे बिना किसी चेतावनी के ख़तरनाक होते हैं।",
+        "mr": "फायरवॉल किरणासारखे धोके कोणत्याही इशाऱ्याशिवाय धोकादायक असतात."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — every hazard blinks or glows before it can actually hurt you.", "hi": "" },
-        "wrong": { "en": "Hazards always telegraph danger first — watch for the warning phase.", "hi": "" }
+        "correct": {
+          "en": "Right — every hazard blinks or glows before it can actually hurt you.",
+          "hi": "सही — हर ख़तरा नुक़सान पहुँचाने से पहले चमकता या टिमटिमाता है।",
+          "mr": "बरोबर — प्रत्येक धोका इजा करण्यापूर्वी चमकतो किंवा लुकलुकतो."
+        },
+        "wrong": {
+          "en": "Hazards always telegraph danger first — watch for the warning phase.",
+          "hi": "ख़तरे हमेशा पहले संकेत देते हैं — चेतावनी वाले चरण पर नज़र रखें।",
+          "mr": "धोके नेहमी आधी सूचना देतात — इशाऱ्याच्या टप्प्यावर लक्ष ठेवा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -41,15 +113,44 @@
       "id": "q_tut_003",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["tut_key_1"],
-      "prompt": { "en": "Getting caught by a bot makes you lose the keys you've already collected.", "hi": "" },
+      "relatedKeyIds": [
+        "tut_key_1"
+      ],
+      "prompt": {
+        "en": "Getting caught by a bot makes you lose the keys you've already collected.",
+        "hi": "बॉट के पकड़ने पर पहले इकट्ठी की गई चाबियाँ खो जाती हैं।",
+        "mr": "बॉटने पकडल्यावर आधी गोळा केलेल्या चाव्या हरवतात."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — you keep everything. Getting caught only costs you time and position.", "hi": "" },
-        "wrong": { "en": "You never lose collected keys or cards, no matter how many times you're caught.", "hi": "" }
+        "correct": {
+          "en": "Right — you keep everything. Getting caught only costs you time and position.",
+          "hi": "सही — सब कुछ आपके पास रहता है। पकड़े जाने पर सिर्फ़ समय और जगह का नुक़सान होता है।",
+          "mr": "बरोबर — सर्व काही तुमच्याकडेच राहते. पकडले गेल्यास फक्त वेळ आणि जागेचे नुकसान होते."
+        },
+        "wrong": {
+          "en": "You never lose collected keys or cards, no matter how many times you're caught.",
+          "hi": "चाहे कितनी भी बार पकड़े जाएँ, इकट्ठी चाबियाँ या कार्ड कभी नहीं जाते।",
+          "mr": "कितीही वेळा पकडले गेलात तरी गोळा केलेल्या चाव्या किंवा कार्डे कधीही जात नाहीत."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -58,17 +159,60 @@
       "id": "q_tut_004",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["tut_key_2"],
-      "prompt": { "en": "Where do you respawn after getting caught?", "hi": "" },
+      "relatedKeyIds": [
+        "tut_key_2"
+      ],
+      "prompt": {
+        "en": "Where do you respawn after getting caught?",
+        "hi": "पकड़े जाने के बाद आप कहाँ दोबारा शुरू करते हैं?",
+        "mr": "पकडले गेल्यावर तुम्ही कुठे पुन्हा सुरू करता?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "At the very start of the level", "hi": "" } },
-        { "id": "b", "text": { "en": "At your last checkpoint", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Nowhere — the level ends", "hi": "" } },
-        { "id": "d", "text": { "en": "Wherever you were caught", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "At the very start of the level",
+            "hi": "स्तर की बिल्कुल शुरुआत में",
+            "mr": "स्तराच्या अगदी सुरुवातीला"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At your last checkpoint",
+            "hi": "अपने आख़िरी चेकपॉइंट पर",
+            "mr": "तुमच्या शेवटच्या चेकपॉइंटवर"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nowhere — the level ends",
+            "hi": "कहीं नहीं — स्तर ख़त्म हो जाता है",
+            "mr": "कुठेही नाही — स्तर संपतो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Wherever you were caught",
+            "hi": "जहाँ पकड़े गए वहीं",
+            "mr": "जिथे पकडले गेलात तिथेच"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — checkpoints are your safety net.", "hi": "" },
-        "wrong": { "en": "Getting caught sends you back to the last glowing checkpoint pad you touched.", "hi": "" }
+        "correct": {
+          "en": "Right — checkpoints are your safety net.",
+          "hi": "सही — चेकपॉइंट ही आपका सुरक्षा जाल हैं।",
+          "mr": "बरोबर — चेकपॉइंट हेच तुमचे सुरक्षा जाळे आहे."
+        },
+        "wrong": {
+          "en": "Getting caught sends you back to the last glowing checkpoint pad you touched.",
+          "hi": "पकड़े जाने पर आप आख़िरी चमकते चेकपॉइंट पैड पर लौट आते हैं।",
+          "mr": "पकडले गेल्यावर तुम्ही शेवटच्या चमकणाऱ्या चेकपॉइंट पॅडवर परत जाता."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -77,17 +221,60 @@
       "id": "q_tut_005",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["tut_key_1"],
-      "prompt": { "en": "How do you interact with a lever, key, or door?", "hi": "" },
+      "relatedKeyIds": [
+        "tut_key_1"
+      ],
+      "prompt": {
+        "en": "How do you interact with a lever, key, or door?",
+        "hi": "लीवर, चाबी या दरवाज़े से कैसे संपर्क करते हैं?",
+        "mr": "लीव्हर, चावी किंवा दरवाजाशी कसा संपर्क करता?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Walk into it repeatedly", "hi": "" } },
-        { "id": "b", "text": { "en": "Stand close and press E / tap Interact", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Wait for it to activate itself", "hi": "" } },
-        { "id": "d", "text": { "en": "Double-tap the joystick", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Walk into it repeatedly",
+            "hi": "बार-बार उससे टकराकर",
+            "mr": "वारंवार त्यावर आदळून"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Stand close and press E / tap Interact",
+            "hi": "पास खड़े होकर E दबाएँ / Interact टैप करें",
+            "mr": "जवळ उभे राहून E दाबा / Interact टॅप करा"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait for it to activate itself",
+            "hi": "उसके ख़ुद चालू होने का इंतज़ार करें",
+            "mr": "तो स्वतः सुरू होण्याची वाट पहा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Double-tap the joystick",
+            "hi": "जॉयस्टिक पर दो बार टैप करें",
+            "mr": "जॉयस्टिकवर दोनदा टॅप करा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — get close, then Interact.", "hi": "" },
-        "wrong": { "en": "Stand near it until it glows, then press E or tap the Interact button.", "hi": "" }
+        "correct": {
+          "en": "Right — get close, then Interact.",
+          "hi": "सही — पास जाएँ, फिर Interact करें।",
+          "mr": "बरोबर — जवळ जा, मग Interact करा."
+        },
+        "wrong": {
+          "en": "Stand near it until it glows, then press E or tap the Interact button.",
+          "hi": "उसके चमकने तक पास खड़े रहें, फिर E दबाएँ या Interact बटन टैप करें।",
+          "mr": "तो चमकेपर्यंत जवळ उभे राहा, मग E दाबा किंवा Interact बटण टॅप करा."
+        }
       },
       "imageId": null,
       "hotspots": null

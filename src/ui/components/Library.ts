@@ -14,6 +14,7 @@ import { contentService, type CardEntry } from '@/core/ContentService';
 import { localize } from '@/types/content';
 import type { Settings } from '@/types/save';
 import { showKnowledgeCardModal } from '@/ui/components/KnowledgeCardModal';
+import { t, tOptional } from '@/core/i18n';
 
 function matchesSearch(entry: CardEntry, term: string, locale: Settings['locale']): boolean {
   if (!term) return true;
@@ -49,17 +50,17 @@ export function showLibrary(onClose: () => void): void {
   const header = document.createElement('div');
   header.className = 'library-header';
   const heading = document.createElement('h2');
-  heading.textContent = 'Knowledge Library';
+  heading.textContent = t('library.title');
   const collectedCount = allCards.filter((c) => collected[c.keyId]).length;
   const progress = document.createElement('span');
   progress.className = 'library-progress';
-  progress.textContent = `${collectedCount} / ${allCards.length} collected`;
+  progress.textContent = t('library.progress', { collected: collectedCount, total: allCards.length });
   header.append(heading, progress);
   panel.appendChild(header);
 
   const search = document.createElement('input');
   search.type = 'search';
-  search.placeholder = 'Search cards…';
+  search.placeholder = t('library.search');
   search.className = 'library-search';
   panel.appendChild(search);
 
@@ -89,7 +90,7 @@ export function showLibrary(onClose: () => void): void {
           });
         });
       } else {
-        card.textContent = `🔒 Found in ${entry.levelName}`;
+        card.textContent = t('library.locked', { level: entry.levelName });
         card.disabled = true;
       }
       grid.appendChild(card);
@@ -102,7 +103,7 @@ export function showLibrary(onClose: () => void): void {
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.className = topic === activeTopic ? 'library-tab library-tab--active' : 'library-tab';
-      tab.textContent = topic === 'all' ? 'All' : topic;
+      tab.textContent = topic === 'all' ? t('library.all') : tOptional('topic.' + topic, topic);
       tab.addEventListener('click', () => {
         activeTopic = topic;
         renderTabs();
@@ -123,7 +124,7 @@ export function showLibrary(onClose: () => void): void {
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'modal-button';
-  closeBtn.textContent = 'Close';
+  closeBtn.textContent = t('action.close');
   closeBtn.addEventListener('click', () => {
     overlay.remove();
     onClose();

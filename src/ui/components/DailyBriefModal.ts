@@ -10,47 +10,25 @@
  * Text nodes only (no innerHTML), same as `KnowledgeCardModal`.
  */
 
-const BRIEFS: { title: string; body: string; action: string }[] = [
-  {
-    title: 'OTP Harvesting',
-    body: 'Callers posing as bank staff ask you to "confirm" a one-time password to stop a fraudulent transaction. The OTP is the transaction — reading it out authorises the payment.',
-    action: 'No real bank, wallet, or delivery service ever needs your OTP. Not once.',
-  },
-  {
-    title: 'Manufactured Urgency',
-    body: 'Your account will be blocked in 30 minutes. Your parcel is being returned. Your electricity is cut tonight. The deadline is the weapon — panic stops people from checking.',
-    action: 'Hang up and call the official number yourself. A genuine problem survives the wait.',
-  },
-  {
-    title: 'Lookalike Links',
-    body: 'A message links to a page that looks exactly like your bank. The address is a near-miss — an extra hyphen, a swapped letter, a different ending.',
-    action: 'Never sign in through a link someone sent you. Open the app or type the address yourself.',
-  },
-  {
-    title: 'UPI Collect Requests',
-    body: 'A "buyer" sends a request to complete your refund or payment. Approving it with your PIN sends money out of your account — it never brings money in.',
-    action: 'Receiving money never needs your UPI PIN. If it asks for the PIN, it is taking, not giving.',
-  },
-  {
-    title: 'Spoofed Caller ID',
-    body: 'Numbers are trivially faked. A call that displays your bank name, a government helpline, or a local police station proves nothing about who is actually speaking.',
-    action: 'Treat the caller as unverified until you call back on a number you looked up.',
-  },
-  {
-    title: 'Remote Access Traps',
-    body: '"Support" asks you to install an app so they can fix your phone or process a refund. That app hands them your screen, your keystrokes, and your banking session.',
-    action: 'Never install screen-sharing software because an incoming caller asked you to.',
-  },
-  {
-    title: 'Too-Good Returns',
-    body: 'Guaranteed daily profits, a task-based earning scheme, a job that pays upfront. Small early payouts exist only to justify a much larger deposit later.',
-    action: 'Guaranteed high returns do not exist. The first payout is the bait, not the proof.',
-  },
-];
+import { t, type UiKey } from '@/core/i18n';
+
+/**
+ * Brief ids, in rotation order. The prose lives in `data/i18n/*.json` under
+ * `brief.<id>.{title,body,action}` so it translates with everything else —
+ * these are the longest player-facing strings in the game, and leaving them
+ * hardcoded meant the brief stayed English while the menu around it changed.
+ */
+const BRIEF_IDS = ['otp', 'urgency', 'links', 'upi', 'callerid', 'remote', 'returns'] as const;
+
 
 /** Rotates by calendar day so the brief is stable for everyone on the same date. */
 export function todaysBrief(): { title: string; body: string; action: string } {
-  return BRIEFS[Math.floor(Date.now() / 86_400_000) % BRIEFS.length]!;
+  const id = BRIEF_IDS[Math.floor(Date.now() / 86_400_000) % BRIEF_IDS.length]!;
+  return {
+    title: t(`brief.${id}.title` as UiKey),
+    body: t(`brief.${id}.body` as UiKey),
+    action: t(`brief.${id}.action` as UiKey),
+  };
 }
 
 let autoShownThisLoad = false;
@@ -79,10 +57,10 @@ export function showDailyBrief(onClose?: () => void): void {
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.className = 'modal-button';
-  dismiss.textContent = 'Understood';
+  dismiss.textContent = t('action.understood');
 
   panel.append(
-    el('span', 'brief-eyebrow', 'DAILY THREAT BRIEF'),
+    el('span', 'brief-eyebrow', t('brief.eyebrow')),
     heading,
     el('p', 'brief-body', brief.body),
     el('p', 'brief-action', `→ ${brief.action}`),

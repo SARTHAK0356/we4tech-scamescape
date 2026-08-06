@@ -7,16 +7,26 @@
  */
 
 import { z } from 'zod';
+import type { Locale } from '@/types/save';
 
+/**
+ * `en` is required; every other locale defaults to an empty string, so content
+ * can be translated file-by-file without ever producing an invalid or unplayable
+ * build — untranslated fields simply render in English.
+ */
 export const localizedStringSchema = z.object({
   en: z.string().min(1),
   hi: z.string().default(''),
+  mr: z.string().default(''),
 });
 export type LocalizedString = z.infer<typeof localizedStringSchema>;
 
-/** `hi`-falls-back-to-`en` per GDD §21.13 — the one place every locale read should go through. */
-export function localize(text: LocalizedString, locale: 'en' | 'hi'): string {
-  return (locale === 'hi' && text.hi) || text.en;
+/**
+ * Falls back to `en` for any locale with no translation for this string
+ * (GDD §21.13) — the one place every content-locale read should go through.
+ */
+export function localize(text: LocalizedString, locale: Locale): string {
+  return text[locale] || text.en;
 }
 
 // ---------- Knowledge (GDD §11, §25.1) ----------

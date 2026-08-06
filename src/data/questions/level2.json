@@ -5,17 +5,60 @@
       "id": "q_l2_001",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_check_address"],
-      "prompt": { "en": "Which sender address is most likely genuine?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_check_address"
+      ],
+      "prompt": {
+        "en": "Which sender address is most likely genuine?",
+        "hi": "इनमें से कौन सा भेजने वाले का पता सबसे अधिक असली लगता है?",
+        "mr": "यांपैकी कोणता पाठवणाऱ्याचा पत्ता सर्वाधिक खरा वाटतो?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "support@amaz0n-help.com", "hi": "" } },
-        { "id": "b", "text": { "en": "care@amazon-refunds.co", "hi": "" } },
-        { "id": "c", "text": { "en": "no-reply@amazon.in", "hi": "" }, "correct": true },
-        { "id": "d", "text": { "en": "amazon@gift-winner.net", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "support@amaz0n-help.com",
+            "hi": "support@amaz0n-help.com",
+            "mr": "support@amaz0n-help.com"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "care@amazon-refunds.co",
+            "hi": "care@amazon-refunds.co",
+            "mr": "care@amazon-refunds.co"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "no-reply@amazon.in",
+            "hi": "no-reply@amazon.in",
+            "mr": "no-reply@amazon.in"
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "amazon@gift-winner.net",
+            "hi": "amazon@gift-winner.net",
+            "mr": "amazon@gift-winner.net"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — official domain, nothing bolted on.", "hi": "" },
-        "wrong": { "en": "Lookalike domains add words or swap letters. The official domain stands alone.", "hi": "" }
+        "correct": {
+          "en": "Right — official domain, nothing bolted on.",
+          "hi": "सही — आधिकारिक डोमेन, उसके साथ कुछ भी जोड़ा नहीं गया।",
+          "mr": "बरोबर — अधिकृत डोमेन, त्यासोबत काहीही जोडलेले नाही."
+        },
+        "wrong": {
+          "en": "Lookalike domains add words or swap letters. The official domain stands alone.",
+          "hi": "हूबहू दिखने वाले डोमेन शब्द जोड़ते या अक्षर बदलते हैं। आधिकारिक डोमेन अकेला ही खड़ा रहता है।",
+          "mr": "हुबेहूब दिसणारे डोमेन शब्द जोडतात किंवा अक्षरे बदलतात. अधिकृत डोमेन एकटेच उभे राहते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -24,15 +67,44 @@
       "id": "q_l2_002",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_check_address"],
-      "prompt": { "en": "A display name that looks correct proves the email is genuine.", "hi": "" },
+      "relatedKeyIds": [
+        "l2_check_address"
+      ],
+      "prompt": {
+        "en": "A display name that looks correct proves the email is genuine.",
+        "hi": "दिखने वाला नाम सही हो, तो इससे ईमेल असली साबित हो जाता है।",
+        "mr": "दिसणारे नाव बरोबर असेल, तर त्यावरून ईमेल खरा ठरतो."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — the display name is easy to fake.", "hi": "" },
-        "wrong": { "en": "Display names can say anything. Always check the actual address.", "hi": "" }
+        "correct": {
+          "en": "Right — the display name is easy to fake.",
+          "hi": "सही — दिखने वाला नाम नक़ली बनाना बेहद आसान है।",
+          "mr": "बरोबर — दिसणारे नाव बनावट करणे अत्यंत सोपे आहे."
+        },
+        "wrong": {
+          "en": "Display names can say anything. Always check the actual address.",
+          "hi": "दिखने वाले नाम में कुछ भी लिखा जा सकता है। असली पता हमेशा जाँचें।",
+          "mr": "दिसणाऱ्या नावात काहीही लिहिता येते. खरा पत्ता नेहमी तपासा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -41,17 +113,60 @@
       "id": "q_l2_003",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_hover_links"],
-      "prompt": { "en": "How can you check a link's real destination before tapping it?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_hover_links"
+      ],
+      "prompt": {
+        "en": "How can you check a link's real destination before tapping it?",
+        "hi": "टैप करने से पहले किसी लिंक का असली ठिकाना कैसे जाँचें?",
+        "mr": "टॅप करण्यापूर्वी एखाद्या लिंकचे खरे ठिकाण कसे तपासाल?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Hover over it (or long-press on mobile)", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Tap it and see what happens", "hi": "" } },
-        { "id": "c", "text": { "en": "Check the sender's profile picture", "hi": "" } },
-        { "id": "d", "text": { "en": "Read the button color", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Hover over it (or long-press on mobile)",
+            "hi": "उस पर कर्सर रखें (या मोबाइल पर देर तक दबाएँ)",
+            "mr": "त्यावर कर्सर ठेवा (किंवा मोबाइलवर दाबून धरा)"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Tap it and see what happens",
+            "hi": "टैप करके देखें कि क्या होता है",
+            "mr": "टॅप करून काय होते ते पहा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Check the sender's profile picture",
+            "hi": "भेजने वाले की प्रोफ़ाइल तस्वीर देखें",
+            "mr": "पाठवणाऱ्याचे प्रोफाइल चित्र पहा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Read the button color",
+            "hi": "बटन का रंग देखें",
+            "mr": "बटणाचा रंग पहा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — that preview shows the real address before you commit.", "hi": "" },
-        "wrong": { "en": "Hovering or long-pressing reveals the actual URL without opening it.", "hi": "" }
+        "correct": {
+          "en": "Right — that preview shows the real address before you commit.",
+          "hi": "सही — वह झलक खोलने से पहले ही असली पता दिखा देती है।",
+          "mr": "बरोबर — ती झलक उघडण्यापूर्वीच खरा पत्ता दाखवते."
+        },
+        "wrong": {
+          "en": "Hovering or long-pressing reveals the actual URL without opening it.",
+          "hi": "कर्सर रखने या देर तक दबाने से लिंक खोले बिना असली URL दिख जाता है।",
+          "mr": "कर्सर ठेवल्याने किंवा दाबून धरल्याने लिंक न उघडता खरा URL दिसतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -60,15 +175,44 @@
       "id": "q_l2_004",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_hover_links"],
-      "prompt": { "en": "A button labeled \"Track Package\" always links to what it says.", "hi": "" },
+      "relatedKeyIds": [
+        "l2_hover_links"
+      ],
+      "prompt": {
+        "en": "A button labeled \"Track Package\" always links to what it says.",
+        "hi": "\"Track Package\" लिखा बटन हमेशा वहीं ले जाता है जो उस पर लिखा है।",
+        "mr": "\"Track Package\" लिहिलेले बटण नेहमी तिथेच नेते जे त्यावर लिहिले आहे."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — the label means nothing; the underlying link is what matters.", "hi": "" },
-        "wrong": { "en": "Link text can say anything. Preview the real destination first.", "hi": "" }
+        "correct": {
+          "en": "Right — the label means nothing; the underlying link is what matters.",
+          "hi": "सही — लिखावट का कोई मतलब नहीं; असली बात पीछे छिपे लिंक की है।",
+          "mr": "बरोबर — मजकुराला काही अर्थ नाही; खरी गोष्ट मागे लपलेल्या लिंकची आहे."
+        },
+        "wrong": {
+          "en": "Link text can say anything. Preview the real destination first.",
+          "hi": "लिंक पर कुछ भी लिखा जा सकता है। पहले असली ठिकाना देख लें।",
+          "mr": "लिंकवर काहीही लिहिता येते. आधी खरे ठिकाण पाहून घ्या."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -77,17 +221,60 @@
       "id": "q_l2_005",
       "type": "scenario",
       "difficulty": 2,
-      "relatedKeyIds": ["l2_urgency_hook"],
-      "prompt": { "en": "A text says your account locks in 10 minutes unless you click a link now. What do you do?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_urgency_hook"
+      ],
+      "prompt": {
+        "en": "A text says your account locks in 10 minutes unless you click a link now. What do you do?",
+        "hi": "एक मैसेज कहता है कि अभी लिंक नहीं दबाया तो 10 मिनट में आपका खाता बंद हो जाएगा। आप क्या करेंगे?",
+        "mr": "एक मेसेज सांगतो की आत्ता लिंक दाबली नाही तर 10 मिनिटांत तुमचे खाते बंद होईल. तुम्ही काय कराल?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Click immediately to avoid losing access", "hi": "" } },
-        { "id": "b", "text": { "en": "Pause, and check the account directly through the official app or site", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Reply asking them to confirm it's real", "hi": "" } },
-        { "id": "d", "text": { "en": "Forward it to a friend for a second opinion", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Click immediately to avoid losing access",
+            "hi": "पहुँच न खोने के लिए तुरंत दबा दें",
+            "mr": "प्रवेश गमावू नये म्हणून लगेच दाबा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Pause, and check the account directly through the official app or site",
+            "hi": "रुकें, और आधिकारिक ऐप या साइट से सीधे खाता जाँचें",
+            "mr": "थांबा, आणि अधिकृत ॲप किंवा साइटवरून थेट खाते तपासा"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reply asking them to confirm it's real",
+            "hi": "जवाब देकर पूछें कि यह असली है या नहीं",
+            "mr": "उत्तर देऊन हे खरे आहे का विचारा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Forward it to a friend for a second opinion",
+            "hi": "दूसरी राय के लिए किसी दोस्त को भेज दें",
+            "mr": "दुसऱ्या मताासाठी एखाद्या मित्राला पाठवा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — verifying independently defuses manufactured urgency.", "hi": "" },
-        "wrong": { "en": "Urgency wants you to skip verification. Go to the official app or site instead.", "hi": "" }
+        "correct": {
+          "en": "Right — verifying independently defuses manufactured urgency.",
+          "hi": "सही — ख़ुद जाकर जाँचने से बनावटी जल्दबाज़ी बेअसर हो जाती है।",
+          "mr": "बरोबर — स्वतः जाऊन तपासल्याने बनावट घाई निष्प्रभ होते."
+        },
+        "wrong": {
+          "en": "Urgency wants you to skip verification. Go to the official app or site instead.",
+          "hi": "जल्दबाज़ी चाहती है कि आप जाँच छोड़ दें। इसके बजाय आधिकारिक ऐप या साइट पर जाएँ।",
+          "mr": "घाईला हवे असते की तुम्ही तपासणी सोडावी. त्याऐवजी अधिकृत ॲप किंवा साइटवर जा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -96,15 +283,44 @@
       "id": "q_l2_006",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_urgency_hook"],
-      "prompt": { "en": "Legitimate companies often threaten to lock your account within minutes.", "hi": "" },
+      "relatedKeyIds": [
+        "l2_urgency_hook"
+      ],
+      "prompt": {
+        "en": "Legitimate companies often threaten to lock your account within minutes.",
+        "hi": "असली कंपनियाँ अक्सर मिनटों में खाता बंद करने की धमकी देती हैं।",
+        "mr": "खऱ्या कंपन्या अनेकदा काही मिनिटांत खाते बंद करण्याची धमकी देतात."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — that pressure is a scam hallmark.", "hi": "" },
-        "wrong": { "en": "Real companies rarely use minute-by-minute countdowns.", "hi": "" }
+        "correct": {
+          "en": "Right — that pressure is a scam hallmark.",
+          "hi": "सही — यह दबाव ठगी की पहचान है।",
+          "mr": "बरोबर — हा दबाव फसवणुकीची ओळख आहे."
+        },
+        "wrong": {
+          "en": "Real companies rarely use minute-by-minute countdowns.",
+          "hi": "असली कंपनियाँ मिनट-दर-मिनट की उल्टी गिनती शायद ही कभी इस्तेमाल करती हैं।",
+          "mr": "खऱ्या कंपन्या मिनिटा-मिनिटाची उलटगणती क्वचितच वापरतात."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -113,16 +329,52 @@
       "id": "q_l2_007",
       "type": "image",
       "difficulty": 2,
-      "relatedKeyIds": ["l2_lookalike_domains"],
-      "prompt": { "en": "Which of these domains is the fake lookalike?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_lookalike_domains"
+      ],
+      "prompt": {
+        "en": "Which of these domains is the fake lookalike?",
+        "hi": "इनमें से कौन सा डोमेन नक़ली हमशक्ल है?",
+        "mr": "यांपैकी कोणते डोमेन बनावट हुबेहूब आहे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "amazon.in", "hi": "" } },
-        { "id": "b", "text": { "en": "amaz0n-support.co", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "amazon.com", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "amazon.in",
+            "hi": "amazon.in",
+            "mr": "amazon.in"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "amaz0n-support.co",
+            "hi": "amaz0n-support.co",
+            "mr": "amaz0n-support.co"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "amazon.com",
+            "hi": "amazon.com",
+            "mr": "amazon.com"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — the zero and the extra word both give it away.", "hi": "" },
-        "wrong": { "en": "Look for swapped letters (0 for o) and unnecessary extra words.", "hi": "" }
+        "correct": {
+          "en": "Right — the zero and the extra word both give it away.",
+          "hi": "सही — शून्य और जोड़ा गया अतिरिक्त शब्द, दोनों ही इसकी पोल खोल देते हैं।",
+          "mr": "बरोबर — शून्य आणि जोडलेला अतिरिक्त शब्द, दोन्हीही याचे बिंग फोडतात."
+        },
+        "wrong": {
+          "en": "Look for swapped letters (0 for o) and unnecessary extra words.",
+          "hi": "बदले हुए अक्षर (o की जगह 0) और बिना ज़रूरत जोड़े गए शब्द देखें।",
+          "mr": "बदललेली अक्षरे (o च्या जागी 0) आणि विनाकारण जोडलेले शब्द पहा."
+        }
       },
       "imageId": "quiz_domain_compare",
       "hotspots": null
@@ -131,17 +383,60 @@
       "id": "q_l2_008",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l2_lookalike_domains"],
-      "prompt": { "en": "What's a common trick used in lookalike domains?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_lookalike_domains"
+      ],
+      "prompt": {
+        "en": "What's a common trick used in lookalike domains?",
+        "hi": "हमशक्ल डोमेन में आम तौर पर कौन सी चाल इस्तेमाल होती है?",
+        "mr": "हुबेहूब डोमेनमध्ये सर्वसाधारणपणे कोणती खेळी वापरली जाते?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Swapping a letter for a similar-looking number", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Using a shorter domain name", "hi": "" } },
-        { "id": "c", "text": { "en": "Registering the exact same domain twice", "hi": "" } },
-        { "id": "d", "text": { "en": "Using all capital letters", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Swapping a letter for a similar-looking number",
+            "hi": "किसी अक्षर की जगह उससे मिलता-जुलता अंक रख देना",
+            "mr": "एखाद्या अक्षराच्या जागी त्यासारखा दिसणारा अंक ठेवणे"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Using a shorter domain name",
+            "hi": "छोटा डोमेन नाम इस्तेमाल करना",
+            "mr": "छोटे डोमेन नाव वापरणे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Registering the exact same domain twice",
+            "hi": "बिल्कुल वही डोमेन दो बार पंजीकृत करना",
+            "mr": "अगदी तेच डोमेन दोनदा नोंदवणे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Using all capital letters",
+            "hi": "सारे अक्षर बड़े रखना",
+            "mr": "सर्व अक्षरे मोठी ठेवणे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — like a 0 for an o, or an extra hyphenated word.", "hi": "" },
-        "wrong": { "en": "Lookalikes swap similar characters or bolt on extra words to seem official.", "hi": "" }
+        "correct": {
+          "en": "Right — like a 0 for an o, or an extra hyphenated word.",
+          "hi": "सही — जैसे o की जगह 0, या हाइफ़न लगाकर जोड़ा गया अतिरिक्त शब्द।",
+          "mr": "बरोबर — जसे o च्या जागी 0, किंवा हायफनसह जोडलेला अतिरिक्त शब्द."
+        },
+        "wrong": {
+          "en": "Lookalikes swap similar characters or bolt on extra words to seem official.",
+          "hi": "हमशक्ल डोमेन मिलते-जुलते अक्षर बदलते हैं या आधिकारिक दिखने के लिए अतिरिक्त शब्द जोड़ते हैं।",
+          "mr": "हुबेहूब डोमेन सारखी दिसणारी अक्षरे बदलतात किंवा अधिकृत दिसण्यासाठी अतिरिक्त शब्द जोडतात."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -150,15 +445,44 @@
       "id": "q_l2_009",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_attachments"],
-      "prompt": { "en": "It's safe to open any attachment as long as the email looks professional.", "hi": "" },
+      "relatedKeyIds": [
+        "l2_attachments"
+      ],
+      "prompt": {
+        "en": "It's safe to open any attachment as long as the email looks professional.",
+        "hi": "ईमेल पेशेवर दिखे तो कोई भी अटैचमेंट खोलना सुरक्षित है।",
+        "mr": "ईमेल व्यावसायिक दिसत असेल तर कोणतेही जोडपत्र उघडणे सुरक्षित आहे."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — appearance says nothing about what's actually in the file.", "hi": "" },
-        "wrong": { "en": "A polished-looking email can still carry a malicious attachment.", "hi": "" }
+        "correct": {
+          "en": "Right — appearance says nothing about what's actually in the file.",
+          "hi": "सही — दिखावट से फ़ाइल के अंदर क्या है, इसका कोई पता नहीं चलता।",
+          "mr": "बरोबर — दिसण्यावरून फाइलमध्ये काय आहे हे कळत नाही."
+        },
+        "wrong": {
+          "en": "A polished-looking email can still carry a malicious attachment.",
+          "hi": "चमकदार दिखने वाला ईमेल भी नुक़सानदेह अटैचमेंट ला सकता है।",
+          "mr": "झकपक दिसणारा ईमेलही हानिकारक जोडपत्र आणू शकतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -167,17 +491,60 @@
       "id": "q_l2_010",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l2_attachments"],
-      "prompt": { "en": "You receive an unexpected \"Invoice_2847.exe\" from an unknown sender. What should you do?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_attachments"
+      ],
+      "prompt": {
+        "en": "You receive an unexpected \"Invoice_2847.exe\" from an unknown sender. What should you do?",
+        "hi": "किसी अनजान भेजने वाले से बिना उम्मीद के \"Invoice_2847.exe\" आ जाता है। आपको क्या करना चाहिए?",
+        "mr": "एखाद्या अनोळखी पाठवणाऱ्याकडून अनपेक्षितपणे \"Invoice_2847.exe\" येते. तुम्ही काय करावे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Open it to check what it's for", "hi": "" } },
-        { "id": "b", "text": { "en": "Don't open it — delete or report it", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Forward it to see if others got it too", "hi": "" } },
-        { "id": "d", "text": { "en": "Rename the file first, then open it", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Open it to check what it's for",
+            "hi": "खोलकर देखें कि यह किस बारे में है",
+            "mr": "उघडून ते कशाबद्दल आहे ते पहा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Don't open it — delete or report it",
+            "hi": "न खोलें — मिटा दें या शिकायत करें",
+            "mr": "उघडू नका — हटवा किंवा तक्रार करा"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Forward it to see if others got it too",
+            "hi": "दूसरों को भेजकर देखें कि उन्हें भी मिला या नहीं",
+            "mr": "इतरांना पाठवून त्यांनाही मिळाले का ते पहा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rename the file first, then open it",
+            "hi": "पहले फ़ाइल का नाम बदलें, फिर खोलें",
+            "mr": "आधी फाइलचे नाव बदला, मग उघडा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — unexpected executable attachments are a classic malware delivery method.", "hi": "" },
-        "wrong": { "en": "An unexpected .exe \"invoice\" is never legitimate — don't open it.", "hi": "" }
+        "correct": {
+          "en": "Right — unexpected executable attachments are a classic malware delivery method.",
+          "hi": "सही — बिना उम्मीद आई चलने वाली फ़ाइल मैलवेयर पहुँचाने का जाना-पहचाना तरीक़ा है।",
+          "mr": "बरोबर — अनपेक्षितपणे आलेली चालणारी फाइल हा मालवेअर पोहोचवण्याचा ओळखीचा मार्ग आहे."
+        },
+        "wrong": {
+          "en": "An unexpected .exe \"invoice\" is never legitimate — don't open it.",
+          "hi": "बिना उम्मीद आई .exe \"बिल\" कभी असली नहीं होती — उसे न खोलें।",
+          "mr": "अनपेक्षितपणे आलेले .exe \"बिल\" कधीही खरे नसते — ते उघडू नका."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -186,17 +553,60 @@
       "id": "q_l2_011",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_never_asks_password"],
-      "prompt": { "en": "Your bank sends a text asking you to \"confirm your password below.\" What is this?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_never_asks_password"
+      ],
+      "prompt": {
+        "en": "Your bank sends a text asking you to \"confirm your password below.\" What is this?",
+        "hi": "आपका बैंक मैसेज भेजकर कहता है कि \"नीचे अपना पासवर्ड डालकर पुष्टि करें।\" यह क्या है?",
+        "mr": "तुमची बँक मेसेज पाठवून सांगते की \"खाली तुमचा पासवर्ड टाकून खात्री करा.\" हे काय आहे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "A routine security check", "hi": "" } },
-        { "id": "b", "text": { "en": "Always a scam", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Normal if the text looks official", "hi": "" } },
-        { "id": "d", "text": { "en": "Safe if you reply in the same thread", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "A routine security check",
+            "hi": "एक सामान्य सुरक्षा जाँच",
+            "mr": "एक नेहमीची सुरक्षा तपासणी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Always a scam",
+            "hi": "हमेशा एक ठगी",
+            "mr": "नेहमीच एक फसवणूक"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Normal if the text looks official",
+            "hi": "अगर मैसेज आधिकारिक दिखे तो सामान्य है",
+            "mr": "मेसेज अधिकृत दिसत असेल तर नेहमीचे आहे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Safe if you reply in the same thread",
+            "hi": "उसी बातचीत में जवाब दें तो सुरक्षित है",
+            "mr": "त्याच संभाषणात उत्तर दिल्यास सुरक्षित आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — no bank ever asks for your password by text.", "hi": "" },
-        "wrong": { "en": "Legitimate banks never request your password or OTP through SMS or email.", "hi": "" }
+        "correct": {
+          "en": "Right — no bank ever asks for your password by text.",
+          "hi": "सही — कोई भी बैंक मैसेज से आपका पासवर्ड कभी नहीं माँगता।",
+          "mr": "बरोबर — कोणतीही बँक मेसेजने तुमचा पासवर्ड कधीही मागत नाही."
+        },
+        "wrong": {
+          "en": "Legitimate banks never request your password or OTP through SMS or email.",
+          "hi": "असली बैंक SMS या ईमेल से आपका पासवर्ड या OTP कभी नहीं माँगते।",
+          "mr": "खऱ्या बँका SMS किंवा ईमेलने तुमचा पासवर्ड किंवा OTP कधीही मागत नाहीत."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -205,15 +615,44 @@
       "id": "q_l2_012",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_never_asks_password"],
-      "prompt": { "en": "It's normal for a company to email you asking you to reply with your password.", "hi": "" },
+      "relatedKeyIds": [
+        "l2_never_asks_password"
+      ],
+      "prompt": {
+        "en": "It's normal for a company to email you asking you to reply with your password.",
+        "hi": "किसी कंपनी का ईमेल भेजकर आपसे पासवर्ड लिखकर जवाब देने को कहना सामान्य बात है।",
+        "mr": "एखाद्या कंपनीने ईमेल पाठवून तुम्हाला पासवर्ड लिहून उत्तर द्यायला सांगणे ही नेहमीची गोष्ट आहे."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — that request itself is the red flag.", "hi": "" },
-        "wrong": { "en": "No legitimate company ever asks you to send your password by email.", "hi": "" }
+        "correct": {
+          "en": "Right — that request itself is the red flag.",
+          "hi": "सही — वह माँग ही अपने आप में ख़तरे का संकेत है।",
+          "mr": "बरोबर — ती मागणीच स्वतःच धोक्याचा इशारा आहे."
+        },
+        "wrong": {
+          "en": "No legitimate company ever asks you to send your password by email.",
+          "hi": "कोई भी असली कंपनी आपसे ईमेल पर पासवर्ड भेजने को कभी नहीं कहती।",
+          "mr": "कोणतीही खरी कंपनी तुम्हाला ईमेलवर पासवर्ड पाठवायला कधीही सांगत नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -222,17 +661,60 @@
       "id": "q_l2_013",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l2_report_and_delete"],
-      "prompt": { "en": "What should you do after spotting a phishing message?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_report_and_delete"
+      ],
+      "prompt": {
+        "en": "What should you do after spotting a phishing message?",
+        "hi": "फ़िशिंग संदेश पहचानने के बाद आपको क्या करना चाहिए?",
+        "mr": "फिशिंग संदेश ओळखल्यानंतर तुम्ही काय करावे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Report it, then delete it", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Ignore it and leave it in your inbox", "hi": "" } },
-        { "id": "c", "text": { "en": "Reply telling them to stop", "hi": "" } },
-        { "id": "d", "text": { "en": "Forward it to friends as a joke", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Report it, then delete it",
+            "hi": "शिकायत करें, फिर उसे मिटा दें",
+            "mr": "तक्रार करा, मग तो हटवा"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ignore it and leave it in your inbox",
+            "hi": "अनदेखा कर इनबॉक्स में ही छोड़ दें",
+            "mr": "दुर्लक्ष करून इनबॉक्समध्येच ठेवा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reply telling them to stop",
+            "hi": "जवाब देकर उन्हें रुकने को कहें",
+            "mr": "उत्तर देऊन त्यांना थांबायला सांगा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Forward it to friends as a joke",
+            "hi": "मज़ाक़ में दोस्तों को भेज दें",
+            "mr": "गंमत म्हणून मित्रांना पाठवा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — reporting helps flag it for others too.", "hi": "" },
-        "wrong": { "en": "Most email apps have a one-tap report option — use it, then delete.", "hi": "" }
+        "correct": {
+          "en": "Right — reporting helps flag it for others too.",
+          "hi": "सही — शिकायत करने से दूसरों के लिए भी वह चिह्नित हो जाता है।",
+          "mr": "बरोबर — तक्रार केल्याने तो इतरांसाठीही चिन्हांकित होतो."
+        },
+        "wrong": {
+          "en": "Most email apps have a one-tap report option — use it, then delete.",
+          "hi": "ज़्यादातर ईमेल ऐप में एक टैप का रिपोर्ट विकल्प होता है — उसे इस्तेमाल करें, फिर मिटा दें।",
+          "mr": "बहुतेक ईमेल ॲपमध्ये एका टॅपचा तक्रार पर्याय असतो — तो वापरा, मग हटवा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -241,17 +723,60 @@
       "id": "q_l2_014",
       "type": "spot",
       "difficulty": 2,
-      "relatedKeyIds": ["l2_report_and_delete"],
-      "prompt": { "en": "Which helpline number handles cybercrime reports in India?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_report_and_delete"
+      ],
+      "prompt": {
+        "en": "Which helpline number handles cybercrime reports in India?",
+        "hi": "भारत में साइबर अपराध की शिकायत कौन सा हेल्पलाइन नंबर देखता है?",
+        "mr": "भारतात सायबर गुन्ह्यांच्या तक्रारी कोणता हेल्पलाइन क्रमांक पाहतो?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "1930", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "100", "hi": "" } },
-        { "id": "c", "text": { "en": "1800", "hi": "" } },
-        { "id": "d", "text": { "en": "112 only", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "1930",
+            "hi": "1930",
+            "mr": "1930"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "100",
+            "hi": "100",
+            "mr": "100"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1800",
+            "hi": "1800",
+            "mr": "1800"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "112 only",
+            "hi": "सिर्फ़ 112",
+            "mr": "फक्त 112"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — 1930 is India's national cybercrime helpline.", "hi": "" },
-        "wrong": { "en": "1930 is the dedicated cybercrime helpline — worth saving in your contacts.", "hi": "" }
+        "correct": {
+          "en": "Right — 1930 is India's national cybercrime helpline.",
+          "hi": "सही — 1930 भारत की राष्ट्रीय साइबर अपराध हेल्पलाइन है।",
+          "mr": "बरोबर — 1930 ही भारताची राष्ट्रीय सायबर गुन्हे हेल्पलाइन आहे."
+        },
+        "wrong": {
+          "en": "1930 is the dedicated cybercrime helpline — worth saving in your contacts.",
+          "hi": "1930 समर्पित साइबर अपराध हेल्पलाइन है — इसे अपने संपर्कों में सहेज लेना बेहतर है।",
+          "mr": "1930 ही समर्पित सायबर गुन्हे हेल्पलाइन आहे — ती तुमच्या संपर्कांत जतन करणे उत्तम."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -260,17 +785,61 @@
       "id": "q_l2_015",
       "type": "scenario",
       "difficulty": 3,
-      "relatedKeyIds": ["l2_check_address", "l2_lookalike_domains"],
-      "prompt": { "en": "An email from \"Amazon Support\" asks you to verify your account at amaz0n-verify.co. What's wrong here?", "hi": "" },
+      "relatedKeyIds": [
+        "l2_check_address",
+        "l2_lookalike_domains"
+      ],
+      "prompt": {
+        "en": "An email from \"Amazon Support\" asks you to verify your account at amaz0n-verify.co. What's wrong here?",
+        "hi": "\"Amazon Support\" से आया ईमेल कहता है कि amaz0n-verify.co पर जाकर अपना खाता सत्यापित करें। यहाँ ग़लती क्या है?",
+        "mr": "\"Amazon Support\" कडून आलेला ईमेल सांगतो की amaz0n-verify.co वर जाऊन तुमचे खाते पडताळा. इथे चूक काय आहे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Nothing — the display name matches Amazon", "hi": "" } },
-        { "id": "b", "text": { "en": "The domain is a lookalike, not the real amazon.in/.com", "hi": "" }, "correct": true },
-        { "id": "c", "text": { "en": "Amazon emails are always safe", "hi": "" } },
-        { "id": "d", "text": { "en": "It's fine as long as it asks nicely", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing — the display name matches Amazon",
+            "hi": "कुछ नहीं — दिखने वाला नाम Amazon से मेल खाता है",
+            "mr": "काहीच नाही — दिसणारे नाव Amazon शी जुळते"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The domain is a lookalike, not the real amazon.in/.com",
+            "hi": "डोमेन हमशक्ल है, असली amazon.in/.com नहीं",
+            "mr": "डोमेन हुबेहूब आहे, खरे amazon.in/.com नाही"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Amazon emails are always safe",
+            "hi": "Amazon के ईमेल हमेशा सुरक्षित होते हैं",
+            "mr": "Amazon चे ईमेल नेहमीच सुरक्षित असतात"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It's fine as long as it asks nicely",
+            "hi": "विनम्रता से माँगे तो ठीक है",
+            "mr": "नम्रपणे मागितले तर ठीक आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — a matching display name means nothing if the domain is fake.", "hi": "" },
-        "wrong": { "en": "Combine both checks: the display name lied, and the domain is a lookalike.", "hi": "" }
+        "correct": {
+          "en": "Right — a matching display name means nothing if the domain is fake.",
+          "hi": "सही — डोमेन नक़ली हो तो दिखने वाले नाम का मेल खाना बेमानी है।",
+          "mr": "बरोबर — डोमेन बनावट असेल तर दिसणारे नाव जुळण्याला काही अर्थ नाही."
+        },
+        "wrong": {
+          "en": "Combine both checks: the display name lied, and the domain is a lookalike.",
+          "hi": "दोनों जाँचें साथ लगाएँ: दिखने वाले नाम ने झूठ बोला, और डोमेन हमशक्ल है।",
+          "mr": "दोन्ही तपासण्या एकत्र लावा: दिसणाऱ्या नावाने खोटे सांगितले, आणि डोमेन हुबेहूब आहे."
+        }
       },
       "imageId": null,
       "hotspots": null

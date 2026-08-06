@@ -19,6 +19,46 @@
 
 ## Completed log
 
+### 2026-08-05 — Session 2 (cont.): closed the remaining English-only gaps
+- User spotted four places still rendering English after a language switch. Each had a different cause:
+  1. **Security rank** — the real bug. `securityTitle(xp)` wrote *English display text into the save* (`profile.title`), so it could never be re-translated, and an old save would keep whatever language it was created in forever. Added `securityRankKey(xp)` returning an i18n key; the UI now derives the rank from XP at render time. `profile.title` still stores the English string for schema compatibility, but nothing renders it any more.
+  2. **Daily Threat Brief content** — the seven briefs were a hardcoded English array in `DailyBriefModal.ts`. Moved to `brief.<id>.{title,body,action}` keys (21 strings × 3 locales); the module now only holds the rotation order.
+  3. **"This level's cards"** — panel heading and its empty-state line were hardcoded.
+  4. **Knowledge Library filters** — tabs rendered the raw `topic` slug from content (`passwords`, `lpg-scams`). Added `topic.*` keys plus `tOptional(key, fallback)` for keys not known at compile time, so a new topic falls back to its slug rather than rendering blank.
+- Also localised the quiz countdown (`quiz.timer`), which was a bare template literal.
+- **Numbers**: added `formatNumber()` and made `t()` locale-format any placeholder passed as a *number* (strings — star runs, level names — pass through). Wired to `Intl.NumberFormat` with `-u-nu-deva`, so Devanagari digits are one flag away. **Shipped OFF for all locales**: modern Indian usage is overwhelmingly Latin digits for prices, phone numbers, OTPs and UPI amounts, so Devanagari numerals would likely read as *less* familiar to the Tier-2 audience — the opposite of the goal. `LOCALE_DIGITS` in `core/i18n.ts` is the single switch.
+- Numerals inside authored content are deliberately never converted: there they're often identifiers, not quantities — the 1930 helpline must stay dialable and "123456" must stay recognisable as the weak password.
+- UI chrome grew 60 → 93 keys; review sheet now 529 strings, 484 translated (91%) per language — again 100% of everything player-reachable, the rest being the non-campaign `test-room` fixture.
+- **Verified in-browser** by clicking the real language picker: rank, brief title, level-cards heading and all six library filter tabs render in Hindi and Marathi.
+- Method note: a first verification pass wrongly showed everything as English. Cause was the *test harness*, not the app — `import('/src/core/services.ts')` resolves to a different module instance than the app's `@/core/services`, so dispatching there hit a second store. Driving the actual picker button exercises the real one. Worth remembering for future in-page checks.
+- 184/184 tests green; typecheck/lint/build/validate all green.
+
+### 2026-08-05 — Session 2 (cont.): Hindi + Marathi translations drafted
+- Drafted and applied translations for **every player-reachable string**, then generated a review sheet so each can be checked against its English source.
+- **Applied inline** in the existing content files rather than as a separate translation file, so `en`/`hi`/`mr` sit side by side — the best shape for reviewing, and impossible to drift out of sync with what ships.
+- **784 content strings** applied across 5 batches (level names, 21 knowledge cards, 48 quiz questions incl. every option and both feedback lines), plus the UI chrome completed to 59/60 (the last key is the ⏸ emoji).
+- **Coverage: 451/496 (91%) for each language — but 100% of what a player can reach.** All 45 remaining strings belong to `test-room`, the M2 engine fixture, which is absent from `CAMPAIGN_LEVEL_IDS` and so never appears in Level Select.
+- **Tooling**: `scripts/i18n-report.ts` + `npm run i18n:report` generates `docs/i18n-review.md` — every string with en/hi/mr side by side, **generated from the content files** so the sheet can never drift from the game. Exits non-zero on gaps, so it doubles as a coverage gate later.
+- Applied via a merge script that **only ever writes `hi`/`mr`, never `en`**, and refuses any translation whose `{placeholder}` tokens don't match the English — so a dropped `{total}` fails loudly at apply time rather than silently rendering a broken string.
+- **Verified in-browser**: rendered the real Knowledge Card modal in Marathi and read the DOM back — translated title, translated takeaway, and the "समजले!" button, i.e. content and UI chrome localising together through the same screen.
+- 184/184 tests green; typecheck/lint/build/validate all green.
+- **Still needs native review.** These are my drafts. The content is safety guidance about OTP, UPI and LPG fraud aimed at exactly the audience least able to absorb a bad instruction, so treat `docs/i18n-review.md` as a proofreading queue, not a finished translation. Marathi especially — it was translated independently of the Hindi, not adapted from it.
+
+### 2026-08-05 — Session 2 (cont.): i18n engineering — English / Hindi / Marathi
+- User wants all three languages with live switching. **Engineering half built; translation is the remaining work** (deliberate split — see below).
+- **Two translation surfaces, kept separate on purpose**: *content* (cards, questions, level names) ships inside the data files as `{en, hi, mr}` blocks read via `localize()`; *UI chrome* is keyed in `data/i18n/{en,hi,mr}.json` read via `t()` in the new `core/i18n.ts`.
+- `types/save.ts`: `Locale = 'en' | 'hi' | 'mr'` + `LOCALES` + `LOCALE_LABELS`. **Marathi is not a Hindi variant** — same Devanagari script, different language, own translation pass.
+- `types/content.ts`: `mr` added to `localizedStringSchema` (defaults to `''`), `localize()` widened. Fallback is **per field, not per file**, so a half-translated card shows translated fields and English for the rest — content can land file-by-file without ever producing a broken build.
+- `core/i18n.ts`: `en.json` is imported statically and **types the key set** (`UiKey = keyof typeof en`), so a missing or misspelled key is a compile error rather than a blank button. Other locales are `Partial`. Placeholders are **named** (`{level}`) not positional, because word order differs between English and Devanagari languages and translators must be free to move them.
+- **Live switching**: `router.showScreen` now remembers the mounted render fn and exposes `refreshScreen()`; `main.ts` re-mounts the current screen when `SETTING_CHANGED` alters the locale, and updates `<html lang>` for screen-reader pronunciation. Screens read strings at render time, so re-invoking is all a re-translation needs.
+- **Language picker** in the Main Menu — a segmented control, each option labelled *in its own language* (हिन्दी, not "Hindi") since someone needing the switch may not read the current one.
+- ~40 hardcoded strings replaced with `t()` across 13 files (menus, pause, HUD, library, quiz, results, toasts, rotate gate). "Scam Scape" stays untranslated — it's the brand.
+- **Devanagari fonts**: `Courier New`/`Consolas` have zero Devanagari coverage, so headings would have silently dropped to an arbitrary system font. Appended `Noto Sans Devanagari` / `Nirmala UI` / `Kohinoor Devanagari` to the stacks — font fallback is per-glyph, so Latin still renders in the mono face. Ships with Android/Windows/iOS, so zero bytes and still fully offline.
+- **Verified in-browser end to end**: clicking through EN → हिन्दी → मराठी → EN re-renders live, `<html lang>` follows, the picker's active state follows, locale persists. Untranslated strings confirmed falling back to English, and Devanagari confirmed *shaping* (glyph width differs from tofu width) rather than rendering boxes.
+- 7 new tests (`tests/core/i18n.test.ts`) → **184 green**. They guard the failure mode translators actually hit: **placeholder tokens must match `en` exactly**, so a dropped `{total}` fails CI instead of silently rendering "3 /  collected". Also: no unknown keys, no empty strings (omit the key so it falls back), and per-field fallback behaviour.
+- Coverage today: **en 60/60, hi 28/60, mr 28/60** — short UI labels translated, all prose left to a native reviewer.
+- **Not done — content translation.** ~500 strings per language across 24 cards and 53 questions. This is safety-critical advice (OTP, UPI, LPG); a garbled translation is worse than English, so it needs a human pass rather than machine output.
+
 ### 2026-08-05 — Session 2 (cont.): fullscreen made discoverable + auto-entered on Start
 - User: either enter fullscreen automatically on rotation, or make the button more visible — they hadn't noticed it.
 - **Fullscreen-on-rotation is not possible.** The Fullscreen API requires user activation, and `orientationchange` doesn't provide it, so browsers reject the request — it would have silently done nothing (and iPhone Safari has no API at all). Did the legitimate equivalent instead.

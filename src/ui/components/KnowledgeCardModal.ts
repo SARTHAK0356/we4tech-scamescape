@@ -9,6 +9,7 @@
 import { localize } from '@/types/content';
 import type { CardEntry } from '@/core/ContentService';
 import type { Settings } from '@/types/save';
+import { t } from '@/core/i18n';
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -44,7 +45,7 @@ export function showKnowledgeCardModal(entry: CardEntry, locale: Settings['local
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'modal-button';
-  btn.textContent = 'Got it!';
+  btn.textContent = t('action.gotIt');
   btn.addEventListener('click', () => {
     overlay.remove();
     onDismiss();

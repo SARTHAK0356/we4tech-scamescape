@@ -20,7 +20,7 @@ function mkQuestion(
 ): QuizQuestion {
   const options = Array.from({ length: optionCount }, (_, i) => ({
     id: `${id}_opt${i}`,
-    text: { en: `Option ${i}`, hi: '' },
+    text: { en: `Option ${i}`, hi: '', mr: '' },
     correct: i === 0,
   }));
   return {
@@ -28,9 +28,9 @@ function mkQuestion(
     type: 'mcq',
     difficulty,
     relatedKeyIds,
-    prompt: { en: `Prompt ${id}`, hi: '' },
+    prompt: { en: `Prompt ${id}`, hi: '', mr: '' },
     options,
-    feedback: { correct: { en: 'Right', hi: '' }, wrong: { en: 'Wrong', hi: '' } },
+    feedback: { correct: { en: 'Right', hi: '', mr: '' }, wrong: { en: 'Wrong', hi: '', mr: '' } },
     imageId: null,
     hotspots: null,
   };

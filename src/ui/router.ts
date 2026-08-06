@@ -28,8 +28,17 @@ function getScreenRoot(): HTMLDivElement {
   return root;
 }
 
+/**
+ * The currently-mounted screen's render function, kept so the screen can be
+ * rebuilt in place when something global changes underneath it — today that's
+ * the language. Screens are pure `(root) => void` builders that read state at
+ * render time, so re-invoking one is all a re-translation needs.
+ */
+let currentRender: ((root: HTMLDivElement) => void) | null = null;
+
 /** Mounts a screen's content into the router's dedicated root, clearing whatever was there before. */
 export function showScreen(render: (root: HTMLDivElement) => void): void {
+  currentRender = render;
   const root = getScreenRoot();
   root.replaceChildren();
   root.style.display = '';
@@ -38,9 +47,19 @@ export function showScreen(render: (root: HTMLDivElement) => void): void {
   render(root);
 }
 
+/** Rebuilds the mounted screen without navigating. No-op if gameplay owns the view. */
+export function refreshScreen(): void {
+  if (!currentRender) return;
+  const root = getScreenRoot();
+  if (root.style.display === 'none') return;
+  root.replaceChildren();
+  currentRender(root);
+}
+
 /** Clears the screen root (used when handing off to Phaser gameplay, so nothing blocks the canvas/HUD). */
 export function hideScreens(): void {
   const root = getScreenRoot();
+  currentRender = null;
   root.replaceChildren();
   root.style.display = 'none';
   stopMenuMusic();

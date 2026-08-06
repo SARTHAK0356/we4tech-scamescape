@@ -5,6 +5,8 @@
  * genuinely canvas-native overlays (minimap, vision cones) at M3/M7.
  */
 
+import { t } from '@/core/i18n';
+
 export class Hud {
   private root: HTMLDivElement;
   private counter: HTMLSpanElement;
@@ -15,12 +17,12 @@ export class Hud {
 
     this.counter = document.createElement('span');
     this.counter.className = 'hud-key-counter';
-    this.counter.textContent = '🔑 0/0';
+    this.counter.textContent = t('hud.keys', { collected: 0, total: 0 });
 
     const pauseBtn = document.createElement('button');
     pauseBtn.type = 'button';
     pauseBtn.className = 'hud-pause-button';
-    pauseBtn.textContent = '⏸';
+    pauseBtn.textContent = t('hud.pause');
     pauseBtn.setAttribute('aria-label', 'Pause');
     pauseBtn.addEventListener('click', onPause);
 
@@ -29,7 +31,7 @@ export class Hud {
   }
 
   update(collected: number, total: number): void {
-    this.counter.textContent = `🔑 ${collected}/${total}`;
+    this.counter.textContent = t('hud.keys', { collected, total });
   }
 
   destroy(): void {

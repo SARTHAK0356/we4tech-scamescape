@@ -56,6 +56,23 @@ function emptySession(): SessionState {
   return { levelId: null, mode: 'guided', keysCollected: [], catchCount: 0, startedAt: 0 };
 }
 
+/**
+ * The player's security rank, as an i18n key rather than display text.
+ *
+ * `save.profile.title` still stores the English string for schema compatibility
+ * and analytics, but nothing should *render* it: display text written into a
+ * save can't be re-translated when the player switches language, and older
+ * saves would keep whatever language they were created in forever. The UI
+ * derives the rank from XP through this instead, so it always matches the
+ * current locale.
+ */
+export function securityRankKey(xp: number): 'rank.sentinel' | 'rank.hunter' | 'rank.analyst' | 'rank.rookie' {
+  if (xp >= 1000) return 'rank.sentinel';
+  if (xp >= 500) return 'rank.hunter';
+  if (xp >= 200) return 'rank.analyst';
+  return 'rank.rookie';
+}
+
 function securityTitle(xp: number): string {
   if (xp >= 1000) return 'Network Sentinel';
   if (xp >= 500) return 'Threat Hunter';

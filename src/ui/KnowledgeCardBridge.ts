@@ -10,12 +10,13 @@ import { store } from '@/core/services';
 import { contentService } from '@/core/ContentService';
 import { showKnowledgeCardModal } from '@/ui/components/KnowledgeCardModal';
 import { showToast } from '@/ui/components/Toast';
+import { t } from '@/core/i18n';
 
 export function initKnowledgeCardBridge(): void {
   bus.on('key:collected', ({ keyId, collectedInLevel, totalInLevel }) => {
     const locale = store.getState().save.settings.locale;
     const resume = (): void => {
-      showToast(`Saved to Knowledge Library 📚 (${collectedInLevel}/${totalInLevel})`);
+      showToast(t('toast.savedToLibrary', { collected: collectedInLevel, total: totalInLevel }));
       bus.emit('card:dismissed', { keyId });
     };
 

@@ -111,7 +111,7 @@
 - [~] DOM router + screens — Main Menu / Level Select / Pre-Level exist (M5.5) and are now **production-themed** (post-slice Matrix UI pass); still missing: full Pause polish, Achievements, Statistics. Level Select is a list, not the "metro-line map" visual yet.
 - [ ] Settings with ALL §20 accessibility toggles: text scale, high contrast, 3 color-blind palettes, reduced motion, quiz timer off, extra audio cues, joystick side/scale, tap-to-move, locale stub — **not built**. Note: the theme already *honors* `--text-scale` + reduced-motion (wired in `main.ts`), so the toggles just need a UI to dispatch `SETTING_CHANGED`; high-contrast/color-blind still need token variants.
 - [~] `tokens.css` design pass — **done, but as the user-directed dark "Matrix" theme, not the GDD §18 "Friendly Flat-Tech" palette** (see DECISIONS.md). 56px targets, glow, mono-display + legible-body fonts all in place. Real webfonts (Nunito / Atkinson Hyperlegible) still not loaded — system stacks used.
-- [ ] `core/i18n.ts` + `data/i18n/{en,hi}.json` — all UI strings keyed (schema already has `{en,hi}` blocks; runtime i18n not built)
+- [~] `core/i18n.ts` + `data/i18n/{en,hi,mr}.json` — **built**: keyed UI chrome, typed against `en`, live locale switching via `router.refreshScreen()`, language picker in the Main Menu, Devanagari font fallbacks. **Marathi added as a third locale.** Remaining: the translations themselves (~500 strings/language of content; UI chrome at 28/60 each) — needs a native reviewer, see ISSUES.md
 
 ## M7 — Full content & progression (~60 h)
 

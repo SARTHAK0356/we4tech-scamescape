@@ -5,17 +5,60 @@
       "id": "q_l3_001",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_subsidy_kyc"],
-      "prompt": { "en": "An SMS says your LPG connection will be deactivated tonight unless you complete KYC through a link. What should you do?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_kyc"
+      ],
+      "prompt": {
+        "en": "An SMS says your LPG connection will be deactivated tonight unless you complete KYC through a link. What should you do?",
+        "hi": "एक SMS कहता है कि लिंक से KYC पूरी नहीं की तो आज रात आपका LPG कनेक्शन बंद हो जाएगा। आपको क्या करना चाहिए?",
+        "mr": "एक SMS सांगतो की लिंकवरून KYC पूर्ण केली नाही तर आज रात्री तुमची LPG जोडणी बंद होईल. तुम्ही काय करावे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Contact your distributor or use the official app instead", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Open the link quickly before the deadline", "hi": "" } },
-        { "id": "c", "text": { "en": "Reply to the SMS asking if it is genuine", "hi": "" } },
-        { "id": "d", "text": { "en": "Forward it to family so they can complete theirs too", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Contact your distributor or use the official app instead",
+            "hi": "इसके बजाय अपने वितरक से संपर्क करें या आधिकारिक ऐप इस्तेमाल करें",
+            "mr": "त्याऐवजी तुमच्या वितरकाशी संपर्क साधा किंवा अधिकृत ॲप वापरा"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Open the link quickly before the deadline",
+            "hi": "समय-सीमा से पहले जल्दी से लिंक खोलें",
+            "mr": "मुदतीपूर्वी पटकन लिंक उघडा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reply to the SMS asking if it is genuine",
+            "hi": "SMS का जवाब देकर पूछें कि यह असली है या नहीं",
+            "mr": "SMS ला उत्तर देऊन तो खरा आहे का विचारा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Forward it to family so they can complete theirs too",
+            "hi": "इसे परिवार को भेजें ताकि वे भी अपनी KYC पूरी कर लें",
+            "mr": "तो कुटुंबाला पाठवा जेणेकरून तेही त्यांची KYC पूर्ण करतील"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — eKYC is real, but it happens at the distributor or in the official app, never through a link sent to you.", "hi": "" },
-        "wrong": { "en": "The deadline is the pressure. Real eKYC is done at your distributor or in the official app, not through a texted link.", "hi": "" }
+        "correct": {
+          "en": "Right — eKYC is real, but it happens at the distributor or in the official app, never through a link sent to you.",
+          "hi": "सही — eKYC असली है, पर वह वितरक के पास या आधिकारिक ऐप में होती है, आपको भेजे गए लिंक से कभी नहीं।",
+          "mr": "बरोबर — eKYC खरी आहे, पण ती वितरकाकडे किंवा अधिकृत ॲपमध्ये होते, तुम्हाला पाठवलेल्या लिंकवरून कधीही नाही."
+        },
+        "wrong": {
+          "en": "The deadline is the pressure. Real eKYC is done at your distributor or in the official app, not through a texted link.",
+          "hi": "समय-सीमा ही दबाव है। असली eKYC आपके वितरक के पास या आधिकारिक ऐप में होती है, भेजे गए लिंक से नहीं।",
+          "mr": "मुदत हाच दबाव आहे. खरी eKYC तुमच्या वितरकाकडे किंवा अधिकृत ॲपमध्ये होते, पाठवलेल्या लिंकवरून नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -24,15 +67,44 @@
       "id": "q_l3_002",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_subsidy_kyc"],
-      "prompt": { "en": "Because gas companies genuinely require eKYC, any message asking you to complete it must be genuine.", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_kyc"
+      ],
+      "prompt": {
+        "en": "Because gas companies genuinely require eKYC, any message asking you to complete it must be genuine.",
+        "hi": "चूँकि गैस कंपनियाँ सचमुच eKYC माँगती हैं, इसलिए eKYC पूरी करने को कहने वाला हर संदेश असली ही होगा।",
+        "mr": "गॅस कंपन्या खरोखर eKYC मागतात, म्हणून eKYC पूर्ण करायला सांगणारा प्रत्येक संदेश खराच असणार."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Exactly — scammers hide behind the real requirement. The requirement being real says nothing about the message.", "hi": "" },
-        "wrong": { "en": "A real rule is exactly what makes the fake message believable. Verify through the distributor, not the message.", "hi": "" }
+        "correct": {
+          "en": "Exactly — scammers hide behind the real requirement. The requirement being real says nothing about the message.",
+          "hi": "बिल्कुल — ठग असली नियम की ही आड़ लेते हैं। नियम का सच्चा होना संदेश के बारे में कुछ नहीं बताता।",
+          "mr": "अगदी बरोबर — फसवणूक करणारे खऱ्या नियमाचाच आडोसा घेतात. नियम खरा असणे संदेशाबद्दल काहीच सांगत नाही."
+        },
+        "wrong": {
+          "en": "A real rule is exactly what makes the fake message believable. Verify through the distributor, not the message.",
+          "hi": "असली नियम ही नक़ली संदेश को भरोसेमंद बनाता है। संदेश से नहीं, वितरक से पुष्टि करें।",
+          "mr": "खरा नियमच बनावट संदेशाला विश्वासार्ह बनवतो. संदेशावरून नाही, वितरकाकडून खात्री करा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -41,17 +113,61 @@
       "id": "q_l3_003",
       "type": "scenario",
       "difficulty": 2,
-      "relatedKeyIds": ["l3_subsidy_kyc", "l3_booking_otp"],
-      "prompt": { "en": "A KYC page asks for your Aadhaar number, bank account and an OTP, all on one screen. What is the strongest warning sign?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_kyc",
+        "l3_booking_otp"
+      ],
+      "prompt": {
+        "en": "A KYC page asks for your Aadhaar number, bank account and an OTP, all on one screen. What is the strongest warning sign?",
+        "hi": "एक KYC पेज एक ही स्क्रीन पर आपका आधार नंबर, बैंक खाता और OTP माँगता है। सबसे बड़ा ख़तरे का संकेत क्या है?",
+        "mr": "एक KYC पान एकाच स्क्रीनवर तुमचा आधार क्रमांक, बँक खाते आणि OTP मागते. सर्वात मोठा धोक्याचा इशारा कोणता?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "A KYC form has no reason to need an OTP from your bank", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "The page loads slowly", "hi": "" } },
-        { "id": "c", "text": { "en": "It asks for your Aadhaar number", "hi": "" } },
-        { "id": "d", "text": { "en": "It is written in English", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "A KYC form has no reason to need an OTP from your bank",
+            "hi": "KYC फ़ॉर्म को आपके बैंक के OTP की कोई ज़रूरत नहीं होती",
+            "mr": "KYC फॉर्मला तुमच्या बँकेच्या OTP ची काहीच गरज नसते"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The page loads slowly",
+            "hi": "पेज धीरे खुलता है",
+            "mr": "पान हळू उघडते"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It asks for your Aadhaar number",
+            "hi": "यह आपका आधार नंबर माँगता है",
+            "mr": "ते तुमचा आधार क्रमांक मागते"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is written in English",
+            "hi": "यह अंग्रेज़ी में लिखा है",
+            "mr": "ते इंग्रजीत लिहिले आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — the OTP is the giveaway. Identity paperwork never needs a banking code.", "hi": "" },
-        "wrong": { "en": "The OTP is the tell. KYC paperwork has no reason to need a code from your bank.", "hi": "" }
+        "correct": {
+          "en": "Right — the OTP is the giveaway. Identity paperwork never needs a banking code.",
+          "hi": "सही — OTP ही असली सुराग़ है। पहचान के काग़ज़ात को कभी बैंक कोड नहीं चाहिए होता।",
+          "mr": "बरोबर — OTP हाच खरा सुगावा. ओळखीच्या कागदपत्रांना कधीही बँक कोड लागत नाही."
+        },
+        "wrong": {
+          "en": "The OTP is the tell. KYC paperwork has no reason to need a code from your bank.",
+          "hi": "OTP ही पहचान है। KYC काग़ज़ात को आपके बैंक से आए कोड की कोई ज़रूरत नहीं।",
+          "mr": "OTP हीच खूण आहे. KYC कागदपत्रांना तुमच्या बँकेकडून आलेल्या कोडची गरज नसते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -60,17 +176,60 @@
       "id": "q_l3_004",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_fake_helpline"],
-      "prompt": { "en": "Where is the safest place to find your gas agency's customer care number?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_fake_helpline"
+      ],
+      "prompt": {
+        "en": "Where is the safest place to find your gas agency's customer care number?",
+        "hi": "अपनी गैस एजेंसी का कस्टमर केयर नंबर पाने की सबसे सुरक्षित जगह कौन सी है?",
+        "mr": "तुमच्या गॅस एजन्सीचा कस्टमर केअर नंबर मिळवण्याची सर्वात सुरक्षित जागा कोणती?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "On your gas bill, the cylinder, or the company's own website", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "The first result in a web search", "hi": "" } },
-        { "id": "c", "text": { "en": "A business listing with good reviews", "hi": "" } },
-        { "id": "d", "text": { "en": "A WhatsApp group for your neighbourhood", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "On your gas bill, the cylinder, or the company's own website",
+            "hi": "आपके गैस बिल, सिलेंडर या कंपनी की अपनी वेबसाइट पर",
+            "mr": "तुमच्या गॅस बिलावर, सिलिंडरवर किंवा कंपनीच्या स्वतःच्या संकेतस्थळावर"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The first result in a web search",
+            "hi": "वेब खोज का पहला परिणाम",
+            "mr": "वेब शोधाचा पहिला निकाल"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A business listing with good reviews",
+            "hi": "अच्छी समीक्षाओं वाली कोई बिज़नेस लिस्टिंग",
+            "mr": "चांगली परीक्षणे असलेली एखादी बिझनेस लिस्टिंग"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A WhatsApp group for your neighbourhood",
+            "hi": "आपके मोहल्ले का कोई WhatsApp ग्रुप",
+            "mr": "तुमच्या भागातील एखादा WhatsApp गट"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — printed and official sources can't be bought to the top of a results page.", "hi": "" },
-        "wrong": { "en": "Scammers pay to rank fake helplines highly. Use the number on your bill, the cylinder, or the official site.", "hi": "" }
+        "correct": {
+          "en": "Right — printed and official sources can't be bought to the top of a results page.",
+          "hi": "सही — छपे हुए और आधिकारिक स्रोत पैसे देकर ऊपर नहीं लाए जा सकते।",
+          "mr": "बरोबर — छापील आणि अधिकृत स्रोत पैसे देऊन वर आणता येत नाहीत."
+        },
+        "wrong": {
+          "en": "Scammers pay to rank fake helplines highly. Use the number on your bill, the cylinder, or the official site.",
+          "hi": "ठग पैसे देकर नक़ली हेल्पलाइन ऊपर लगवाते हैं। बिल, सिलेंडर या आधिकारिक साइट का नंबर लें।",
+          "mr": "फसवणूक करणारे पैसे देऊन बनावट हेल्पलाइन वर लावतात. बिल, सिलिंडर किंवा अधिकृत साइटवरचा नंबर घ्या."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -79,17 +238,60 @@
       "id": "q_l3_005",
       "type": "scenario",
       "difficulty": 2,
-      "relatedKeyIds": ["l3_fake_helpline"],
-      "prompt": { "en": "You call a helpline you found online and the agent asks you to install a screen-sharing app so they can fix your booking. What is happening?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_fake_helpline"
+      ],
+      "prompt": {
+        "en": "You call a helpline you found online and the agent asks you to install a screen-sharing app so they can fix your booking. What is happening?",
+        "hi": "आपने ऑनलाइन मिली हेल्पलाइन पर कॉल किया और एजेंट कहता है कि बुकिंग ठीक करने के लिए स्क्रीन-शेयर ऐप इंस्टॉल कीजिए। क्या हो रहा है?",
+        "mr": "तुम्ही ऑनलाइन मिळालेल्या हेल्पलाइनवर फोन केला आणि एजंट सांगतो की बुकिंग दुरुस्त करण्यासाठी स्क्रीन-शेअर ॲप इंस्टॉल करा. काय चालले आहे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "They want to watch your screen and banking session — hang up", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "It is a normal support step; installing it is fine", "hi": "" } },
-        { "id": "c", "text": { "en": "They are checking whether your phone is compatible", "hi": "" } },
-        { "id": "d", "text": { "en": "It is safe as long as you close the app afterwards", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "They want to watch your screen and banking session — hang up",
+            "hi": "वे आपकी स्क्रीन और बैंकिंग सत्र देखना चाहते हैं — फ़ोन काट दें",
+            "mr": "त्यांना तुमची स्क्रीन आणि बँकिंग सत्र पहायचे आहे — फोन ठेवून द्या"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is a normal support step; installing it is fine",
+            "hi": "यह सामान्य सपोर्ट प्रक्रिया है; इंस्टॉल करना ठीक है",
+            "mr": "ही नेहमीची सपोर्ट प्रक्रिया आहे; इंस्टॉल करणे ठीक आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They are checking whether your phone is compatible",
+            "hi": "वे जाँच रहे हैं कि आपका फ़ोन अनुकूल है या नहीं",
+            "mr": "तुमचा फोन सुसंगत आहे का ते तपासत आहेत"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is safe as long as you close the app afterwards",
+            "hi": "बाद में ऐप हटा दें तो सुरक्षित है",
+            "mr": "नंतर ॲप काढून टाकले तर सुरक्षित आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — screen sharing hands over your keystrokes and banking session. No gas agency needs it.", "hi": "" },
-        "wrong": { "en": "Screen-sharing gives them your screen, your typing and your banking session. Genuine support never asks for it.", "hi": "" }
+        "correct": {
+          "en": "Right — screen sharing hands over your keystrokes and banking session. No gas agency needs it.",
+          "hi": "सही — स्क्रीन शेयर करने से आपकी टाइपिंग और बैंकिंग सत्र उनके हाथ चला जाता है। किसी गैस एजेंसी को इसकी ज़रूरत नहीं।",
+          "mr": "बरोबर — स्क्रीन शेअर केल्याने तुमचे टायपिंग आणि बँकिंग सत्र त्यांच्या हाती जाते. कोणत्याही गॅस एजन्सीला याची गरज नसते."
+        },
+        "wrong": {
+          "en": "Screen-sharing gives them your screen, your typing and your banking session. Genuine support never asks for it.",
+          "hi": "स्क्रीन-शेयर उन्हें आपकी स्क्रीन, टाइपिंग और बैंकिंग सत्र दे देता है। असली सपोर्ट कभी यह नहीं माँगता।",
+          "mr": "स्क्रीन-शेअर त्यांना तुमची स्क्रीन, टायपिंग आणि बँकिंग सत्र देते. खरा सपोर्ट कधीही हे मागत नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -98,15 +300,44 @@
       "id": "q_l3_006",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_fake_helpline"],
-      "prompt": { "en": "Because you dialled the number yourself, the person who answers must be genuine.", "hi": "" },
+      "relatedKeyIds": [
+        "l3_fake_helpline"
+      ],
+      "prompt": {
+        "en": "Because you dialled the number yourself, the person who answers must be genuine.",
+        "hi": "चूँकि नंबर आपने ख़ुद मिलाया है, इसलिए फ़ोन उठाने वाला असली ही होगा।",
+        "mr": "नंबर तुम्हीच फिरवला असल्याने, फोन उचलणारा खराच असणार."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Exactly — the trap is that the fake number was planted where you would look for it.", "hi": "" },
-        "wrong": { "en": "Calling out feels safer, which is the point. The number itself can be planted.", "hi": "" }
+        "correct": {
+          "en": "Exactly — the trap is that the fake number was planted where you would look for it.",
+          "hi": "बिल्कुल — जाल यही है कि नक़ली नंबर वहीं लगाया गया जहाँ आप उसे खोजते।",
+          "mr": "अगदी बरोबर — सापळा हाच की बनावट नंबर तिथेच लावला जातो जिथे तुम्ही तो शोधाल."
+        },
+        "wrong": {
+          "en": "Calling out feels safer, which is the point. The number itself can be planted.",
+          "hi": "ख़ुद कॉल करना ज़्यादा सुरक्षित लगता है, और यही चाल है। नंबर ही लगाया हुआ हो सकता है।",
+          "mr": "स्वतः फोन करणे अधिक सुरक्षित वाटते, आणि हीच खेळी आहे. नंबरच लावलेला असू शकतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -115,17 +346,60 @@
       "id": "q_l3_007",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_booking_otp"],
-      "prompt": { "en": "A caller says your refill is stuck at the depot and needs the OTP on your phone to release it. What do you do?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_booking_otp"
+      ],
+      "prompt": {
+        "en": "A caller says your refill is stuck at the depot and needs the OTP on your phone to release it. What do you do?",
+        "hi": "कॉल करने वाला कहता है कि आपकी रीफ़िल डिपो में अटकी है और छुड़ाने के लिए आपके फ़ोन का OTP चाहिए। आप क्या करेंगे?",
+        "mr": "फोन करणारा सांगतो की तुमची रिफिल डेपोत अडकली आहे आणि सोडवण्यासाठी तुमच्या फोनवरचा OTP हवा. तुम्ही काय कराल?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Refuse — releasing a cylinder never needs an OTP", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Share it, since it only relates to the gas booking", "hi": "" } },
-        { "id": "c", "text": { "en": "Share only the first three digits", "hi": "" } },
-        { "id": "d", "text": { "en": "Share it if they already knew your address", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Refuse — releasing a cylinder never needs an OTP",
+            "hi": "मना कर दें — सिलेंडर छुड़ाने के लिए कभी OTP नहीं चाहिए",
+            "mr": "नकार द्या — सिलिंडर सोडवण्यासाठी कधीही OTP लागत नाही"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Share it, since it only relates to the gas booking",
+            "hi": "बता दें, आख़िर यह गैस बुकिंग से ही जुड़ा है",
+            "mr": "सांगून टाका, शेवटी तो गॅस बुकिंगशीच संबंधित आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Share only the first three digits",
+            "hi": "सिर्फ़ पहले तीन अंक बता दें",
+            "mr": "फक्त पहिले तीन अंक सांगा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Share it if they already knew your address",
+            "hi": "अगर उन्हें आपका पता पहले से पता है तो बता दें",
+            "mr": "त्यांना तुमचा पत्ता आधीच माहीत असेल तर सांगा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — an OTP authorises a transaction, never a delivery.", "hi": "" },
-        "wrong": { "en": "No delivery is ever unblocked by an OTP. That code is authorising something else.", "hi": "" }
+        "correct": {
+          "en": "Right — an OTP authorises a transaction, never a delivery.",
+          "hi": "सही — OTP लेन-देन मंज़ूर करता है, डिलीवरी नहीं।",
+          "mr": "बरोबर — OTP व्यवहार मंजूर करतो, डिलिव्हरी नाही."
+        },
+        "wrong": {
+          "en": "No delivery is ever unblocked by an OTP. That code is authorising something else.",
+          "hi": "कोई भी डिलीवरी OTP से नहीं छूटती। वह कोड कुछ और ही मंज़ूर कर रहा होता है।",
+          "mr": "कोणतीही डिलिव्हरी OTP ने सुटत नाही. तो कोड दुसरेच काहीतरी मंजूर करत असतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -134,17 +408,60 @@
       "id": "q_l3_008",
       "type": "scenario",
       "difficulty": 3,
-      "relatedKeyIds": ["l3_booking_otp"],
-      "prompt": { "en": "The caller correctly reads out your name, address and last refill date before asking for the OTP. Does that make them genuine?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_booking_otp"
+      ],
+      "prompt": {
+        "en": "The caller correctly reads out your name, address and last refill date before asking for the OTP. Does that make them genuine?",
+        "hi": "OTP माँगने से पहले कॉल करने वाला आपका नाम, पता और पिछली रीफ़िल की तारीख़ सही-सही बता देता है। क्या इससे वह असली साबित होता है?",
+        "mr": "OTP मागण्यापूर्वी फोन करणारा तुमचे नाव, पत्ता आणि मागील रिफिलची तारीख अचूक सांगतो. यावरून तो खरा ठरतो का?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "No — leaked or bought data is exactly how they earn your trust", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Yes, only the agency could know the refill date", "hi": "" } },
-        { "id": "c", "text": { "en": "Yes, if they also know your distributor's name", "hi": "" } },
-        { "id": "d", "text": { "en": "No, but sharing the OTP is fine once they prove it", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "No — leaked or bought data is exactly how they earn your trust",
+            "hi": "नहीं — लीक या ख़रीदा हुआ डेटा ही उनका भरोसा जीतने का तरीक़ा है",
+            "mr": "नाही — लीक झालेला किंवा विकत घेतलेला डेटा हाच त्यांचा विश्वास मिळवण्याचा मार्ग आहे"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, only the agency could know the refill date",
+            "hi": "हाँ, रीफ़िल की तारीख़ सिर्फ़ एजेंसी को ही पता हो सकती है",
+            "mr": "होय, रिफिलची तारीख फक्त एजन्सीलाच माहीत असू शकते"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if they also know your distributor's name",
+            "hi": "हाँ, अगर उन्हें आपके वितरक का नाम भी पता हो",
+            "mr": "होय, त्यांना तुमच्या वितरकाचे नावही माहीत असेल तर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "No, but sharing the OTP is fine once they prove it",
+            "hi": "नहीं, पर साबित कर दें तो OTP बताना ठीक है",
+            "mr": "नाही, पण सिद्ध केल्यास OTP सांगणे ठीक आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — knowing your details proves they have data, not that they are your agency.", "hi": "" },
-        "wrong": { "en": "Customer data leaks and is resold. Accurate details prove nothing — and never justify sharing an OTP.", "hi": "" }
+        "correct": {
+          "en": "Right — knowing your details proves they have data, not that they are your agency.",
+          "hi": "सही — आपकी जानकारी होना यह साबित करता है कि उनके पास डेटा है, यह नहीं कि वे आपकी एजेंसी हैं।",
+          "mr": "बरोबर — तुमची माहिती असणे हे त्यांच्याकडे डेटा असल्याचे सिद्ध करते, ते तुमची एजन्सी असल्याचे नाही."
+        },
+        "wrong": {
+          "en": "Customer data leaks and is resold. Accurate details prove nothing — and never justify sharing an OTP.",
+          "hi": "ग्राहकों का डेटा लीक होता और बिकता है। सही जानकारी कुछ साबित नहीं करती — और OTP बताने का कारण तो कभी नहीं बनती।",
+          "mr": "ग्राहकांचा डेटा लीक होतो आणि विकला जातो. अचूक माहिती काहीच सिद्ध करत नाही — आणि OTP सांगण्याचे कारण तर कधीच ठरत नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -153,17 +470,60 @@
       "id": "q_l3_009",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l3_safety_inspection"],
-      "prompt": { "en": "A man in uniform arrives unannounced for a \"mandatory\" gas safety inspection. What is the right first step?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_safety_inspection"
+      ],
+      "prompt": {
+        "en": "A man in uniform arrives unannounced for a \"mandatory\" gas safety inspection. What is the right first step?",
+        "hi": "वर्दी पहना एक व्यक्ति बिना बताए \"अनिवार्य\" गैस सुरक्षा जाँच के लिए आ जाता है। पहला सही क़दम क्या है?",
+        "mr": "गणवेश घातलेली एक व्यक्ती न सांगता \"अनिवार्य\" गॅस सुरक्षा तपासणीसाठी येते. पहिले योग्य पाऊल काय?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Call your distributor to confirm the visit before letting him start", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Let him work, since inspections are compulsory", "hi": "" } },
-        { "id": "c", "text": { "en": "Ask to see his ID card and accept it as proof", "hi": "" } },
-        { "id": "d", "text": { "en": "Agree if he offers a discount for paying cash", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Call your distributor to confirm the visit before letting him start",
+            "hi": "काम शुरू करने देने से पहले वितरक को फ़ोन कर पुष्टि करें",
+            "mr": "काम सुरू करू देण्यापूर्वी वितरकाला फोन करून खात्री करा"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Let him work, since inspections are compulsory",
+            "hi": "काम करने दें, जाँच तो अनिवार्य है",
+            "mr": "काम करू द्या, तपासणी तर अनिवार्य आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Ask to see his ID card and accept it as proof",
+            "hi": "उसका पहचान पत्र देखें और उसे ही प्रमाण मान लें",
+            "mr": "त्याचे ओळखपत्र पहा आणि तेच पुरावा माना"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Agree if he offers a discount for paying cash",
+            "hi": "नक़द देने पर छूट मिले तो मान जाएँ",
+            "mr": "रोख दिल्यास सूट मिळत असेल तर मान्य करा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — one call to the distributor settles it, and uniforms and ID cards are easily faked.", "hi": "" },
-        "wrong": { "en": "Uniforms and ID cards are easy to fake. Verify the visit with your distributor before anyone touches the cylinder.", "hi": "" }
+        "correct": {
+          "en": "Right — one call to the distributor settles it, and uniforms and ID cards are easily faked.",
+          "hi": "सही — वितरक को एक फ़ोन सब साफ़ कर देता है, और वर्दी या पहचान पत्र आसानी से नक़ली बनाए जा सकते हैं।",
+          "mr": "बरोबर — वितरकाला एक फोन सर्व स्पष्ट करतो, आणि गणवेश किंवा ओळखपत्र सहज बनावट करता येते."
+        },
+        "wrong": {
+          "en": "Uniforms and ID cards are easy to fake. Verify the visit with your distributor before anyone touches the cylinder.",
+          "hi": "वर्दी और पहचान पत्र नक़ली बनाना आसान है। किसी को सिलेंडर छूने देने से पहले वितरक से दौरे की पुष्टि करें।",
+          "mr": "गणवेश आणि ओळखपत्र बनावट करणे सोपे आहे. कोणालाही सिलिंडरला हात लावू देण्यापूर्वी वितरकाकडून भेटीची खात्री करा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -172,15 +532,44 @@
       "id": "q_l3_010",
       "type": "tf",
       "difficulty": 2,
-      "relatedKeyIds": ["l3_safety_inspection"],
-      "prompt": { "en": "Paying a visiting technician in cash without a receipt is fine if he replaced a part.", "hi": "" },
+      "relatedKeyIds": [
+        "l3_safety_inspection"
+      ],
+      "prompt": {
+        "en": "Paying a visiting technician in cash without a receipt is fine if he replaced a part.",
+        "hi": "अगर तकनीशियन ने कोई हिस्सा बदला है, तो बिना रसीद नक़द देना ठीक है।",
+        "mr": "तंत्रज्ञाने एखादा भाग बदलला असेल, तर पावतीशिवाय रोख देणे ठीक आहे."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Exactly — genuine work is charged at fixed rates with a receipt you can check against the agency.", "hi": "" },
-        "wrong": { "en": "No receipt means no record and no way to dispute it. Genuine agency work is receipted at fixed rates.", "hi": "" }
+        "correct": {
+          "en": "Exactly — genuine work is charged at fixed rates with a receipt you can check against the agency.",
+          "hi": "बिल्कुल — असली काम तय दर पर होता है और उसकी रसीद मिलती है, जिसे आप जाँच सकते हैं।",
+          "mr": "अगदी बरोबर — खरे काम ठरलेल्या दरात होते आणि त्याची पावती मिळते, जी तुम्ही तपासू शकता."
+        },
+        "wrong": {
+          "en": "No receipt means no record and no way to dispute it. Genuine agency work is receipted at fixed rates.",
+          "hi": "रसीद नहीं तो कोई रिकॉर्ड नहीं और शिकायत का कोई रास्ता नहीं। असली एजेंसी का काम तय दर पर, रसीद के साथ होता है।",
+          "mr": "पावती नाही म्हणजे नोंद नाही आणि तक्रारीचा मार्ग नाही. खऱ्या एजन्सीचे काम ठरलेल्या दरात, पावतीसह होते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -189,17 +578,60 @@
       "id": "q_l3_011",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l3_dealership_deposit"],
-      "prompt": { "en": "An advert offers you an LPG distributorship if you pay a refundable security deposit. What does this tell you?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_dealership_deposit"
+      ],
+      "prompt": {
+        "en": "An advert offers you an LPG distributorship if you pay a refundable security deposit. What does this tell you?",
+        "hi": "एक विज्ञापन वापसी योग्य सिक्योरिटी डिपॉज़िट देने पर LPG डीलरशिप देने की बात कहता है। इससे आप क्या समझते हैं?",
+        "mr": "एक जाहिरात परत मिळणारी अनामत दिल्यास LPG डीलरशिप देण्याचे सांगते. यावरून तुम्ही काय समजता?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "It is a scam — genuine selection never asks for money up front", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "It is genuine, since the deposit is refundable", "hi": "" } },
-        { "id": "c", "text": { "en": "It is genuine if the website looks professional", "hi": "" } },
-        { "id": "d", "text": { "en": "It is fine as long as you get a receipt", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "It is a scam — genuine selection never asks for money up front",
+            "hi": "यह ठगी है — असली चयन में पहले कभी पैसे नहीं माँगे जाते",
+            "mr": "ही फसवणूक आहे — खऱ्या निवडीत आधी कधीही पैसे मागितले जात नाहीत"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is genuine, since the deposit is refundable",
+            "hi": "यह असली है, क्योंकि जमा राशि वापस मिलने वाली है",
+            "mr": "ही खरी आहे, कारण अनामत परत मिळणार आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is genuine if the website looks professional",
+            "hi": "यह असली है अगर वेबसाइट पेशेवर दिखती हो",
+            "mr": "ही खरी आहे जर संकेतस्थळ व्यावसायिक दिसत असेल"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It is fine as long as you get a receipt",
+            "hi": "रसीद मिल जाए तो ठीक है",
+            "mr": "पावती मिळाली तर ठीक आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — oil companies advertise distributorships only on their official portals, and never collect deposits this way.", "hi": "" },
-        "wrong": { "en": "\"Refundable\" is the hook. Genuine distributorship selection never asks you to transfer money up front.", "hi": "" }
+        "correct": {
+          "en": "Right — oil companies advertise distributorships only on their official portals, and never collect deposits this way.",
+          "hi": "सही — तेल कंपनियाँ डीलरशिप के विज्ञापन सिर्फ़ अपने आधिकारिक पोर्टल पर देती हैं, और इस तरह जमा राशि कभी नहीं लेतीं।",
+          "mr": "बरोबर — तेल कंपन्या डीलरशिपच्या जाहिराती फक्त त्यांच्या अधिकृत पोर्टलवर देतात, आणि अशा प्रकारे अनामत कधीही घेत नाहीत."
+        },
+        "wrong": {
+          "en": "\"Refundable\" is the hook. Genuine distributorship selection never asks you to transfer money up front.",
+          "hi": "\"वापसी योग्य\" ही चारा है। असली डीलरशिप चयन में आपसे पहले पैसे भेजने को कभी नहीं कहा जाता।",
+          "mr": "\"परत मिळणारी\" हेच आमिष आहे. खऱ्या डीलरशिप निवडीत तुम्हाला आधी पैसे पाठवायला कधीही सांगितले जात नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -208,17 +640,60 @@
       "id": "q_l3_012",
       "type": "scenario",
       "difficulty": 3,
-      "relatedKeyIds": ["l3_dealership_deposit"],
-      "prompt": { "en": "Where should you check whether an LPG distributorship offer is real?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_dealership_deposit"
+      ],
+      "prompt": {
+        "en": "Where should you check whether an LPG distributorship offer is real?",
+        "hi": "LPG डीलरशिप का प्रस्ताव असली है या नहीं, यह कहाँ जाँचना चाहिए?",
+        "mr": "LPG डीलरशिपचा प्रस्ताव खरा आहे की नाही, हे कुठे तपासावे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "On the oil company's own official portal", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "By calling the number in the advert", "hi": "" } },
-        { "id": "c", "text": { "en": "By checking whether the website has a padlock icon", "hi": "" } },
-        { "id": "d", "text": { "en": "By asking whoever forwarded you the advert", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "On the oil company's own official portal",
+            "hi": "तेल कंपनी के अपने आधिकारिक पोर्टल पर",
+            "mr": "तेल कंपनीच्या स्वतःच्या अधिकृत पोर्टलवर"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "By calling the number in the advert",
+            "hi": "विज्ञापन में दिए नंबर पर कॉल करके",
+            "mr": "जाहिरातीतील नंबरवर फोन करून"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "By checking whether the website has a padlock icon",
+            "hi": "वेबसाइट पर ताले का चिह्न देखकर",
+            "mr": "संकेतस्थळावर कुलपाचे चिन्ह पाहून"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "By asking whoever forwarded you the advert",
+            "hi": "जिसने विज्ञापन भेजा उसी से पूछकर",
+            "mr": "ज्याने जाहिरात पाठवली त्यालाच विचारून"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — verify through the company's own channel, never through contact details the advert supplied.", "hi": "" },
-        "wrong": { "en": "Anything the advert gives you can be part of the scam. Check the oil company's official portal directly.", "hi": "" }
+        "correct": {
+          "en": "Right — verify through the company's own channel, never through contact details the advert supplied.",
+          "hi": "सही — कंपनी के अपने माध्यम से जाँचें, विज्ञापन के दिए संपर्क से कभी नहीं।",
+          "mr": "बरोबर — कंपनीच्या स्वतःच्या माध्यमातून तपासा, जाहिरातीने दिलेल्या संपर्कातून कधीही नाही."
+        },
+        "wrong": {
+          "en": "Anything the advert gives you can be part of the scam. Check the oil company's official portal directly.",
+          "hi": "विज्ञापन जो कुछ भी देता है, वह ठगी का हिस्सा हो सकता है। सीधे तेल कंपनी के आधिकारिक पोर्टल पर जाँचें।",
+          "mr": "जाहिरात जे काही देते, ते फसवणुकीचा भाग असू शकते. थेट तेल कंपनीच्या अधिकृत पोर्टलवर तपासा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -227,17 +702,60 @@
       "id": "q_l3_013",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_subsidy_refund_upi"],
-      "prompt": { "en": "You are sent a UPI request to \"receive\" a pending gas subsidy. Approving it with your PIN will:", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_refund_upi"
+      ],
+      "prompt": {
+        "en": "You are sent a UPI request to \"receive\" a pending gas subsidy. Approving it with your PIN will:",
+        "hi": "बाक़ी गैस सब्सिडी \"पाने\" के लिए आपको UPI रिक्वेस्ट भेजी जाती है। PIN डालकर मंज़ूर करने पर:",
+        "mr": "उरलेली गॅस सबसिडी \"मिळवण्यासाठी\" तुम्हाला UPI विनंती पाठवली जाते. PIN टाकून मंजूर केल्यास:"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Take money out of your account", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Credit the subsidy to your account", "hi": "" } },
-        { "id": "c", "text": { "en": "Only verify your identity", "hi": "" } },
-        { "id": "d", "text": { "en": "Register you for future subsidies", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Take money out of your account",
+            "hi": "आपके खाते से पैसे निकल जाएँगे",
+            "mr": "तुमच्या खात्यातून पैसे जातील"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Credit the subsidy to your account",
+            "hi": "सब्सिडी आपके खाते में आ जाएगी",
+            "mr": "सबसिडी तुमच्या खात्यात जमा होईल"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only verify your identity",
+            "hi": "सिर्फ़ आपकी पहचान की जाँच होगी",
+            "mr": "फक्त तुमच्या ओळखीची तपासणी होईल"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Register you for future subsidies",
+            "hi": "आप आगे की सब्सिडी के लिए पंजीकृत हो जाएँगे",
+            "mr": "तुम्ही पुढील सबसिडीसाठी नोंदणीकृत व्हाल"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — a collect request debits you. Money coming in never needs your PIN.", "hi": "" },
-        "wrong": { "en": "A collect request pulls money out. Receiving money never requires your UPI PIN.", "hi": "" }
+        "correct": {
+          "en": "Right — a collect request debits you. Money coming in never needs your PIN.",
+          "hi": "सही — कलेक्ट रिक्वेस्ट पैसे काटती है। पैसे आने के लिए PIN कभी नहीं लगता।",
+          "mr": "बरोबर — कलेक्ट विनंती पैसे कापते. पैसे येण्यासाठी PIN कधीही लागत नाही."
+        },
+        "wrong": {
+          "en": "A collect request pulls money out. Receiving money never requires your UPI PIN.",
+          "hi": "कलेक्ट रिक्वेस्ट पैसे खींचती है। पैसे पाने के लिए आपका UPI PIN कभी नहीं चाहिए होता।",
+          "mr": "कलेक्ट विनंती पैसे ओढते. पैसे मिळवण्यासाठी तुमचा UPI PIN कधीही लागत नाही."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -246,15 +764,44 @@
       "id": "q_l3_014",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l3_subsidy_refund_upi"],
-      "prompt": { "en": "You need to enter your UPI PIN to receive money into your account.", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_refund_upi"
+      ],
+      "prompt": {
+        "en": "You need to enter your UPI PIN to receive money into your account.",
+        "hi": "अपने खाते में पैसे पाने के लिए आपको UPI PIN डालना पड़ता है।",
+        "mr": "तुमच्या खात्यात पैसे मिळवण्यासाठी तुम्हाला UPI PIN टाकावा लागतो."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Exactly — the PIN authorises money leaving. Incoming payments need nothing from you.", "hi": "" },
-        "wrong": { "en": "The PIN only ever authorises money going out. If a \"refund\" asks for it, it is a withdrawal.", "hi": "" }
+        "correct": {
+          "en": "Exactly — the PIN authorises money leaving. Incoming payments need nothing from you.",
+          "hi": "बिल्कुल — PIN सिर्फ़ पैसे जाने की मंज़ूरी देता है। आने वाले पैसों के लिए आपसे कुछ नहीं चाहिए।",
+          "mr": "अगदी बरोबर — PIN फक्त पैसे जाण्याला मंजुरी देतो. येणाऱ्या पैशांसाठी तुमच्याकडून काहीही लागत नाही."
+        },
+        "wrong": {
+          "en": "The PIN only ever authorises money going out. If a \"refund\" asks for it, it is a withdrawal.",
+          "hi": "PIN हमेशा सिर्फ़ पैसे बाहर जाने की मंज़ूरी देता है। कोई \"वापसी\" इसे माँगे, तो वह निकासी है।",
+          "mr": "PIN नेहमी फक्त पैसे बाहेर जाण्याला मंजुरी देतो. एखादा \"परतावा\" तो मागत असेल, तर ती उचल आहे."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -263,17 +810,61 @@
       "id": "q_l3_015",
       "type": "scenario",
       "difficulty": 3,
-      "relatedKeyIds": ["l3_subsidy_refund_upi", "l3_fake_helpline"],
-      "prompt": { "en": "After a \"subsidy refund\" debits your account, what is the most useful immediate step?", "hi": "" },
+      "relatedKeyIds": [
+        "l3_subsidy_refund_upi",
+        "l3_fake_helpline"
+      ],
+      "prompt": {
+        "en": "After a \"subsidy refund\" debits your account, what is the most useful immediate step?",
+        "hi": "\"सब्सिडी वापसी\" के नाम पर आपके खाते से पैसे कट जाने के बाद सबसे उपयोगी तुरंत क़दम क्या है?",
+        "mr": "\"सबसिडी परतावा\" च्या नावाखाली तुमच्या खात्यातून पैसे गेल्यावर सर्वात उपयुक्त तात्काळ पाऊल कोणते?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Report it on the 1930 cybercrime helpline straight away", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Call the number that sent the request and ask for a reversal", "hi": "" } },
-        { "id": "c", "text": { "en": "Wait a few days to see whether it comes back", "hi": "" } },
-        { "id": "d", "text": { "en": "Approve a second request to cancel the first", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Report it on the 1930 cybercrime helpline straight away",
+            "hi": "तुरंत 1930 साइबर अपराध हेल्पलाइन पर शिकायत करें",
+            "mr": "तात्काळ 1930 सायबर गुन्हे हेल्पलाइनवर तक्रार करा"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Call the number that sent the request and ask for a reversal",
+            "hi": "जिस नंबर से रिक्वेस्ट आई उसी पर कॉल कर पैसे वापस माँगें",
+            "mr": "ज्या नंबरवरून विनंती आली त्यालाच फोन करून पैसे परत मागा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait a few days to see whether it comes back",
+            "hi": "कुछ दिन इंतज़ार करें कि शायद पैसे लौट आएँ",
+            "mr": "काही दिवस वाट पहा, कदाचित पैसे परत येतील"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Approve a second request to cancel the first",
+            "hi": "पहली रिक्वेस्ट रद्द करने के लिए दूसरी मंज़ूर करें",
+            "mr": "पहिली विनंती रद्द करण्यासाठी दुसरी मंजूर करा"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — reporting fast on 1930 gives the best chance of freezing the money before it moves on.", "hi": "" },
-        "wrong": { "en": "Report on 1930 immediately. Speed decides whether the transfer can be frozen; the scammer's number will only mislead you.", "hi": "" }
+        "correct": {
+          "en": "Right — reporting fast on 1930 gives the best chance of freezing the money before it moves on.",
+          "hi": "सही — 1930 पर जल्दी शिकायत करने से पैसे आगे जाने से पहले रोके जाने की सबसे अच्छी संभावना बनती है।",
+          "mr": "बरोबर — 1930 वर लवकर तक्रार केल्याने पैसे पुढे जाण्यापूर्वी थांबवले जाण्याची सर्वोत्तम शक्यता राहते."
+        },
+        "wrong": {
+          "en": "Report on 1930 immediately. Speed decides whether the transfer can be frozen; the scammer's number will only mislead you.",
+          "hi": "तुरंत 1930 पर शिकायत करें। गति ही तय करती है कि रक़म रोकी जा सकेगी या नहीं; ठग का नंबर सिर्फ़ भटकाएगा।",
+          "mr": "तात्काळ 1930 वर तक्रार करा. वेगच ठरवतो की रक्कम थांबवता येईल की नाही; फसवणूक करणाऱ्याचा नंबर फक्त दिशाभूल करेल."
+        }
       },
       "imageId": null,
       "hotspots": null

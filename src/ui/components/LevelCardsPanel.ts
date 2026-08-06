@@ -8,6 +8,7 @@ import { store } from '@/core/services';
 import { contentService } from '@/core/ContentService';
 import { localize } from '@/types/content';
 import { showKnowledgeCardModal } from '@/ui/components/KnowledgeCardModal';
+import { t } from '@/core/i18n';
 
 export function showLevelCardsPanel(levelId: string, onClose: () => void): void {
   const root = document.getElementById('ui-root');
@@ -24,13 +25,13 @@ export function showLevelCardsPanel(levelId: string, onClose: () => void): void 
   panel.className = 'modal-panel library-panel';
 
   const heading = document.createElement('h2');
-  heading.textContent = "This level's cards";
+  heading.textContent = t('levelCards.title');
   panel.appendChild(heading);
 
   if (cards.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'modal-note';
-    empty.textContent = "You haven't collected any cards in this level yet.";
+    empty.textContent = t('levelCards.empty');
     panel.appendChild(empty);
   } else {
     const list = document.createElement('div');
@@ -53,7 +54,7 @@ export function showLevelCardsPanel(levelId: string, onClose: () => void): void 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'modal-button';
-  closeBtn.textContent = 'Close';
+  closeBtn.textContent = t('action.close');
   closeBtn.addEventListener('click', () => {
     overlay.remove();
     onClose();

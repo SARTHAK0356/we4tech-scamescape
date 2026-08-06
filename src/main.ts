@@ -9,7 +9,8 @@ import { bus } from '@/core/EventBus';
 import { initKnowledgeCardBridge } from '@/ui/KnowledgeCardBridge';
 import { initUiClickSfx } from '@/audio/Sfx';
 import { initInstallPrompt } from '@/ui/installPrompt';
-import { initRouter } from '@/ui/router';
+import { initRouter, refreshScreen } from '@/ui/router';
+import { t } from '@/core/i18n';
 import { showMainMenu } from '@/ui/screens/MainMenu';
 import { BootScene } from '@/scenes/BootScene';
 import { PreloadScene } from '@/scenes/PreloadScene';
@@ -43,10 +44,28 @@ function applyAccessibilitySettings(): void {
   const { settings } = store.getState().save;
   document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
   document.documentElement.dataset.reducedMotion = String(settings.reducedMotion);
+  // Screen readers pick pronunciation from this; it must track the UI language.
+  document.documentElement.lang = settings.locale;
+
+  // The rotate gate is static markup in index.html (CSS-only, no JS lifecycle),
+  // so it's the one piece of UI that has to be translated imperatively.
+  const rotateTitle = document.getElementById('rotate-gate-title');
+  if (rotateTitle) rotateTitle.textContent = t('rotate.title');
+  const rotateBody = document.querySelector('#rotate-gate p');
+  if (rotateBody) rotateBody.textContent = t('rotate.body');
 }
 applyAccessibilitySettings();
-store.subscribe((_state, action) => {
-  if (action.type === 'SETTING_CHANGED') applyAccessibilitySettings();
+
+let lastLocale = store.getState().save.settings.locale;
+store.subscribe((state, action) => {
+  if (action.type !== 'SETTING_CHANGED') return;
+  applyAccessibilitySettings();
+  // Screens read their strings at render time, so re-mounting the current one
+  // is what makes a language switch take effect everywhere at once.
+  if (state.save.settings.locale !== lastLocale) {
+    lastLocale = state.save.settings.locale;
+    refreshScreen();
+  }
 });
 
 // ---- Phaser game (canvas layer) ----

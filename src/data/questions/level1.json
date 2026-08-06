@@ -5,17 +5,60 @@
       "id": "q_l1_001",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_weak_password"],
-      "prompt": { "en": "Why do simple passwords like \"123456\" get cracked so fast?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_weak_password"
+      ],
+      "prompt": {
+        "en": "Why do simple passwords like \"123456\" get cracked so fast?",
+        "hi": "\"123456\" जैसे आसान पासवर्ड इतनी जल्दी क्यों टूट जाते हैं?",
+        "mr": "\"123456\" सारखे सोपे पासवर्ड इतक्या लवकर का फुटतात?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Attackers try the most common passwords first", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "They're too short to type", "hi": "" } },
-        { "id": "c", "text": { "en": "They expire automatically", "hi": "" } },
-        { "id": "d", "text": { "en": "Websites block them on sight", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Attackers try the most common passwords first",
+            "hi": "हमलावर सबसे आम पासवर्ड पहले आज़माते हैं",
+            "mr": "हल्लेखोर सर्वात सामान्य पासवर्ड आधी वापरून पाहतात"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They're too short to type",
+            "hi": "वे टाइप करने के लिए बहुत छोटे हैं",
+            "mr": "ते टाइप करण्यासाठी खूप छोटे आहेत"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They expire automatically",
+            "hi": "वे अपने आप समाप्त हो जाते हैं",
+            "mr": "ते आपोआप कालबाह्य होतात"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Websites block them on sight",
+            "hi": "वेबसाइटें उन्हें देखते ही रोक देती हैं",
+            "mr": "संकेतस्थळे ते दिसताच अडवतात"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — common passwords are the first thing any attacker tries.", "hi": "" },
-        "wrong": { "en": "Attackers run lists of the most-used passwords first — simple ones fall in seconds.", "hi": "" }
+        "correct": {
+          "en": "Right — common passwords are the first thing any attacker tries.",
+          "hi": "सही — आम पासवर्ड ही हर हमलावर की पहली कोशिश होते हैं।",
+          "mr": "बरोबर — सामान्य पासवर्ड हाच प्रत्येक हल्लेखोराचा पहिला प्रयत्न असतो."
+        },
+        "wrong": {
+          "en": "Attackers run lists of the most-used passwords first — simple ones fall in seconds.",
+          "hi": "हमलावर सबसे ज़्यादा इस्तेमाल होने वाले पासवर्डों की सूची पहले चलाते हैं — आसान पासवर्ड सेकंडों में गिर जाते हैं।",
+          "mr": "हल्लेखोर सर्वाधिक वापरल्या जाणाऱ्या पासवर्डच्या याद्या आधी चालवतात — सोपे पासवर्ड काही सेकंदांत पडतात."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -24,15 +67,44 @@
       "id": "q_l1_002",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_weak_password"],
-      "prompt": { "en": "\"password123\" is safe because it mixes letters and numbers.", "hi": "" },
+      "relatedKeyIds": [
+        "l1_weak_password"
+      ],
+      "prompt": {
+        "en": "\"password123\" is safe because it mixes letters and numbers.",
+        "hi": "\"password123\" सुरक्षित है क्योंकि उसमें अक्षर और अंक दोनों हैं।",
+        "mr": "\"password123\" सुरक्षित आहे कारण त्यात अक्षरे आणि अंक दोन्ही आहेत."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — it's still one of the first guesses any attacker makes.", "hi": "" },
-        "wrong": { "en": "Mixing letters and numbers doesn't help if the whole password is still predictable.", "hi": "" }
+        "correct": {
+          "en": "Right — it's still one of the first guesses any attacker makes.",
+          "hi": "सही — यह अब भी हर हमलावर के पहले अनुमानों में से एक है।",
+          "mr": "बरोबर — तो अजूनही प्रत्येक हल्लेखोराच्या पहिल्या अंदाजांपैकी एक आहे."
+        },
+        "wrong": {
+          "en": "Mixing letters and numbers doesn't help if the whole password is still predictable.",
+          "hi": "अक्षर और अंक मिलाने से कोई फ़ायदा नहीं, अगर पूरा पासवर्ड फिर भी अनुमान लगाने लायक़ है।",
+          "mr": "अक्षरे आणि अंक मिसळून काही उपयोग नाही, जर संपूर्ण पासवर्ड तरीही ओळखण्याजोगा असेल."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -41,17 +113,60 @@
       "id": "q_l1_003",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l1_passphrase"],
-      "prompt": { "en": "Which of these is the strongest password?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_passphrase"
+      ],
+      "prompt": {
+        "en": "Which of these is the strongest password?",
+        "hi": "इनमें से सबसे मज़बूत पासवर्ड कौन सा है?",
+        "mr": "यांपैकी सर्वात मजबूत पासवर्ड कोणता?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "P@ssw0rd", "hi": "" } },
-        { "id": "b", "text": { "en": "123456", "hi": "" } },
-        { "id": "c", "text": { "en": "Blue-Horse-Battery-42!", "hi": "" }, "correct": true },
-        { "id": "d", "text": { "en": "qwerty12", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "P@ssw0rd",
+            "hi": "P@ssw0rd",
+            "mr": "P@ssw0rd"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "123456",
+            "hi": "123456",
+            "mr": "123456"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Blue-Horse-Battery-42!",
+            "hi": "Blue-Horse-Battery-42!",
+            "mr": "Blue-Horse-Battery-42!"
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "qwerty12",
+            "hi": "qwerty12",
+            "mr": "qwerty12"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — length beats clever substitutions every time.", "hi": "" },
-        "wrong": { "en": "A long string of unrelated words is far harder to crack than a short, clever-looking one.", "hi": "" }
+        "correct": {
+          "en": "Right — length beats clever substitutions every time.",
+          "hi": "सही — लंबाई हर बार चालाक अक्षर-बदलावों से जीत जाती है।",
+          "mr": "बरोबर — लांबी प्रत्येक वेळी हुशार अक्षर-बदलांवर मात करते."
+        },
+        "wrong": {
+          "en": "A long string of unrelated words is far harder to crack than a short, clever-looking one.",
+          "hi": "असंबंधित शब्दों की लंबी शृंखला, छोटे और चालाक दिखने वाले पासवर्ड से कहीं कठिन होती है।",
+          "mr": "असंबंधित शब्दांची लांब मालिका, छोट्या आणि हुशार दिसणाऱ्या पासवर्डपेक्षा खूप कठीण असते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -60,16 +175,52 @@
       "id": "q_l1_004",
       "type": "spot",
       "difficulty": 2,
-      "relatedKeyIds": ["l1_passphrase"],
-      "prompt": { "en": "Spot the strongest of these three passwords.", "hi": "" },
+      "relatedKeyIds": [
+        "l1_passphrase"
+      ],
+      "prompt": {
+        "en": "Spot the strongest of these three passwords.",
+        "hi": "इन तीनों में सबसे मज़बूत पासवर्ड पहचानें।",
+        "mr": "या तिघांपैकी सर्वात मजबूत पासवर्ड ओळखा."
+      },
       "options": [
-        { "id": "a", "text": { "en": "123456", "hi": "" } },
-        { "id": "b", "text": { "en": "P@ssw0rd", "hi": "" } },
-        { "id": "c", "text": { "en": "Blue-Horse-Battery-42!", "hi": "" }, "correct": true }
+        {
+          "id": "a",
+          "text": {
+            "en": "123456",
+            "hi": "123456",
+            "mr": "123456"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "P@ssw0rd",
+            "hi": "P@ssw0rd",
+            "mr": "P@ssw0rd"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Blue-Horse-Battery-42!",
+            "hi": "Blue-Horse-Battery-42!",
+            "mr": "Blue-Horse-Battery-42!"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — length and unpredictability matter more than symbol tricks.", "hi": "" },
-        "wrong": { "en": "The long passphrase is hardest to crack, even without obvious symbol substitutions.", "hi": "" }
+        "correct": {
+          "en": "Right — length and unpredictability matter more than symbol tricks.",
+          "hi": "सही — लंबाई और अप्रत्याशितता, चिह्नों की चालाकी से ज़्यादा मायने रखती है।",
+          "mr": "बरोबर — लांबी आणि अनपेक्षितता, चिन्हांच्या चलाखीपेक्षा जास्त महत्त्वाची."
+        },
+        "wrong": {
+          "en": "The long passphrase is hardest to crack, even without obvious symbol substitutions.",
+          "hi": "लंबा पासफ़्रेज़ सबसे कठिन है, भले ही उसमें ज़ाहिर चिह्न-बदलाव न हों।",
+          "mr": "लांब पासफ्रेज सर्वात कठीण आहे, त्यात उघड चिन्ह-बदल नसले तरी."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -78,17 +229,60 @@
       "id": "q_l1_005",
       "type": "scenario",
       "difficulty": 2,
-      "relatedKeyIds": ["l1_reuse"],
-      "prompt": { "en": "Your friend uses one password for email, banking, and shopping. What's the risk?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_reuse"
+      ],
+      "prompt": {
+        "en": "Your friend uses one password for email, banking, and shopping. What's the risk?",
+        "hi": "आपका दोस्त ईमेल, बैंकिंग और शॉपिंग के लिए एक ही पासवर्ड रखता है। ख़तरा क्या है?",
+        "mr": "तुमचा मित्र ईमेल, बँकिंग आणि शॉपिंगसाठी एकच पासवर्ड ठेवतो. धोका काय?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "If one site leaks it, all their accounts are exposed", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Nothing — it's more convenient", "hi": "" } },
-        { "id": "c", "text": { "en": "The password gets weaker over time", "hi": "" } },
-        { "id": "d", "text": { "en": "Only the shopping site is at risk", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "If one site leaks it, all their accounts are exposed",
+            "hi": "एक साइट से लीक हुआ तो उसके सारे खाते खुल जाएँगे",
+            "mr": "एका साइटवरून लीक झाल्यास त्याची सर्व खाती उघडतील"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing — it's more convenient",
+            "hi": "कुछ नहीं — यह ज़्यादा सुविधाजनक है",
+            "mr": "काहीच नाही — हे अधिक सोयीचे आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The password gets weaker over time",
+            "hi": "पासवर्ड समय के साथ कमज़ोर हो जाता है",
+            "mr": "पासवर्ड कालांतराने कमकुवत होतो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the shopping site is at risk",
+            "hi": "सिर्फ़ शॉपिंग साइट ख़तरे में है",
+            "mr": "फक्त शॉपिंग साइट धोक्यात आहे"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — one leak becomes access to everything.", "hi": "" },
-        "wrong": { "en": "A leaked password from any one site gets tried on all your friend's other accounts.", "hi": "" }
+        "correct": {
+          "en": "Right — one leak becomes access to everything.",
+          "hi": "सही — एक लीक सब कुछ तक पहुँच बन जाती है।",
+          "mr": "बरोबर — एक लीक म्हणजे सर्व काहीपर्यंत पोहोच."
+        },
+        "wrong": {
+          "en": "A leaked password from any one site gets tried on all your friend's other accounts.",
+          "hi": "किसी एक साइट से लीक हुआ पासवर्ड आपके दोस्त के बाक़ी सभी खातों पर आज़माया जाता है।",
+          "mr": "कोणत्याही एका साइटवरून लीक झालेला पासवर्ड तुमच्या मित्राच्या इतर सर्व खात्यांवर वापरून पाहिला जातो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -97,15 +291,44 @@
       "id": "q_l1_006",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_reuse"],
-      "prompt": { "en": "Reusing the same password everywhere is fine as long as it's a strong password.", "hi": "" },
+      "relatedKeyIds": [
+        "l1_reuse"
+      ],
+      "prompt": {
+        "en": "Reusing the same password everywhere is fine as long as it's a strong password.",
+        "hi": "हर जगह एक ही पासवर्ड दोहराना ठीक है, बशर्ते वह मज़बूत हो।",
+        "mr": "सर्वत्र एकच पासवर्ड वापरणे ठीक आहे, तो मजबूत असेल तर."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — strength doesn't help once that one password leaks.", "hi": "" },
-        "wrong": { "en": "Even a strong password becomes worthless everywhere once it leaks from one site.", "hi": "" }
+        "correct": {
+          "en": "Right — strength doesn't help once that one password leaks.",
+          "hi": "सही — एक बार वह पासवर्ड लीक हो जाए तो मज़बूती किसी काम की नहीं रहती।",
+          "mr": "बरोबर — तो पासवर्ड एकदा लीक झाला की मजबुती कामाची राहत नाही."
+        },
+        "wrong": {
+          "en": "Even a strong password becomes worthless everywhere once it leaks from one site.",
+          "hi": "एक साइट से लीक होते ही मज़बूत पासवर्ड भी हर जगह बेकार हो जाता है।",
+          "mr": "एका साइटवरून लीक होताच मजबूत पासवर्डही सर्वत्र निरुपयोगी होतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -114,17 +337,60 @@
       "id": "q_l1_007",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_2fa"],
-      "prompt": { "en": "What does 2FA add on top of your password?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_2fa"
+      ],
+      "prompt": {
+        "en": "What does 2FA add on top of your password?",
+        "hi": "2FA आपके पासवर्ड के ऊपर क्या जोड़ता है?",
+        "mr": "2FA तुमच्या पासवर्डवर काय जोडते?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "A second proof, like a code sent to your phone", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "A shorter password requirement", "hi": "" } },
-        { "id": "c", "text": { "en": "Automatic password changes", "hi": "" } },
-        { "id": "d", "text": { "en": "A backup email address", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "A second proof, like a code sent to your phone",
+            "hi": "एक दूसरा प्रमाण, जैसे आपके फ़ोन पर भेजा गया कोड",
+            "mr": "दुसरा पुरावा, जसे तुमच्या फोनवर पाठवलेला कोड"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A shorter password requirement",
+            "hi": "छोटा पासवर्ड रखने की छूट",
+            "mr": "छोटा पासवर्ड ठेवण्याची मुभा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Automatic password changes",
+            "hi": "अपने आप पासवर्ड बदलना",
+            "mr": "आपोआप पासवर्ड बदलणे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A backup email address",
+            "hi": "एक बैकअप ईमेल पता",
+            "mr": "एक बॅकअप ईमेल पत्ता"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — a stolen password alone isn't enough with 2FA on.", "hi": "" },
-        "wrong": { "en": "2FA requires a second proof of identity beyond just the password.", "hi": "" }
+        "correct": {
+          "en": "Right — a stolen password alone isn't enough with 2FA on.",
+          "hi": "सही — 2FA चालू हो तो अकेला चोरी हुआ पासवर्ड काफ़ी नहीं।",
+          "mr": "बरोबर — 2FA सुरू असेल तर एकटा चोरलेला पासवर्ड पुरेसा नाही."
+        },
+        "wrong": {
+          "en": "2FA requires a second proof of identity beyond just the password.",
+          "hi": "2FA पासवर्ड के अलावा पहचान का एक दूसरा प्रमाण माँगता है।",
+          "mr": "2FA पासवर्डशिवाय ओळखीचा दुसरा पुरावा मागते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -133,15 +399,44 @@
       "id": "q_l1_008",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_2fa"],
-      "prompt": { "en": "With 2FA turned on, a stolen password alone is enough to log in.", "hi": "" },
+      "relatedKeyIds": [
+        "l1_2fa"
+      ],
+      "prompt": {
+        "en": "With 2FA turned on, a stolen password alone is enough to log in.",
+        "hi": "2FA चालू होने पर भी अकेला चोरी हुआ पासवर्ड लॉग-इन के लिए काफ़ी है।",
+        "mr": "2FA सुरू असतानाही एकटा चोरलेला पासवर्ड लॉग-इनसाठी पुरेसा आहे."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — the attacker also needs your second factor.", "hi": "" },
-        "wrong": { "en": "That's the whole point of 2FA — the password alone shouldn't be enough.", "hi": "" }
+        "correct": {
+          "en": "Right — the attacker also needs your second factor.",
+          "hi": "सही — हमलावर को आपका दूसरा प्रमाण भी चाहिए होगा।",
+          "mr": "बरोबर — हल्लेखोराला तुमचा दुसरा पुरावाही लागेल."
+        },
+        "wrong": {
+          "en": "That's the whole point of 2FA — the password alone shouldn't be enough.",
+          "hi": "2FA का पूरा मक़सद यही है — अकेला पासवर्ड काफ़ी नहीं होना चाहिए।",
+          "mr": "2FA चा संपूर्ण हेतू हाच आहे — एकटा पासवर्ड पुरेसा असू नये."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -150,17 +445,60 @@
       "id": "q_l1_009",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l1_password_manager"],
-      "prompt": { "en": "What's the main benefit of a password manager?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_password_manager"
+      ],
+      "prompt": {
+        "en": "What's the main benefit of a password manager?",
+        "hi": "पासवर्ड मैनेजर का मुख्य फ़ायदा क्या है?",
+        "mr": "पासवर्ड मॅनेजरचा मुख्य फायदा काय?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "A unique strong password per site, one master password to remember", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "It shares your passwords with friends", "hi": "" } },
-        { "id": "c", "text": { "en": "It removes the need for any password", "hi": "" } },
-        { "id": "d", "text": { "en": "It only works on one device", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "A unique strong password per site, one master password to remember",
+            "hi": "हर साइट के लिए अलग मज़बूत पासवर्ड, याद रखने को सिर्फ़ एक मास्टर पासवर्ड",
+            "mr": "प्रत्येक साइटसाठी वेगळा मजबूत पासवर्ड, लक्षात ठेवायला फक्त एक मास्टर पासवर्ड"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It shares your passwords with friends",
+            "hi": "यह आपके पासवर्ड दोस्तों के साथ साझा करता है",
+            "mr": "तो तुमचे पासवर्ड मित्रांसोबत सामायिक करतो"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It removes the need for any password",
+            "hi": "यह पासवर्ड की ज़रूरत ही ख़त्म कर देता है",
+            "mr": "तो पासवर्डची गरजच संपवतो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It only works on one device",
+            "hi": "यह सिर्फ़ एक ही डिवाइस पर चलता है",
+            "mr": "तो फक्त एकाच उपकरणावर चालतो"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — unique passwords everywhere, without the memory burden.", "hi": "" },
-        "wrong": { "en": "It generates and remembers a different strong password per site for you.", "hi": "" }
+        "correct": {
+          "en": "Right — unique passwords everywhere, without the memory burden.",
+          "hi": "सही — हर जगह अलग पासवर्ड, वह भी याद रखने के बोझ के बिना।",
+          "mr": "बरोबर — सर्वत्र वेगळा पासवर्ड, तेही लक्षात ठेवण्याच्या ओझ्याशिवाय."
+        },
+        "wrong": {
+          "en": "It generates and remembers a different strong password per site for you.",
+          "hi": "यह आपके लिए हर साइट का अलग मज़बूत पासवर्ड बनाता और याद रखता है।",
+          "mr": "तो तुमच्यासाठी प्रत्येक साइटचा वेगळा मजबूत पासवर्ड तयार करतो आणि लक्षात ठेवतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -169,15 +507,44 @@
       "id": "q_l1_010",
       "type": "tf",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_shared_devices"],
-      "prompt": { "en": "It's fine to stay logged in on a shared computer if you trust the other users.", "hi": "" },
+      "relatedKeyIds": [
+        "l1_shared_devices"
+      ],
+      "prompt": {
+        "en": "It's fine to stay logged in on a shared computer if you trust the other users.",
+        "hi": "साझा कंप्यूटर पर लॉग-इन रहना ठीक है, अगर आप बाक़ी इस्तेमाल करने वालों पर भरोसा करते हों।",
+        "mr": "सामायिक संगणकावर लॉग-इन राहणे ठीक आहे, इतर वापरकर्त्यांवर विश्वास असेल तर."
+      },
       "options": [
-        { "id": "true", "text": { "en": "True", "hi": "" } },
-        { "id": "false", "text": { "en": "False", "hi": "" }, "correct": true }
+        {
+          "id": "true",
+          "text": {
+            "en": "True",
+            "hi": "सही",
+            "mr": "बरोबर"
+          }
+        },
+        {
+          "id": "false",
+          "text": {
+            "en": "False",
+            "hi": "ग़लत",
+            "mr": "चूक"
+          },
+          "correct": true
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — always log out fully on any device that isn't yours.", "hi": "" },
-        "wrong": { "en": "Trust isn't the issue — anyone who later uses that device can open your account.", "hi": "" }
+        "correct": {
+          "en": "Right — always log out fully on any device that isn't yours.",
+          "hi": "सही — जो डिवाइस आपका नहीं, उस पर हमेशा पूरी तरह लॉग-आउट करें।",
+          "mr": "बरोबर — जे उपकरण तुमचे नाही, त्यावर नेहमी पूर्णपणे लॉग-आउट करा."
+        },
+        "wrong": {
+          "en": "Trust isn't the issue — anyone who later uses that device can open your account.",
+          "hi": "बात भरोसे की नहीं है — बाद में उस डिवाइस का इस्तेमाल करने वाला कोई भी आपका खाता खोल सकता है।",
+          "mr": "मुद्दा विश्वासाचा नाही — नंतर ते उपकरण वापरणारा कोणीही तुमचे खाते उघडू शकतो."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -186,17 +553,60 @@
       "id": "q_l1_011",
       "type": "mcq",
       "difficulty": 1,
-      "relatedKeyIds": ["l1_shared_devices"],
-      "prompt": { "en": "What should you do before leaving a shared or public computer?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_shared_devices"
+      ],
+      "prompt": {
+        "en": "What should you do before leaving a shared or public computer?",
+        "hi": "साझा या सार्वजनिक कंप्यूटर छोड़ने से पहले क्या करना चाहिए?",
+        "mr": "सामायिक किंवा सार्वजनिक संगणक सोडण्यापूर्वी काय करावे?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Log out completely", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Just close the browser tab", "hi": "" } },
-        { "id": "c", "text": { "en": "Lower the screen brightness", "hi": "" } },
-        { "id": "d", "text": { "en": "Nothing — it resets itself", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Log out completely",
+            "hi": "पूरी तरह लॉग-आउट करें",
+            "mr": "पूर्णपणे लॉग-आउट करा"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Just close the browser tab",
+            "hi": "बस ब्राउज़र टैब बंद कर दें",
+            "mr": "फक्त ब्राउझर टॅब बंद करा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Lower the screen brightness",
+            "hi": "स्क्रीन की चमक कम कर दें",
+            "mr": "स्क्रीनचा उजेड कमी करा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing — it resets itself",
+            "hi": "कुछ नहीं — यह अपने आप रीसेट हो जाता है",
+            "mr": "काहीच नाही — तो आपोआप रीसेट होतो"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — closing a tab isn't the same as logging out.", "hi": "" },
-        "wrong": { "en": "Closing the tab often leaves you signed in. Always log out fully.", "hi": "" }
+        "correct": {
+          "en": "Right — closing a tab isn't the same as logging out.",
+          "hi": "सही — टैब बंद करना लॉग-आउट करने जैसा नहीं है।",
+          "mr": "बरोबर — टॅब बंद करणे म्हणजे लॉग-आउट करणे नव्हे."
+        },
+        "wrong": {
+          "en": "Closing the tab often leaves you signed in. Always log out fully.",
+          "hi": "टैब बंद करने पर अक्सर आप लॉग-इन ही रहते हैं। हमेशा पूरी तरह लॉग-आउट करें।",
+          "mr": "टॅब बंद केल्यावर अनेकदा तुम्ही लॉग-इनच राहता. नेहमी पूर्णपणे लॉग-आउट करा."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -205,17 +615,60 @@
       "id": "q_l1_012",
       "type": "mcq",
       "difficulty": 2,
-      "relatedKeyIds": ["l1_weak_password"],
-      "prompt": { "en": "Where do attackers get lists of common passwords to try?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_weak_password"
+      ],
+      "prompt": {
+        "en": "Where do attackers get lists of common passwords to try?",
+        "hi": "हमलावरों को आज़माने के लिए आम पासवर्डों की सूचियाँ कहाँ से मिलती हैं?",
+        "mr": "हल्लेखोरांना वापरून पाहण्यासाठी सामान्य पासवर्डच्या याद्या कुठून मिळतात?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Leaked password databases from other breaches", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "They guess randomly, one at a time", "hi": "" } },
-        { "id": "c", "text": { "en": "Password managers publish them", "hi": "" } },
-        { "id": "d", "text": { "en": "Banks share them with each other", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Leaked password databases from other breaches",
+            "hi": "पिछली सेंधों से लीक हुए पासवर्ड डेटाबेस से",
+            "mr": "आधीच्या घुसखोरींतून लीक झालेल्या पासवर्ड डेटाबेसमधून"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They guess randomly, one at a time",
+            "hi": "वे एक-एक करके अंदाज़ा लगाते हैं",
+            "mr": "ते एक-एक करून अंदाज लावतात"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Password managers publish them",
+            "hi": "पासवर्ड मैनेजर उन्हें प्रकाशित करते हैं",
+            "mr": "पासवर्ड मॅनेजर त्या प्रसिद्ध करतात"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Banks share them with each other",
+            "hi": "बैंक आपस में साझा करते हैं",
+            "mr": "बँका आपसात सामायिक करतात"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — old breaches feed the lists attackers try first.", "hi": "" },
-        "wrong": { "en": "Every major breach adds millions of real passwords to lists attackers reuse.", "hi": "" }
+        "correct": {
+          "en": "Right — old breaches feed the lists attackers try first.",
+          "hi": "सही — पुरानी सेंधें ही वे सूचियाँ बनाती हैं जो हमलावर पहले आज़माते हैं।",
+          "mr": "बरोबर — जुन्या घुसखोऱ्याच त्या याद्या तयार करतात ज्या हल्लेखोर आधी वापरतात."
+        },
+        "wrong": {
+          "en": "Every major breach adds millions of real passwords to lists attackers reuse.",
+          "hi": "हर बड़ी सेंध हमलावरों की सूचियों में लाखों असली पासवर्ड और जोड़ देती है।",
+          "mr": "प्रत्येक मोठी घुसखोरी हल्लेखोरांच्या याद्यांत लाखो खरे पासवर्ड जोडते."
+        }
       },
       "imageId": null,
       "hotspots": null
@@ -224,17 +677,60 @@
       "id": "q_l1_013",
       "type": "scenario",
       "difficulty": 3,
-      "relatedKeyIds": ["l1_2fa"],
-      "prompt": { "en": "You get a login code by SMS that you didn't request. What does this most likely mean?", "hi": "" },
+      "relatedKeyIds": [
+        "l1_2fa"
+      ],
+      "prompt": {
+        "en": "You get a login code by SMS that you didn't request. What does this most likely mean?",
+        "hi": "आपने माँगा नहीं, फिर भी SMS पर लॉग-इन कोड आ गया। इसका सबसे संभावित मतलब क्या है?",
+        "mr": "तुम्ही मागितला नाही, तरीही SMS वर लॉग-इन कोड आला. याचा सर्वात संभाव्य अर्थ काय?"
+      },
       "options": [
-        { "id": "a", "text": { "en": "Someone has your password and is trying to log in", "hi": "" }, "correct": true },
-        { "id": "b", "text": { "en": "Your phone has a software bug", "hi": "" } },
-        { "id": "c", "text": { "en": "It's a routine security check", "hi": "" } },
-        { "id": "d", "text": { "en": "Nothing — codes arrive randomly sometimes", "hi": "" } }
+        {
+          "id": "a",
+          "text": {
+            "en": "Someone has your password and is trying to log in",
+            "hi": "किसी के पास आपका पासवर्ड है और वह लॉग-इन करने की कोशिश कर रहा है",
+            "mr": "कोणाकडे तरी तुमचा पासवर्ड आहे आणि तो लॉग-इन करण्याचा प्रयत्न करत आहे"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Your phone has a software bug",
+            "hi": "आपके फ़ोन में कोई सॉफ़्टवेयर ख़राबी है",
+            "mr": "तुमच्या फोनमध्ये सॉफ्टवेअरची अडचण आहे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It's a routine security check",
+            "hi": "यह एक सामान्य सुरक्षा जाँच है",
+            "mr": "ही नेहमीची सुरक्षा तपासणी आहे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing — codes arrive randomly sometimes",
+            "hi": "कुछ नहीं — कोड कभी-कभी अपने आप आ जाते हैं",
+            "mr": "काहीच नाही — कोड कधीकधी आपोआप येतात"
+          }
+        }
       ],
       "feedback": {
-        "correct": { "en": "Right — an unrequested code means someone else has your password.", "hi": "" },
-        "wrong": { "en": "An unexpected code is a strong sign someone has your password and is trying to get in.", "hi": "" }
+        "correct": {
+          "en": "Right — an unrequested code means someone else has your password.",
+          "hi": "सही — बिना माँगे आया कोड मतलब किसी और के पास आपका पासवर्ड है।",
+          "mr": "बरोबर — न मागता आलेला कोड म्हणजे दुसऱ्या कोणाकडे तरी तुमचा पासवर्ड आहे."
+        },
+        "wrong": {
+          "en": "An unexpected code is a strong sign someone has your password and is trying to get in.",
+          "hi": "अप्रत्याशित कोड इस बात का पक्का संकेत है कि किसी के पास आपका पासवर्ड है और वह अंदर घुसने की कोशिश कर रहा है।",
+          "mr": "अनपेक्षित कोड हा दुसऱ्या कोणाकडे तुमचा पासवर्ड असून तो आत शिरण्याचा प्रयत्न करत असल्याचा ठोस संकेत आहे."
+        }
       },
       "imageId": null,
       "hotspots": null

@@ -6,19 +6,51 @@
       "id": "tut_key_1",
       "order": 1,
       "illustrationId": "card_vision_cone",
-      "title": { "en": "Bots See in a Cone", "hi": "" },
-      "explanation": { "en": "Scam Bots only spot you inside their colored vision cone — everywhere else, you're invisible to them.", "hi": "" },
-      "example": { "en": "Time your movement to slip past while the cone points away from you.", "hi": "" },
-      "takeaway": { "en": "Watch the cone, not just the bot.", "hi": "" }
+      "title": {
+        "en": "Bots See in a Cone",
+        "hi": "बॉट शंकु में देखते हैं",
+        "mr": "बॉट शंकूमध्ये पाहतात"
+      },
+      "explanation": {
+        "en": "Scam Bots only spot you inside their colored vision cone — everywhere else, you're invisible to them.",
+        "hi": "स्कैम बॉट आपको सिर्फ़ अपने रंगीन दृष्टि-शंकु के भीतर ही देख पाते हैं — बाक़ी हर जगह आप उनके लिए अदृश्य हैं।",
+        "mr": "स्कॅम बॉट तुम्हाला फक्त त्यांच्या रंगीत दृष्टी-शंकूतच पाहू शकतात — बाकी सर्वत्र तुम्ही त्यांना दिसत नाही."
+      },
+      "example": {
+        "en": "Time your movement to slip past while the cone points away from you.",
+        "hi": "जब शंकु दूसरी ओर हो, तभी निकलने के लिए अपनी चाल का समय चुनें।",
+        "mr": "शंकू दुसरीकडे वळलेला असतानाच पुढे सरकण्याची वेळ साधा."
+      },
+      "takeaway": {
+        "en": "Watch the cone, not just the bot.",
+        "hi": "सिर्फ़ बॉट नहीं, शंकु पर नज़र रखें।",
+        "mr": "फक्त बॉटकडे नाही, शंकूकडे लक्ष द्या."
+      }
     },
     {
       "id": "tut_key_2",
       "order": 2,
       "illustrationId": "card_firewall_warning",
-      "title": { "en": "Traps Always Warn You First", "hi": "" },
-      "explanation": { "en": "Hazards blink or glow before they can hurt you — that warning is your cue to wait.", "hi": "" },
-      "example": { "en": "The firewall beam you just saw flashes before it becomes dangerous.", "hi": "" },
-      "takeaway": { "en": "Never walk into a hazard mid-warning.", "hi": "" }
+      "title": {
+        "en": "Traps Always Warn You First",
+        "hi": "जाल हमेशा पहले चेतावनी देते हैं",
+        "mr": "सापळे नेहमी आधी इशारा देतात"
+      },
+      "explanation": {
+        "en": "Hazards blink or glow before they can hurt you — that warning is your cue to wait.",
+        "hi": "ख़तरे नुक़सान पहुँचाने से पहले चमकते या टिमटिमाते हैं — वही चेतावनी आपके रुकने का संकेत है।",
+        "mr": "धोके इजा करण्यापूर्वी चमकतात किंवा लुकलुकतात — तोच इशारा तुम्हाला थांबण्याची सूचना असतो."
+      },
+      "example": {
+        "en": "The firewall beam you just saw flashes before it becomes dangerous.",
+        "hi": "अभी आपने जो फ़ायरवॉल किरण देखी, वह ख़तरनाक होने से पहले चमकती है।",
+        "mr": "तुम्ही आत्ता पाहिलेला फायरवॉल किरण धोकादायक होण्यापूर्वी चमकतो."
+      },
+      "takeaway": {
+        "en": "Never walk into a hazard mid-warning.",
+        "hi": "चेतावनी चलते समय कभी ख़तरे में क़दम न रखें।",
+        "mr": "इशारा सुरू असताना कधीही धोक्यात पाऊल टाकू नका."
+      }
     }
   ]
 }

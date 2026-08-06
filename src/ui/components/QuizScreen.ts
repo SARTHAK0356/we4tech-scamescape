@@ -19,6 +19,7 @@ import { localize } from '@/types/content';
 import type { Settings } from '@/types/save';
 import { showKnowledgeCardModal } from '@/ui/components/KnowledgeCardModal';
 import { playSfx } from '@/audio/Sfx';
+import { t } from '@/core/i18n';
 
 export interface QuizScreenConfig {
   /** null disables the countdown (Settings → quiz timer off, GDD §12.2). */
@@ -67,7 +68,7 @@ export function showQuizScreen(
     if (config.timerSec === null) return;
     timerHandle = setInterval(() => {
       timerRemaining = (timerRemaining ?? 1) - 1;
-      if (timerEl) timerEl.textContent = `${timerRemaining}s`;
+      if (timerEl) timerEl.textContent = t('quiz.timer', { seconds: timerRemaining ?? 0 });
       if ((timerRemaining ?? 0) <= 0) submit(null);
     }, 1000);
   }
@@ -112,7 +113,7 @@ export function showQuizScreen(
     panel.appendChild(renderPips(total, index));
     if (config.timerSec !== null && !answered) {
       timerEl = el('div', 'quiz-timer');
-      timerEl.textContent = `${timerRemaining}s`;
+      timerEl.textContent = t('quiz.timer', { seconds: timerRemaining ?? 0 });
       panel.appendChild(timerEl);
     } else {
       timerEl = null;
@@ -157,7 +158,7 @@ export function showQuizScreen(
     if (!answered && canUseHint(session, index)) {
       const hintBtn = el('button', 'modal-button quiz-hint-button') as HTMLButtonElement;
       hintBtn.type = 'button';
-      hintBtn.textContent = '50/50 Hint';
+      hintBtn.textContent = t('quiz.hint');
       hintBtn.addEventListener('click', () => {
         session = applyHint(session, index);
         render();
@@ -175,7 +176,7 @@ export function showQuizScreen(
       if (reviewKeyId) {
         const reviewBtn = el('button', 'modal-button quiz-review-button') as HTMLButtonElement;
         reviewBtn.type = 'button';
-        reviewBtn.textContent = '📖 Review card';
+        reviewBtn.textContent = t('quiz.reviewCard');
         reviewBtn.addEventListener('click', () => {
           const entry = contentService.getCard(reviewKeyId);
           if (entry) {
@@ -189,7 +190,7 @@ export function showQuizScreen(
 
       const nextBtn = el('button', 'modal-button') as HTMLButtonElement;
       nextBtn.type = 'button';
-      nextBtn.textContent = isComplete(session) ? 'See results' : 'Next';
+      nextBtn.textContent = isComplete(session) ? t('quiz.seeResults') : t('quiz.next');
       nextBtn.addEventListener('click', next);
       panel.appendChild(nextBtn);
     }

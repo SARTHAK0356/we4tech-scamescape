@@ -145,6 +145,23 @@
   .menu-device-row > .menu-device-btn:first-child { animation: none; }
 }
 
+/* Language picker — a segmented control. Each option is labelled in its own
+   language, so it stays recognisable to someone who can't read the current one. */
+.menu-lang { display: flex; gap: 4px; justify-content: center; padding: 2px; border: 1px solid rgb(34 255 136 / .2); border-radius: 10px; background: rgb(3 12 7 / .4); }
+.menu-lang__btn {
+  flex: 1 1 0; min-height: 36px; padding: 6px 8px;
+  border: 0; border-radius: 8px; background: none;
+  color: rgb(217 255 233 / .62); font: .78rem var(--font-ui); cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+.menu-lang__btn:hover { color: #d9ffe9; background: rgb(34 255 136 / .1); }
+.menu-lang__btn--active { color: #05140b; background: #2fe07a; font-weight: 700; cursor: default; }
+.menu-lang__btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
+
+@media (max-height: 560px) {
+  .menu-lang__btn { min-height: 32px; font-size: .72rem; }
+}
+
 /* The column wrappers are inert until the short-viewport rules below claim them,
    so the default (tall) layout is exactly the flat stack it has always been. */
 .menu-col { display: contents; }

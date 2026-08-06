@@ -6,55 +6,151 @@
       "id": "l3_subsidy_kyc",
       "order": 1,
       "illustrationId": "card_lpg_kyc",
-      "title": { "en": "The eKYC Deadline Message", "hi": "" },
-      "explanation": { "en": "Messages warn that your LPG subsidy or connection stops today unless you finish eKYC through a link. Gas companies do require eKYC, and scammers hide behind that fact — but the real process happens at your distributor or in the official app, never through a link sent to you.", "hi": "" },
-      "example": { "en": "\"Your LPG connection will be deactivated tonight. Complete KYC: bit.ly/lpg-kyc\" — the page then asks for your Aadhaar, bank account and an OTP.", "hi": "" },
-      "takeaway": { "en": "Real eKYC never arrives as a deadline link. Walk into your distributor or use the official app.", "hi": "" }
+      "title": {
+        "en": "The eKYC Deadline Message",
+        "hi": "eKYC की समय-सीमा वाला संदेश",
+        "mr": "eKYC मुदतीचा संदेश"
+      },
+      "explanation": {
+        "en": "Messages warn that your LPG subsidy or connection stops today unless you finish eKYC through a link. Gas companies do require eKYC, and scammers hide behind that fact — but the real process happens at your distributor or in the official app, never through a link sent to you.",
+        "hi": "संदेश चेतावनी देते हैं कि लिंक से eKYC पूरी नहीं की तो आज ही आपकी सब्सिडी या कनेक्शन बंद हो जाएगा। गैस कंपनियाँ सचमुच eKYC माँगती हैं, और ठग इसी सच्चाई की आड़ लेते हैं — पर असली प्रक्रिया आपके वितरक के पास या आधिकारिक ऐप में होती है, आपको भेजे गए लिंक से कभी नहीं।",
+        "mr": "संदेश इशारा देतात की लिंकवरून eKYC पूर्ण केली नाही तर आजच तुमची सबसिडी किंवा जोडणी बंद होईल. गॅस कंपन्या खरोखर eKYC मागतात, आणि फसवणूक करणारे याच सत्याचा आडोसा घेतात — पण खरी प्रक्रिया तुमच्या वितरकाकडे किंवा अधिकृत ॲपमध्ये होते, तुम्हाला पाठवलेल्या लिंकवरून कधीही नाही."
+      },
+      "example": {
+        "en": "\"Your LPG connection will be deactivated tonight. Complete KYC: bit.ly/lpg-kyc\" — the page then asks for your Aadhaar, bank account and an OTP.",
+        "hi": "\"आपका LPG कनेक्शन आज रात बंद हो जाएगा। KYC पूरी करें: bit.ly/lpg-kyc\" — फिर वह पेज आपका आधार, बैंक खाता और OTP माँगता है।",
+        "mr": "\"तुमची LPG जोडणी आज रात्री बंद होईल. KYC पूर्ण करा: bit.ly/lpg-kyc\" — मग ते पान तुमचा आधार, बँक खाते आणि OTP मागते."
+      },
+      "takeaway": {
+        "en": "Real eKYC never arrives as a deadline link. Walk into your distributor or use the official app.",
+        "hi": "असली eKYC कभी समय-सीमा वाले लिंक से नहीं आती। वितरक के पास जाएँ या आधिकारिक ऐप इस्तेमाल करें।",
+        "mr": "खरी eKYC कधीही मुदतीच्या लिंकने येत नाही. वितरकाकडे जा किंवा अधिकृत ॲप वापरा."
+      }
     },
     {
       "id": "l3_fake_helpline",
       "order": 2,
       "illustrationId": "card_lpg_helpline",
-      "title": { "en": "The Number You Searched For", "hi": "" },
-      "explanation": { "en": "Scammers pay to place fake \"gas agency customer care\" numbers at the top of search results and listing sites. You call them, so you already trust them — then they ask you to install a screen-sharing app or pay a small \"reconnection fee\".", "hi": "" },
-      "example": { "en": "A search for your agency's helpline returns a number that answers politely, then asks you to install AnyDesk so they can \"fix the booking\".", "hi": "" },
-      "takeaway": { "en": "Take helpline numbers from your gas bill, the cylinder, or the company's own website — not from search results.", "hi": "" }
+      "title": {
+        "en": "The Number You Searched For",
+        "hi": "वह नंबर जो आपने ख़ुद खोजा",
+        "mr": "तुम्हीच शोधलेला नंबर"
+      },
+      "explanation": {
+        "en": "Scammers pay to place fake \"gas agency customer care\" numbers at the top of search results and listing sites. You call them, so you already trust them — then they ask you to install a screen-sharing app or pay a small \"reconnection fee\".",
+        "hi": "ठग पैसे देकर नक़ली \"गैस एजेंसी कस्टमर केयर\" नंबर खोज परिणामों और लिस्टिंग साइटों में सबसे ऊपर लगवा देते हैं। आप ख़ुद कॉल करते हैं, इसलिए भरोसा पहले से बन जाता है — फिर वे स्क्रीन-शेयर ऐप डलवाते हैं या छोटी सी \"री-कनेक्शन फ़ीस\" माँगते हैं।",
+        "mr": "फसवणूक करणारे पैसे देऊन बनावट \"गॅस एजन्सी कस्टमर केअर\" नंबर शोध निकालांत आणि लिस्टिंग साइटवर सर्वात वर लावतात. तुम्हीच फोन करता, त्यामुळे विश्वास आधीच तयार होतो — मग ते स्क्रीन-शेअर ॲप टाकायला लावतात किंवा छोटी \"री-कनेक्शन फी\" मागतात."
+      },
+      "example": {
+        "en": "A search for your agency's helpline returns a number that answers politely, then asks you to install AnyDesk so they can \"fix the booking\".",
+        "hi": "एजेंसी की हेल्पलाइन खोजने पर मिला नंबर विनम्रता से बात करता है, फिर कहता है कि \"बुकिंग ठीक करने\" के लिए AnyDesk इंस्टॉल कीजिए।",
+        "mr": "एजन्सीची हेल्पलाइन शोधल्यावर मिळालेला नंबर सौजन्याने बोलतो, मग \"बुकिंग दुरुस्त करण्यासाठी\" AnyDesk इंस्टॉल करा असे सांगतो."
+      },
+      "takeaway": {
+        "en": "Take helpline numbers from your gas bill, the cylinder, or the company's own website — not from search results.",
+        "hi": "हेल्पलाइन नंबर अपने गैस बिल, सिलेंडर या कंपनी की अपनी वेबसाइट से लें — खोज परिणामों से नहीं।",
+        "mr": "हेल्पलाइन नंबर तुमच्या गॅस बिलावरून, सिलिंडरवरून किंवा कंपनीच्या स्वतःच्या संकेतस्थळावरून घ्या — शोध निकालांतून नाही."
+      }
     },
     {
       "id": "l3_booking_otp",
       "order": 3,
       "illustrationId": "card_lpg_otp",
-      "title": { "en": "The Refill \"Reconfirmation\" OTP", "hi": "" },
-      "explanation": { "en": "A caller says your refill booking failed and reads back real details to sound genuine, then asks for the OTP to reconfirm it. Confirming a gas booking never needs an OTP from you — that code is authorising something else entirely.", "hi": "" },
-      "example": { "en": "\"Your cylinder is stuck at the depot, sir. Just tell me the 6-digit code so I can release it today.\"", "hi": "" },
-      "takeaway": { "en": "No delivery, refill, or refund is ever unblocked by giving someone an OTP.", "hi": "" }
+      "title": {
+        "en": "The Refill \"Reconfirmation\" OTP",
+        "hi": "रीफ़िल \"दोबारा पुष्टि\" वाला OTP",
+        "mr": "रिफिल \"पुन्हा खात्री\" करणारा OTP"
+      },
+      "explanation": {
+        "en": "A caller says your refill booking failed and reads back real details to sound genuine, then asks for the OTP to reconfirm it. Confirming a gas booking never needs an OTP from you — that code is authorising something else entirely.",
+        "hi": "कॉल करने वाला कहता है कि आपकी रीफ़िल बुकिंग विफल हो गई, और असली जानकारी दोहराकर भरोसा जमाता है, फिर दोबारा पुष्टि के लिए OTP माँगता है। गैस बुकिंग की पुष्टि के लिए आपसे कभी OTP नहीं चाहिए होता — वह कोड कुछ और ही मंज़ूर कर रहा होता है।",
+        "mr": "फोन करणारा सांगतो की तुमची रिफिल बुकिंग अयशस्वी झाली, आणि खरी माहिती सांगून विश्वास मिळवतो, मग पुन्हा खात्रीसाठी OTP मागतो. गॅस बुकिंगच्या खात्रीसाठी तुमच्याकडून कधीही OTP लागत नाही — तो कोड दुसरेच काहीतरी मंजूर करत असतो."
+      },
+      "example": {
+        "en": "\"Your cylinder is stuck at the depot, sir. Just tell me the 6-digit code so I can release it today.\"",
+        "hi": "\"साहब, आपका सिलेंडर डिपो में अटका है। बस 6 अंकों का कोड बता दीजिए, आज ही छुड़वा देता हूँ।\"",
+        "mr": "\"साहेब, तुमचा सिलिंडर डेपोत अडकला आहे. फक्त 6 अंकी कोड सांगा, आजच सोडवून देतो.\""
+      },
+      "takeaway": {
+        "en": "No delivery, refill, or refund is ever unblocked by giving someone an OTP.",
+        "hi": "किसी को OTP देकर कोई डिलीवरी, रीफ़िल या रिफ़ंड कभी नहीं छूटता।",
+        "mr": "कोणालाही OTP देऊन कोणतीही डिलिव्हरी, रिफिल किंवा परतावा कधीही सुटत नाही."
+      }
     },
     {
       "id": "l3_safety_inspection",
       "order": 4,
       "illustrationId": "card_lpg_inspection",
-      "title": { "en": "The Surprise Safety Check", "hi": "" },
-      "explanation": { "en": "Someone arrives in a uniform claiming a mandatory safety inspection, declares your pipe or regulator unsafe, swaps it for an overpriced part and demands cash. Genuine inspections are arranged through your distributor and charged at fixed, receipted rates.", "hi": "" },
-      "example": { "en": "A \"technician\" replaces a working rubber tube and asks for ₹1,500 in cash, with no receipt and no agency record of the visit.", "hi": "" },
-      "takeaway": { "en": "Call your distributor to verify any visit before letting anyone touch the cylinder — and never pay cash without a receipt.", "hi": "" }
+      "title": {
+        "en": "The Surprise Safety Check",
+        "hi": "अचानक आई \"सुरक्षा जाँच\"",
+        "mr": "अचानक आलेली \"सुरक्षा तपासणी\""
+      },
+      "explanation": {
+        "en": "Someone arrives in a uniform claiming a mandatory safety inspection, declares your pipe or regulator unsafe, swaps it for an overpriced part and demands cash. Genuine inspections are arranged through your distributor and charged at fixed, receipted rates.",
+        "hi": "वर्दी पहने कोई व्यक्ति आकर अनिवार्य सुरक्षा जाँच का दावा करता है, आपकी पाइप या रेगुलेटर को असुरक्षित बताता है, महँगा हिस्सा बदलकर नक़द माँगता है। असली जाँच आपके वितरक के ज़रिए तय होती है और तय दर पर, रसीद के साथ ली जाती है।",
+        "mr": "गणवेश घातलेली व्यक्ती येऊन अनिवार्य सुरक्षा तपासणीचा दावा करते, तुमची नळी किंवा रेग्युलेटर असुरक्षित असल्याचे सांगते, महागडा भाग बदलून रोख मागते. खरी तपासणी तुमच्या वितरकामार्फत ठरते आणि ठरलेल्या दरात, पावतीसह घेतली जाते."
+      },
+      "example": {
+        "en": "A \"technician\" replaces a working rubber tube and asks for ₹1,500 in cash, with no receipt and no agency record of the visit.",
+        "hi": "एक \"टेक्नीशियन\" चालू हालत की रबर ट्यूब बदल देता है और ₹1,500 नक़द माँगता है — न रसीद, न एजेंसी के रिकॉर्ड में उस दौरे का कोई ज़िक्र।",
+        "mr": "एक \"टेक्निशियन\" सुस्थितीतील रबरी नळी बदलतो आणि ₹1,500 रोख मागतो — पावती नाही, आणि एजन्सीच्या नोंदीत त्या भेटीचा उल्लेखही नाही."
+      },
+      "takeaway": {
+        "en": "Call your distributor to verify any visit before letting anyone touch the cylinder — and never pay cash without a receipt.",
+        "hi": "किसी को सिलेंडर छूने देने से पहले वितरक को फ़ोन करके दौरे की पुष्टि करें — और बिना रसीद नक़द कभी न दें।",
+        "mr": "कोणालाही सिलिंडरला हात लावू देण्यापूर्वी वितरकाला फोन करून भेटीची खात्री करा — आणि पावतीशिवाय रोख कधीही देऊ नका."
+      }
     },
     {
       "id": "l3_dealership_deposit",
       "order": 5,
       "illustrationId": "card_lpg_dealership",
-      "title": { "en": "The Distributorship That Costs a Deposit", "hi": "" },
-      "explanation": { "en": "Adverts and calls offer a gas agency dealership in your area for a registration fee or security deposit. Oil companies advertise distributorships only through their own official portals, and no stage of genuine selection asks you to transfer money to an individual.", "hi": "" },
-      "example": { "en": "A polished website invites you to \"book your LPG distributorship\" for a ₹50,000 refundable deposit to a personal account.", "hi": "" },
-      "takeaway": { "en": "A dealership that asks for money up front is a scam. Check the oil company's official portal instead.", "hi": "" }
+      "title": {
+        "en": "The Distributorship That Costs a Deposit",
+        "hi": "जमा राशि माँगने वाली डीलरशिप",
+        "mr": "अनामत मागणारी डीलरशिप"
+      },
+      "explanation": {
+        "en": "Adverts and calls offer a gas agency dealership in your area for a registration fee or security deposit. Oil companies advertise distributorships only through their own official portals, and no stage of genuine selection asks you to transfer money to an individual.",
+        "hi": "विज्ञापन और कॉल आपके इलाक़े में गैस एजेंसी डीलरशिप देने की बात करते हैं, बदले में रजिस्ट्रेशन फ़ीस या सिक्योरिटी डिपॉज़िट माँगते हैं। तेल कंपनियाँ डीलरशिप के विज्ञापन सिर्फ़ अपने आधिकारिक पोर्टल पर देती हैं, और असली चयन के किसी भी चरण में किसी व्यक्ति के खाते में पैसे भेजने को नहीं कहा जाता।",
+        "mr": "जाहिराती आणि फोन तुमच्या भागात गॅस एजन्सी डीलरशिप देण्याचे सांगतात, त्याबदल्यात नोंदणी शुल्क किंवा अनामत रक्कम मागतात. तेल कंपन्या डीलरशिपच्या जाहिराती फक्त त्यांच्या अधिकृत पोर्टलवर देतात, आणि खऱ्या निवडीच्या कोणत्याही टप्प्यावर एखाद्या व्यक्तीच्या खात्यात पैसे पाठवायला सांगितले जात नाही."
+      },
+      "example": {
+        "en": "A polished website invites you to \"book your LPG distributorship\" for a ₹50,000 refundable deposit to a personal account.",
+        "hi": "एक चमकदार वेबसाइट किसी निजी खाते में ₹50,000 \"वापसी योग्य\" जमा भेजकर \"अपनी LPG डीलरशिप बुक करने\" का न्योता देती है।",
+        "mr": "एक झकपक संकेतस्थळ खासगी खात्यात ₹50,000 \"परत मिळणारी\" अनामत पाठवून \"तुमची LPG डीलरशिप बुक करा\" असे आमंत्रण देते."
+      },
+      "takeaway": {
+        "en": "A dealership that asks for money up front is a scam. Check the oil company's official portal instead.",
+        "hi": "पहले पैसे माँगने वाली डीलरशिप ठगी है। तेल कंपनी के आधिकारिक पोर्टल पर जाँचें।",
+        "mr": "आधी पैसे मागणारी डीलरशिप म्हणजे फसवणूक. तेल कंपनीच्या अधिकृत पोर्टलवर तपासा."
+      }
     },
     {
       "id": "l3_subsidy_refund_upi",
       "order": 6,
       "illustrationId": "card_lpg_refund",
-      "title": { "en": "The Subsidy \"Refund\" Request", "hi": "" },
-      "explanation": { "en": "You are told a pending gas subsidy is waiting and sent a UPI collect request or QR code to claim it. Approving a collect request or scanning a QR with your PIN sends money out of your account — it can never bring money in.", "hi": "" },
-      "example": { "en": "\"Your ₹237 subsidy is pending. Approve this request with your UPI PIN to receive it.\" — approving it debits you instead.", "hi": "" },
-      "takeaway": { "en": "Receiving money never needs your UPI PIN. If it asks for the PIN, it is taking, not giving.", "hi": "" }
+      "title": {
+        "en": "The Subsidy \"Refund\" Request",
+        "hi": "सब्सिडी \"वापसी\" की रिक्वेस्ट",
+        "mr": "सबसिडी \"परताव्या\"ची विनंती"
+      },
+      "explanation": {
+        "en": "You are told a pending gas subsidy is waiting and sent a UPI collect request or QR code to claim it. Approving a collect request or scanning a QR with your PIN sends money out of your account — it can never bring money in.",
+        "hi": "आपसे कहा जाता है कि गैस सब्सिडी बाक़ी है और उसे पाने के लिए UPI कलेक्ट रिक्वेस्ट या QR भेजा जाता है। कलेक्ट रिक्वेस्ट मंज़ूर करना या PIN डालकर QR स्कैन करना आपके खाते से पैसे भेजता है — इससे पैसे कभी आते नहीं।",
+        "mr": "तुम्हाला सांगितले जाते की गॅस सबसिडी बाकी आहे आणि ती मिळवण्यासाठी UPI कलेक्ट विनंती किंवा QR पाठवला जातो. कलेक्ट विनंती मंजूर करणे किंवा PIN टाकून QR स्कॅन करणे तुमच्या खात्यातून पैसे पाठवते — यातून पैसे कधीच येत नाहीत."
+      },
+      "example": {
+        "en": "\"Your ₹237 subsidy is pending. Approve this request with your UPI PIN to receive it.\" — approving it debits you instead.",
+        "hi": "\"आपकी ₹237 सब्सिडी बाक़ी है। पाने के लिए इस रिक्वेस्ट को अपने UPI PIN से मंज़ूर करें।\" — मंज़ूर करते ही पैसे कट जाते हैं।",
+        "mr": "\"तुमची ₹237 सबसिडी बाकी आहे. मिळवण्यासाठी ही विनंती तुमच्या UPI PIN ने मंजूर करा.\" — मंजूर करताच पैसे कापले जातात."
+      },
+      "takeaway": {
+        "en": "Receiving money never needs your UPI PIN. If it asks for the PIN, it is taking, not giving.",
+        "hi": "पैसे पाने के लिए UPI PIN कभी नहीं लगता। PIN माँगा जा रहा है, तो पैसे लिए जा रहे हैं, दिए नहीं।",
+        "mr": "पैसे मिळवण्यासाठी UPI PIN कधीही लागत नाही. PIN मागितला जात असेल, तर पैसे घेतले जात आहेत, दिले जात नाहीत."
+      }
     }
   ]
 }

@@ -1,14 +1,21 @@
 {
   "id": "tutorial",
   "index": 0,
-  "name": { "en": "Training Grounds", "hi": "" },
+  "name": {
+    "en": "Training Grounds",
+    "hi": "प्रशिक्षण मैदान",
+    "mr": "प्रशिक्षण मैदान"
+  },
   "topic": "how-to-play",
   "tilemap": "tutorial",
   "musicKey": "music_placeholder",
   "paletteId": "default",
   "keyCount": 2,
   "artifactId": null,
-  "quiz": { "count": 2, "passPct": 70 },
+  "quiz": {
+    "count": 2,
+    "passPct": 70
+  },
   "enemies": [],
   "modeOverrides": {}
 }

@@ -1,14 +1,21 @@
 {
   "id": "level1",
   "index": 1,
-  "name": { "en": "The Vault District", "hi": "" },
+  "name": {
+    "en": "The Vault District",
+    "hi": "तिजोरी नगर",
+    "mr": "तिजोरी नगर"
+  },
   "topic": "passwords",
   "tilemap": "level1",
   "musicKey": "music_placeholder",
   "paletteId": "vault",
   "keyCount": 6,
   "artifactId": null,
-  "quiz": { "count": 5, "passPct": 70 },
+  "quiz": {
+    "count": 5,
+    "passPct": 70
+  },
   "enemies": [],
   "modeOverrides": {}
 }

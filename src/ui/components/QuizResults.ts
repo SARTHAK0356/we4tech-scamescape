@@ -7,6 +7,7 @@
 
 import type { QuizResult } from '@/core/QuizEngine';
 import { quizConfig } from '@/config/quizConfig';
+import { t } from '@/core/i18n';
 
 export interface QuizResultsActions {
   onContinue?: () => void;
@@ -33,7 +34,7 @@ export function showQuizResults(
   panel.className = 'modal-panel';
 
   const heading = document.createElement('h2');
-  heading.textContent = result.passed ? '🎉 Level cleared' : 'Quiz not passed yet';
+  heading.textContent = result.passed ? t('results.passed') : t('results.failed');
   panel.appendChild(heading);
 
   if (result.passed) {
@@ -44,7 +45,7 @@ export function showQuizResults(
     if (result.perfect) {
       const perfect = document.createElement('p');
       perfect.className = 'modal-note-strong';
-      perfect.textContent = 'Perfect!';
+      perfect.textContent = t('quiz.perfect');
       panel.appendChild(perfect);
     }
   }
@@ -52,13 +53,21 @@ export function showQuizResults(
   const timeSec = Math.round(stats.timeMs / 1000);
   const summary = document.createElement('p');
   summary.className = 'modal-note';
-  summary.textContent = `${result.correctCount}/${result.total} correct (${result.scorePct}%) · ${stats.catches} catch${stats.catches === 1 ? '' : 'es'} · ${timeSec}s`;
+  summary.textContent = t('results.summary', {
+    correct: result.correctCount,
+    total: result.total,
+    pct: result.scorePct,
+    // Pluralisation is a whole key, not an appended 's' — Hindi and Marathi
+    // don't pluralise by suffix, so the translator needs both full forms.
+    catches: t(stats.catches === 1 ? 'results.catchCount' : 'results.catchCountPlural', { count: stats.catches }),
+    seconds: timeSec,
+  });
   panel.appendChild(summary);
 
   if (!result.passed) {
     const note = document.createElement('p');
     note.className = 'modal-note';
-    note.textContent = `You need ${quizConfig.passPct}% to unlock the door. Retries are unlimited — review the cards, or just try again.`;
+    note.textContent = t('results.retryNote', { passPct: quizConfig.passPct });
     panel.appendChild(note);
   }
 
@@ -76,11 +85,11 @@ export function showQuizResults(
   };
 
   if (result.passed) {
-    addButton('Continue', actions.onContinue);
+    addButton(t('action.continue'), actions.onContinue);
   } else {
-    addButton('Review Cards', actions.onReviewCards);
-    addButton('Retry Quiz', actions.onRetry);
-    addButton('Back to Maze', actions.onBackToMaze);
+    addButton(t('results.reviewCards'), actions.onReviewCards);
+    addButton(t('results.retry'), actions.onRetry);
+    addButton(t('results.backToMaze'), actions.onBackToMaze);
   }
 
   overlay.appendChild(panel);

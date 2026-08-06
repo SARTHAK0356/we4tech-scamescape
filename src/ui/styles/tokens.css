@@ -34,8 +34,17 @@
   --glow-warn: 0 0 16px rgb(255 193 69 / 0.45);
 
   /* Typography — mono for display/headings (techy), legible sans for body/buttons (accessibility) */
-  --font-display: 'Courier New', 'Consolas', ui-monospace, monospace;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Devanagari families are appended as fallbacks for Hindi/Marathi. Font
+     fallback is per-glyph, so Latin text still renders in the mono/system face
+     and only Devanagari codepoints reach these — Courier New and Consolas have
+     no Devanagari coverage at all, so without them headings would drop to an
+     arbitrary system font. These ship with Android/Windows/iOS respectively, so
+     this costs zero bytes and keeps the game fully offline (a self-hosted
+     Noto Sans Devanagari would be the upgrade — see docs/REVIEW-LATER.md). */
+  --font-display: 'Courier New', 'Consolas', ui-monospace, 'Noto Sans Devanagari', 'Nirmala UI',
+    'Kohinoor Devanagari', monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Nirmala UI',
+    'Kohinoor Devanagari', sans-serif;
   --font-body: var(--font-ui);
   --text-scale: 1; /* 1 / 1.25 / 1.5 via Settings (M6) */
   --text-base: calc(18px * var(--text-scale));

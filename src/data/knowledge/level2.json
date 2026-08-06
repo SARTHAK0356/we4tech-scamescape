@@ -6,64 +6,176 @@
       "id": "l2_check_address",
       "order": 1,
       "illustrationId": "card_email_lookalike",
-      "title": { "en": "Check the Address, Not the Name", "hi": "" },
-      "explanation": { "en": "Scammers fake the display name. Always open and read the actual address behind it.", "hi": "" },
-      "example": { "en": "\"Amazon Support\" can hide behind support@amaz0n-help.com.", "hi": "" },
-      "takeaway": { "en": "Verify the real address before you trust a message.", "hi": "" }
+      "title": {
+        "en": "Check the Address, Not the Name",
+        "hi": "नाम नहीं, पता जाँचें",
+        "mr": "नाव नाही, पत्ता तपासा"
+      },
+      "explanation": {
+        "en": "Scammers fake the display name. Always open and read the actual address behind it.",
+        "hi": "ठग दिखने वाला नाम नक़ली बना लेते हैं। उसके पीछे का असली पता हमेशा खोलकर पढ़ें।",
+        "mr": "फसवणूक करणारे दिसणारे नाव बनावट ठेवतात. त्यामागचा खरा पत्ता नेहमी उघडून वाचा."
+      },
+      "example": {
+        "en": "\"Amazon Support\" can hide behind support@amaz0n-help.com.",
+        "hi": "\"Amazon Support\" के पीछे support@amaz0n-help.com छिपा हो सकता है।",
+        "mr": "\"Amazon Support\" च्या मागे support@amaz0n-help.com लपलेला असू शकतो."
+      },
+      "takeaway": {
+        "en": "Verify the real address before you trust a message.",
+        "hi": "किसी संदेश पर भरोसा करने से पहले असली पता जाँचें।",
+        "mr": "एखाद्या संदेशावर विश्वास ठेवण्यापूर्वी खरा पत्ता तपासा."
+      }
     },
     {
       "id": "l2_hover_links",
       "order": 2,
       "illustrationId": "card_hover_link",
-      "title": { "en": "Hover Before You Tap", "hi": "" },
-      "explanation": { "en": "Hovering (or long-pressing on mobile) reveals a link's real destination before you commit to opening it.", "hi": "" },
-      "example": { "en": "A link labeled \"Track your package\" can point anywhere — check first.", "hi": "" },
-      "takeaway": { "en": "Preview a link's real address before tapping.", "hi": "" }
+      "title": {
+        "en": "Hover Before You Tap",
+        "hi": "टैप करने से पहले देखें",
+        "mr": "टॅप करण्यापूर्वी पहा"
+      },
+      "explanation": {
+        "en": "Hovering (or long-pressing on mobile) reveals a link's real destination before you commit to opening it.",
+        "hi": "लिंक पर कर्सर रखने से (या मोबाइल पर देर तक दबाने से) खुलने से पहले ही उसका असली ठिकाना दिख जाता है।",
+        "mr": "लिंकवर कर्सर ठेवल्यास (किंवा मोबाइलवर दाबून धरल्यास) ती उघडण्यापूर्वीच तिचे खरे ठिकाण दिसते."
+      },
+      "example": {
+        "en": "A link labeled \"Track your package\" can point anywhere — check first.",
+        "hi": "\"अपना पार्सल ट्रैक करें\" लिखा लिंक कहीं भी ले जा सकता है — पहले जाँचें।",
+        "mr": "\"तुमचे पार्सल ट्रॅक करा\" असे लिहिलेली लिंक कुठेही नेऊ शकते — आधी तपासा."
+      },
+      "takeaway": {
+        "en": "Preview a link's real address before tapping.",
+        "hi": "टैप करने से पहले लिंक का असली पता देख लें।",
+        "mr": "टॅप करण्यापूर्वी लिंकचा खरा पत्ता पाहून घ्या."
+      }
     },
     {
       "id": "l2_urgency_hook",
       "order": 3,
       "illustrationId": "card_urgency_clock",
-      "title": { "en": "Urgency Is the Hook", "hi": "" },
-      "explanation": { "en": "Manufactured deadlines push you to act before you think — that pressure is the scam, not the message.", "hi": "" },
-      "example": { "en": "\"Your account closes in 24 hours!\" is designed to rush you past caution.", "hi": "" },
-      "takeaway": { "en": "Slow down when a message pressures you to hurry.", "hi": "" }
+      "title": {
+        "en": "Urgency Is the Hook",
+        "hi": "जल्दबाज़ी ही असली चारा है",
+        "mr": "घाई हेच खरे आमिष"
+      },
+      "explanation": {
+        "en": "Manufactured deadlines push you to act before you think — that pressure is the scam, not the message.",
+        "hi": "बनावटी समय-सीमा आपको सोचने से पहले क़दम उठाने पर मजबूर करती है — वह दबाव ही ठगी है, संदेश नहीं।",
+        "mr": "बनावट मुदत तुम्हाला विचार करण्यापूर्वीच कृती करायला भाग पाडते — तोच दबाव म्हणजे फसवणूक, संदेश नव्हे."
+      },
+      "example": {
+        "en": "\"Your account closes in 24 hours!\" is designed to rush you past caution.",
+        "hi": "\"आपका खाता 24 घंटे में बंद हो जाएगा!\" आपको सावधानी से आगे धकेलने के लिए ही बनाया गया है।",
+        "mr": "\"तुमचे खाते 24 तासांत बंद होईल!\" हे तुम्हाला सावधगिरी सोडायला लावण्यासाठीच तयार केलेले असते."
+      },
+      "takeaway": {
+        "en": "Slow down when a message pressures you to hurry.",
+        "hi": "जब कोई संदेश जल्दी करने को कहे, तब और धीमे चलें।",
+        "mr": "एखादा संदेश घाई करायला सांगत असेल, तेव्हा अधिक सावकाश व्हा."
+      }
     },
     {
       "id": "l2_lookalike_domains",
       "order": 4,
       "illustrationId": "card_lookalike_domain",
-      "title": { "en": "Lookalike Domains", "hi": "" },
-      "explanation": { "en": "Scam domains swap letters or add words to look almost identical to the real one.", "hi": "" },
-      "example": { "en": "\"amaz0n.co\" (zero, wrong ending) is not \"amazon.com\".", "hi": "" },
-      "takeaway": { "en": "Read domains letter by letter when something feels off.", "hi": "" }
+      "title": {
+        "en": "Lookalike Domains",
+        "hi": "हूबहू दिखने वाले डोमेन",
+        "mr": "हुबेहूब दिसणारे डोमेन"
+      },
+      "explanation": {
+        "en": "Scam domains swap letters or add words to look almost identical to the real one.",
+        "hi": "ठगी वाले डोमेन अक्षर बदलकर या शब्द जोड़कर असली से लगभग एक जैसे दिखते हैं।",
+        "mr": "फसवे डोमेन अक्षरे बदलून किंवा शब्द जोडून खऱ्यासारखेच जवळपास दिसतात."
+      },
+      "example": {
+        "en": "\"amaz0n.co\" (zero, wrong ending) is not \"amazon.com\".",
+        "hi": "\"amaz0n.co\" (शून्य, और ग़लत अंत) \"amazon.com\" नहीं है।",
+        "mr": "\"amaz0n.co\" (शून्य, आणि चुकीचा शेवट) म्हणजे \"amazon.com\" नव्हे."
+      },
+      "takeaway": {
+        "en": "Read domains letter by letter when something feels off.",
+        "hi": "कुछ भी अटपटा लगे तो डोमेन एक-एक अक्षर पढ़ें।",
+        "mr": "काही खटकले तर डोमेन एक-एक अक्षर वाचा."
+      }
     },
     {
       "id": "l2_attachments",
       "order": 5,
       "illustrationId": "card_attachment",
-      "title": { "en": "Unexpected Attachments", "hi": "" },
-      "explanation": { "en": "An attachment you didn't ask for, from someone unexpected, is a common way to install malware.", "hi": "" },
-      "example": { "en": "\"Invoice_2847.exe\" from an unknown sender is never a real invoice.", "hi": "" },
-      "takeaway": { "en": "Don't open attachments you didn't expect.", "hi": "" }
+      "title": {
+        "en": "Unexpected Attachments",
+        "hi": "बिन माँगे अटैचमेंट",
+        "mr": "न मागवलेली जोडपत्रे"
+      },
+      "explanation": {
+        "en": "An attachment you didn't ask for, from someone unexpected, is a common way to install malware.",
+        "hi": "किसी अनजान की ओर से बिना माँगे आया अटैचमेंट, मैलवेयर डालने का आम तरीक़ा है।",
+        "mr": "अनोळखी व्यक्तीकडून न मागता आलेले जोडपत्र हा मालवेअर घुसवण्याचा नेहमीचा मार्ग आहे."
+      },
+      "example": {
+        "en": "\"Invoice_2847.exe\" from an unknown sender is never a real invoice.",
+        "hi": "अनजान भेजने वाले से आया \"Invoice_2847.exe\" कभी असली बिल नहीं होता।",
+        "mr": "अनोळखी पाठवणाऱ्याकडून आलेले \"Invoice_2847.exe\" कधीही खरे बिल नसते."
+      },
+      "takeaway": {
+        "en": "Don't open attachments you didn't expect.",
+        "hi": "जिसकी उम्मीद न हो, वह अटैचमेंट न खोलें।",
+        "mr": "अपेक्षित नसलेले जोडपत्र उघडू नका."
+      }
     },
     {
       "id": "l2_never_asks_password",
       "order": 6,
       "illustrationId": "card_no_password_request",
-      "title": { "en": "Banks Never Ask by Mail or SMS", "hi": "" },
-      "explanation": { "en": "Legitimate banks and companies never request your password or OTP through email or text.", "hi": "" },
-      "example": { "en": "A text asking you to \"confirm your password below\" is always fake.", "hi": "" },
-      "takeaway": { "en": "Never send a password or OTP by message.", "hi": "" }
+      "title": {
+        "en": "Banks Never Ask by Mail or SMS",
+        "hi": "बैंक कभी मेल या SMS से नहीं पूछते",
+        "mr": "बँक कधीही मेल किंवा SMS ने विचारत नाही"
+      },
+      "explanation": {
+        "en": "Legitimate banks and companies never request your password or OTP through email or text.",
+        "hi": "असली बैंक और कंपनियाँ आपका पासवर्ड या OTP कभी ईमेल या मैसेज से नहीं माँगतीं।",
+        "mr": "खऱ्या बँका आणि कंपन्या तुमचा पासवर्ड किंवा OTP कधीही ईमेल किंवा मेसेजने मागत नाहीत."
+      },
+      "example": {
+        "en": "A text asking you to \"confirm your password below\" is always fake.",
+        "hi": "\"नीचे अपना पासवर्ड डालकर पुष्टि करें\" कहने वाला मैसेज हमेशा नक़ली होता है।",
+        "mr": "\"खाली तुमचा पासवर्ड टाकून खात्री करा\" असे सांगणारा मेसेज नेहमीच बनावट असतो."
+      },
+      "takeaway": {
+        "en": "Never send a password or OTP by message.",
+        "hi": "पासवर्ड या OTP कभी संदेश से न भेजें।",
+        "mr": "पासवर्ड किंवा OTP कधीही मेसेजने पाठवू नका."
+      }
     },
     {
       "id": "l2_report_and_delete",
       "order": 7,
       "illustrationId": "card_report_delete",
-      "title": { "en": "Report & Delete", "hi": "" },
-      "explanation": { "en": "Reporting phishing helps others avoid it — and India's cybercrime helpline (1930) exists exactly for this.", "hi": "" },
-      "example": { "en": "Most email apps have a one-tap \"Report phishing\" button.", "hi": "" },
-      "takeaway": { "en": "Report suspicious messages, then delete them.", "hi": "" }
+      "title": {
+        "en": "Report & Delete",
+        "hi": "रिपोर्ट करें और मिटाएँ",
+        "mr": "तक्रार करा आणि हटवा"
+      },
+      "explanation": {
+        "en": "Reporting phishing helps others avoid it — and India's cybercrime helpline (1930) exists exactly for this.",
+        "hi": "फ़िशिंग की शिकायत करने से दूसरे बच जाते हैं — और भारत की साइबर अपराध हेल्पलाइन (1930) इसी के लिए है।",
+        "mr": "फिशिंगची तक्रार केल्याने इतरांचा बचाव होतो — आणि भारताची सायबर गुन्हे हेल्पलाइन (1930) याचसाठी आहे."
+      },
+      "example": {
+        "en": "Most email apps have a one-tap \"Report phishing\" button.",
+        "hi": "ज़्यादातर ईमेल ऐप में एक ही टैप का \"Report phishing\" बटन होता है।",
+        "mr": "बहुतेक ईमेल ॲपमध्ये एका टॅपचे \"Report phishing\" बटण असते."
+      },
+      "takeaway": {
+        "en": "Report suspicious messages, then delete them.",
+        "hi": "संदिग्ध संदेशों की शिकायत करें, फिर उन्हें मिटा दें।",
+        "mr": "संशयास्पद संदेशांची तक्रार करा, मग ते हटवा."
+      }
     }
   ]
 }

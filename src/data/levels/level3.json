@@ -1,14 +1,21 @@
 {
   "id": "level3",
   "index": 3,
-  "name": { "en": "The Pipeline Yard", "hi": "" },
+  "name": {
+    "en": "The Pipeline Yard",
+    "hi": "पाइपलाइन यार्ड",
+    "mr": "पाइपलाइन यार्ड"
+  },
   "topic": "lpg-scams",
   "tilemap": "level3",
   "musicKey": "music_placeholder",
   "paletteId": "yard",
   "keyCount": 6,
   "artifactId": null,
-  "quiz": { "count": 5, "passPct": 70 },
+  "quiz": {
+    "count": 5,
+    "passPct": 70
+  },
   "enemies": [],
   "modeOverrides": {}
 }

@@ -39,14 +39,14 @@ describe('ContentService', () => {
 
 describe('localize', () => {
   it('prefers hi when present and locale is hi', () => {
-    expect(localize({ en: 'Hello', hi: 'नमस्ते' }, 'hi')).toBe('नमस्ते');
+    expect(localize({ en: 'Hello', hi: 'नमस्ते', mr: '' }, 'hi')).toBe('नमस्ते');
   });
 
   it('falls back to en when hi is empty', () => {
-    expect(localize({ en: 'Hello', hi: '' }, 'hi')).toBe('Hello');
+    expect(localize({ en: 'Hello', hi: '', mr: '' }, 'hi')).toBe('Hello');
   });
 
   it('always uses en when locale is en', () => {
-    expect(localize({ en: 'Hello', hi: 'नमस्ते' }, 'en')).toBe('Hello');
+    expect(localize({ en: 'Hello', hi: 'नमस्ते', mr: '' }, 'en')).toBe('Hello');
   });
 });
