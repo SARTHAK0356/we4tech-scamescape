@@ -7,6 +7,7 @@ import { showDailyBrief, showDailyBriefOnFirstLoad } from '@/ui/components/Daily
 import { isFullscreen, isFullscreenSupported, isStandaloneApp, onFullscreenChange, toggleFullscreen } from '@/ui/fullscreen';
 import { canPromptInstall, isIosSafari, onInstallAvailabilityChange, promptInstall } from '@/ui/installPrompt';
 import { showToast } from '@/ui/components/Toast';
+import { showHelpModal } from '@/ui/components/HelpModal';
 import { t } from '@/core/i18n';
 import { securityRankKey } from '@/core/GameState';
 import { LOCALES, LOCALE_LABELS, type Locale } from '@/types/save';
@@ -171,12 +172,26 @@ export function showMainMenu(): void {
     const offInstall = onInstallAvailabilityChange(rebuild);
 
     // Secondary weight on purpose: the brief is available, not in the way.
+    // The two advisory links share one row. Stacked they cost ~120px of height,
+    // which pushed the panel past both a 720p desktop and a phone in landscape.
+    const linkRow = document.createElement('div');
+    linkRow.className = 'menu-links-row';
+    actionCol.appendChild(linkRow);
+
     const briefBtn = document.createElement('button');
     briefBtn.type = 'button';
     briefBtn.className = 'menu-link';
     briefBtn.innerHTML = `<span aria-hidden="true">⚠</span><span>${t('menu.dailyBrief')}</span>`;
     briefBtn.addEventListener('click', () => showDailyBrief());
-    actionCol.appendChild(briefBtn);
+    linkRow.appendChild(briefBtn);
+
+    // The one link that matters *after* someone has already been scammed.
+    const helpBtn = document.createElement('button');
+    helpBtn.type = 'button';
+    helpBtn.className = 'menu-link menu-link--help';
+    helpBtn.innerHTML = `<span aria-hidden="true">☎</span><span>${t('menu.help')}</span>`;
+    helpBtn.addEventListener('click', () => showHelpModal());
+    linkRow.appendChild(helpBtn);
 
     // Screens are torn down by `replaceChildren`, so drop the document-level
     // listeners when this menu leaves the DOM.

@@ -11,10 +11,10 @@ English at runtime, which is always safe.
 
 | Locale | Translated | Missing | Coverage |
 | --- | ---: | ---: | ---: |
-| hi | 484 | 45 | 91% |
-| mr | 484 | 45 | 91% |
+| hi | 511 | 45 | 92% |
+| mr | 511 | 45 | 92% |
 
-Total strings: **529**
+Total strings: **556**
 
 
 ## UI chrome
@@ -114,6 +114,19 @@ Total strings: **529**
 | `brief.returns.title` | Too-Good Returns | हद से ज़्यादा मुनाफ़ा | अवाजवी परतावा |
 | `brief.returns.body` | Guaranteed daily profits, a task-based earning scheme, a job that pays upfront. Small early payouts exist only to justify a much larger deposit later. | गारंटीड रोज़ाना मुनाफ़ा, टास्क वाली कमाई योजना, पहले पैसे देने वाली नौकरी। शुरू के छोटे भुगतान सिर्फ़ इसलिए होते हैं ताकि आगे बड़ी रक़म जमा करवाई जा सके। | हमखास रोजचा नफा, टास्कवर आधारित कमाईची योजना, आधी पैसे देणारी नोकरी. सुरुवातीचे छोटे पेमेंट फक्त पुढे मोठी रक्कम भरून घेण्यासाठीच असतात. |
 | `brief.returns.action` | Guaranteed high returns do not exist. The first payout is the bait, not the proof. | गारंटीड ऊँचा मुनाफ़ा होता ही नहीं। पहला भुगतान सबूत नहीं, चारा है। | हमखास मोठा परतावा असतोच नाही. पहिले पेमेंट हा पुरावा नाही, आमिष आहे. |
+| `toast.keysLost` | Caught! Keys dropped — collect them again. | पकड़े गए! चाबियाँ गिर गईं — उन्हें दोबारा इकट्ठा करें। | पकडले गेलात! चाव्या पडल्या — त्या पुन्हा गोळा करा. |
+| `help.title` | Report a Scam | ठगी की शिकायत करें | फसवणुकीची तक्रार करा |
+| `help.intro` | If you have lost money or shared an OTP, report it immediately. Reporting within the first few hours gives the best chance of freezing the transfer. | अगर आपके पैसे गए हैं या आपने OTP साझा कर दिया है, तो तुरंत शिकायत करें। पहले कुछ घंटों में की गई शिकायत से रक़म रुकवाने की सबसे अच्छी संभावना बनती है। | तुमचे पैसे गेले असतील किंवा तुम्ही OTP सांगितला असेल, तर तात्काळ तक्रार करा. पहिल्या काही तासांत केलेल्या तक्रारीने रक्कम थांबवण्याची सर्वोत्तम शक्यता राहते. |
+| `help.helplineLabel` | National Cyber Crime Helpline | राष्ट्रीय साइबर अपराध हेल्पलाइन | राष्ट्रीय सायबर गुन्हे हेल्पलाइन |
+| `help.helplineNote` | Toll-free, available 24×7 across India. | टोल-फ़्री, पूरे भारत में 24×7 उपलब्ध। | टोल-फ्री, संपूर्ण भारतात 24×7 उपलब्ध. |
+| `help.portalLabel` | Report online | ऑनलाइन शिकायत करें | ऑनलाइन तक्रार करा |
+| `help.portalNote` | Official Government of India cybercrime portal. | भारत सरकार का आधिकारिक साइबर अपराध पोर्टल। | भारत सरकारचे अधिकृत सायबर गुन्हे पोर्टल. |
+| `help.emergencyLabel` | Emergency (police / ambulance / fire) | आपातकाल (पुलिस / एम्बुलेंस / अग्निशमन) | आणीबाणी (पोलिस / रुग्णवाहिका / अग्निशमन) |
+| `help.womenLabel` | Women's Helpline | महिला हेल्पलाइन | महिला हेल्पलाइन |
+| `help.bankNote` | Also call your bank's number — the one printed on your card or passbook — and ask them to freeze the account. | अपने बैंक के उस नंबर पर भी कॉल करें जो आपके कार्ड या पासबुक पर छपा है, और खाता रुकवाने को कहें। | तुमच्या कार्डावर किंवा पासबुकवर छापलेल्या बँकेच्या क्रमांकावरही फोन करा आणि खाते गोठवायला सांगा. |
+| `help.callAction` | Call {number} | {number} पर कॉल करें | {number} वर फोन करा |
+| `help.openPortal` | Open {domain} | {domain} खोलें | {domain} उघडा |
+| `menu.help` | Report a Scam | ठगी की शिकायत करें | फसवणुकीची तक्रार करा |
 
 ## Level names
 
@@ -591,6 +604,13 @@ Total strings: **529**
 | `q_tut_003.option.false ✓` | False | ग़लत | चूक |
 | `q_tut_003.feedback.correct` | Right — you keep everything. Getting caught only costs you time and position. | सही — सब कुछ आपके पास रहता है। पकड़े जाने पर सिर्फ़ समय और जगह का नुक़सान होता है। | बरोबर — सर्व काही तुमच्याकडेच राहते. पकडले गेल्यास फक्त वेळ आणि जागेचे नुकसान होते. |
 | `q_tut_003.feedback.wrong` | You never lose collected keys or cards, no matter how many times you're caught. | चाहे कितनी भी बार पकड़े जाएँ, इकट्ठी चाबियाँ या कार्ड कभी नहीं जाते। | कितीही वेळा पकडले गेलात तरी गोळा केलेल्या चाव्या किंवा कार्डे कधीही जात नाहीत. |
+| `q_tut_003_explorer.prompt` | In Explorer mode, what happens to the keys you've collected when a bot catches you? | खोजी मोड में, जब कोई बॉट आपको पकड़ लेता है तो आपकी इकट्ठी की गई चाबियों का क्या होता है? | शोधक मोडमध्ये, बॉटने पकडल्यावर तुम्ही गोळा केलेल्या चाव्यांचे काय होते? |
+| `q_tut_003_explorer.option.a ✓` | You drop them and must collect them again | वे गिर जाती हैं और आपको उन्हें दोबारा इकट्ठा करना पड़ता है | त्या पडतात आणि तुम्हाला त्या पुन्हा गोळा कराव्या लागतात |
+| `q_tut_003_explorer.option.b` | You keep all of them | सभी आपके पास ही रहती हैं | सर्व तुमच्याकडेच राहतात |
+| `q_tut_003_explorer.option.c` | You lose only the last one | सिर्फ़ आख़िरी चाबी जाती है | फक्त शेवटची चावी जाते |
+| `q_tut_003_explorer.option.d` | The level ends immediately | स्तर तुरंत ख़त्म हो जाता है | स्तर लगेच संपतो |
+| `q_tut_003_explorer.feedback.correct` | Right — Explorer drops this run’s keys. Cards you have already read stay in your Library forever. | सही — खोजी मोड में इस दौर की चाबियाँ गिर जाती हैं। जो कार्ड आप पढ़ चुके हैं, वे हमेशा आपके पुस्तकालय में रहते हैं। | बरोबर — शोधक मोडमध्ये या फेरीतील चाव्या पडतात. तुम्ही वाचलेली कार्डे मात्र कायम तुमच्या ग्रंथालयात राहतात. |
+| `q_tut_003_explorer.feedback.wrong` | In Explorer a catch costs this run’s keys — but never a card you have already read. | खोजी मोड में पकड़े जाने पर इस दौर की चाबियाँ चली जाती हैं — पर पढ़ा हुआ कार्ड कभी नहीं। | शोधक मोडमध्ये पकडले गेल्यास या फेरीतील चाव्या जातात — पण वाचलेले कार्ड कधीही नाही. |
 | `q_tut_004.prompt` | Where do you respawn after getting caught? | पकड़े जाने के बाद आप कहाँ दोबारा शुरू करते हैं? | पकडले गेल्यावर तुम्ही कुठे पुन्हा सुरू करता? |
 | `q_tut_004.option.a` | At the very start of the level | स्तर की बिल्कुल शुरुआत में | स्तराच्या अगदी सुरुवातीला |
 | `q_tut_004.option.b ✓` | At your last checkpoint | अपने आख़िरी चेकपॉइंट पर | तुमच्या शेवटच्या चेकपॉइंटवर |
@@ -598,6 +618,13 @@ Total strings: **529**
 | `q_tut_004.option.d` | Wherever you were caught | जहाँ पकड़े गए वहीं | जिथे पकडले गेलात तिथेच |
 | `q_tut_004.feedback.correct` | Right — checkpoints are your safety net. | सही — चेकपॉइंट ही आपका सुरक्षा जाल हैं। | बरोबर — चेकपॉइंट हेच तुमचे सुरक्षा जाळे आहे. |
 | `q_tut_004.feedback.wrong` | Getting caught sends you back to the last glowing checkpoint pad you touched. | पकड़े जाने पर आप आख़िरी चमकते चेकपॉइंट पैड पर लौट आते हैं। | पकडले गेल्यावर तुम्ही शेवटच्या चमकणाऱ्या चेकपॉइंट पॅडवर परत जाता. |
+| `q_tut_004_explorer.prompt` | Explorer mode has no checkpoints. Where do you restart after getting caught? | खोजी मोड में कोई चेकपॉइंट नहीं होते। पकड़े जाने के बाद आप कहाँ से दोबारा शुरू करते हैं? | शोधक मोडमध्ये चेकपॉइंट नसतात. पकडले गेल्यावर तुम्ही कुठून पुन्हा सुरू करता? |
+| `q_tut_004_explorer.option.a ✓` | At the level entrance | स्तर के प्रवेश-द्वार पर | स्तराच्या प्रवेशद्वारावर |
+| `q_tut_004_explorer.option.b` | At your last checkpoint | अपने आख़िरी चेकपॉइंट पर | तुमच्या शेवटच्या चेकपॉइंटवर |
+| `q_tut_004_explorer.option.c` | Nowhere — the level ends | कहीं नहीं — स्तर ख़त्म हो जाता है | कुठेही नाही — स्तर संपतो |
+| `q_tut_004_explorer.option.d` | Wherever you were caught | जहाँ पकड़े गए वहीं | जिथे पकडले गेलात तिथेच |
+| `q_tut_004_explorer.feedback.correct` | Right — that long walk back is exactly what makes Explorer tense. | सही — वही लंबा रास्ता वापस चलना खोजी मोड को तनावपूर्ण बनाता है। | बरोबर — तोच लांब परतीचा प्रवास शोधक मोड तणावपूर्ण बनवतो. |
+| `q_tut_004_explorer.feedback.wrong` | Explorer has no checkpoint pads at all, so a catch sends you back to where the level began. | खोजी मोड में चेकपॉइंट पैड होते ही नहीं, इसलिए पकड़े जाने पर आप वहीं लौटते हैं जहाँ से स्तर शुरू हुआ था। | शोधक मोडमध्ये चेकपॉइंट पॅड नसतातच, त्यामुळे पकडले गेल्यावर तुम्ही स्तर जिथे सुरू झाला तिथे परत जाता. |
 | `q_tut_005.prompt` | How do you interact with a lever, key, or door? | लीवर, चाबी या दरवाज़े से कैसे संपर्क करते हैं? | लीव्हर, चावी किंवा दरवाजाशी कसा संपर्क करता? |
 | `q_tut_005.option.a` | Walk into it repeatedly | बार-बार उससे टकराकर | वारंवार त्यावर आदळून |
 | `q_tut_005.option.b ✓` | Stand close and press E / tap Interact | पास खड़े होकर E दबाएँ / Interact टैप करें | जवळ उभे राहून E दाबा / Interact टॅप करा |

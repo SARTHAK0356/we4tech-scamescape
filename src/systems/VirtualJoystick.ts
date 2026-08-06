@@ -46,6 +46,20 @@ export class VirtualJoystick {
     scene.input.on('pointerupoutside', this.onPointerUp, this);
   }
 
+  /**
+   * Drops any held direction and re-centres the thumb.
+   *
+   * Needed because pausing the scene (a Knowledge Card, the pause menu) stops
+   * pointer events reaching us while a touch is still down: the last vector
+   * would survive the pause and the player would keep walking on resume until
+   * they touched the stick again.
+   */
+  reset(): void {
+    this.pointerId = null;
+    this.vector = { x: 0, y: 0 };
+    this.thumb.setPosition(this.centerX, this.centerY);
+  }
+
   private withinBase(x: number, y: number): boolean {
     return Phaser.Math.Distance.Between(x, y, this.centerX, this.centerY) <= this.base.radius * 1.4;
   }

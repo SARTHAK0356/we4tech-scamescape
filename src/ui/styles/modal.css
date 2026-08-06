@@ -209,6 +209,125 @@
   line-height: 1.45;
 }
 
+/* ---- Report a Scam ---- */
+.help-panel {
+  border-color: var(--warn);
+  box-shadow: 0 0 30px rgb(255 193 69 / 0.14), 0 22px 70px rgb(0 0 0 / 0.5);
+  /* Heading and Close are pinned; only `.help-body` scrolls (same flex-scroll
+     pattern as the Library grid — `min-height: 0` is what lets it shrink). */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.help-panel > .brief-title,
+.help-panel > .modal-button {
+  flex-shrink: 0;
+}
+
+.help-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.help-intro {
+  margin-bottom: 14px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.help-channel {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(5 10 7 / 0.5);
+}
+
+.help-channel__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--fg-dim);
+}
+
+/* The number is the point of this panel — big, and a real tap target. */
+.help-channel__number {
+  display: inline-block;
+  min-height: var(--tap-target-min);
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-bright);
+  text-shadow: var(--glow-sm);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.help-channel__number:hover,
+.help-channel__number:focus-visible {
+  text-decoration: underline;
+}
+
+.help-channel__note {
+  display: block;
+  color: var(--fg-dim);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* Emergency + women's helpline are secondary — smaller, side by side. */
+.help-secondary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.help-secondary .help-channel__number {
+  font-size: 1.15rem;
+  min-height: 40px;
+}
+
+.help-bank {
+  padding: 10px 12px;
+  margin: 4px 0 16px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--warn);
+  border-left: 3px solid var(--warn);
+  background: rgb(255 193 69 / 0.08);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-height: 560px) {
+  .help-channel { padding: 7px 10px; margin-bottom: 7px; }
+  .help-channel__number { font-size: 1.3rem; min-height: 40px; padding: 2px 0; }
+  .help-intro { margin-bottom: 9px; }
+  .help-bank { margin: 2px 0 10px; }
+}
+
+/* ~320px-tall phones. The 1930 helpline must be readable *without scrolling* —
+   someone opening this panel has just lost money, so the supporting detail is
+   what gives way, never the number itself. */
+@media (max-height: 430px) {
+  .help-panel { max-height: 96vh; padding: 12px 16px; }
+  .help-panel .brief-title { margin-bottom: 6px; font-size: 1.05rem; }
+  .help-intro { margin-bottom: 7px; font-size: 0.74rem; line-height: 1.35; }
+  .help-channel { padding: 5px 9px; margin-bottom: 5px; }
+  .help-channel__number { font-size: 1.15rem; min-height: 32px; padding: 0; }
+  /* Explanatory notes are the first thing to go; the labels stay. */
+  .help-channel__note { display: none; }
+  .help-secondary { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .help-secondary .help-channel__number { font-size: 1rem; min-height: 28px; }
+  .help-bank { padding: 6px 9px; margin: 2px 0 8px; font-size: 0.7rem; }
+}
+
 /* ---- Toast ---- */
 .toast {
   position: absolute;

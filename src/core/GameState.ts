@@ -31,7 +31,7 @@ export type Action =
   | { type: 'LEVEL_STARTED'; levelId: string; mode: Mode; at: number }
   | { type: 'KEY_COLLECTED'; keyId: string; at: number }
   | { type: 'CHECKPOINT_REACHED'; checkpointId: string }
-  | { type: 'PLAYER_CAUGHT' }
+  | { type: 'PLAYER_CAUGHT'; dropKeys?: boolean }
   | { type: 'CARD_REVIEWED'; keyId: string; at: number }
   | { type: 'QUIZ_ANSWERED'; keyIds: string[]; correct: boolean; at: number }
   | {
@@ -132,7 +132,15 @@ export function reduce(state: State, action: Action): State {
     case 'PLAYER_CAUGHT':
       return {
         ...state,
-        session: { ...state.session, catchCount: state.session.catchCount + 1 },
+        session: {
+          ...state.session,
+          catchCount: state.session.catchCount + 1,
+          // Explorer drops this run's keys (`difficulty.keysLostOnCatch`). Only
+          // the *session* list is cleared — anything already read stays in
+          // `save.knowledge.collected`, so a catch costs progress through the
+          // maze, never a lesson the player has already learned.
+          keysCollected: action.dropKeys ? [] : state.session.keysCollected,
+        },
       };
 
     case 'CARD_REVIEWED': {

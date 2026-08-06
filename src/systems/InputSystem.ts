@@ -79,6 +79,16 @@ export class InputSystem {
     return { x, y };
   }
 
+  /**
+   * Clears any held input. Call around anything that suspends the update loop
+   * (card modal, pause menu) so a direction held at pause-time doesn't keep the
+   * player walking after resume.
+   */
+  reset(): void {
+    this.joystick?.reset();
+    this.domInteractQueued = false;
+  }
+
   /** Read this once per frame (GameScene.update). */
   getIntent(): InputIntent {
     const kbVec = this.readKeyboardVector();

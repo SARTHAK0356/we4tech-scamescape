@@ -91,5 +91,18 @@
   "brief.remote.action": "Never install screen-sharing software because an incoming caller asked you to.",
   "brief.returns.title": "Too-Good Returns",
   "brief.returns.body": "Guaranteed daily profits, a task-based earning scheme, a job that pays upfront. Small early payouts exist only to justify a much larger deposit later.",
-  "brief.returns.action": "Guaranteed high returns do not exist. The first payout is the bait, not the proof."
+  "brief.returns.action": "Guaranteed high returns do not exist. The first payout is the bait, not the proof.",
+  "toast.keysLost": "Caught! Keys dropped — collect them again.",
+  "help.title": "Report a Scam",
+  "help.intro": "If you have lost money or shared an OTP, report it immediately. Reporting within the first few hours gives the best chance of freezing the transfer.",
+  "help.helplineLabel": "National Cyber Crime Helpline",
+  "help.helplineNote": "Toll-free, available 24×7 across India.",
+  "help.portalLabel": "Report online",
+  "help.portalNote": "Official Government of India cybercrime portal.",
+  "help.emergencyLabel": "Emergency (police / ambulance / fire)",
+  "help.womenLabel": "Women's Helpline",
+  "help.bankNote": "Also call your bank's number — the one printed on your card or passbook — and ask them to freeze the account.",
+  "help.callAction": "Call {number}",
+  "help.openPortal": "Open {domain}",
+  "menu.help": "Report a Scam"
 }

@@ -56,9 +56,10 @@ export function buildLevel2TiledMap(): TiledMapJSON {
     name: 'spawns',
     objects: [
       o.player(20, 15), // SE arrival dock — walled off from every patrol route
-      // First real Angler — a lighthouse sweeper guarding the far end of the E
-      // spoke, so the E jetty's key costs a timed run past it.
-      o.angler('harbor_angler', 18, 9, { sweepDegPerSec: 25, arcDeg: 120, facingDeg: 180 }),
+      // First real Angler. It sits *inside* the E jetty room, not in the 1-wide
+      // corridor feeding it: a stationary bot in a single-tile passage seals the
+      // route outright, which reads as a broken level rather than a threat.
+      o.angler('harbor_angler', 21, 10, { sweepDegPerSec: 25, arcDeg: 120, facingDeg: 180 }),
       o.patrolEnemy('harbor_patrol', 'patrol_h1', 6, 9), // starts at the far W end of the spine
       o.caller('harbor_caller', null, 3, 10), // first real Caller, listening in the W jetty
     ],

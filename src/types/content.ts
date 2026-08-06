@@ -77,6 +77,16 @@ export const quizQuestionSchema = z.object({
   feedback: z.object({ correct: localizedStringSchema, wrong: localizedStringSchema }),
   imageId: z.string().nullable().default(null),
   hotspots: z.array(quizHotspotSchema).nullable().default(null),
+  /**
+   * Restricts a question to specific difficulty modes. Omitted (the default)
+   * means it applies to both.
+   *
+   * Needed because a few rules genuinely differ per mode: Guided keeps
+   * checkpoints and keeps your keys when caught, Explorer has neither. A single
+   * question about respawning or losing keys therefore has *different correct
+   * answers* per mode, and teaching the wrong one is worse than not asking.
+   */
+  modes: z.array(z.enum(['guided', 'explorer'])).nullable().default(null),
 });
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
 

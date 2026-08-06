@@ -19,6 +19,21 @@
 
 ## Completed log
 
+### 2026-08-05 — Session 2 (cont.): playtest fixes — blocked passages, Explorer stakes, helpline
+- Eight reported issues from a real playthrough, fixed:
+1. **Explorer now drops your keys on a catch** (`difficulty.keysLostOnCatch`, `PLAYER_CAUGHT.dropKeys`). `GameScene.placeKeys()` re-spawns every pickup — clearing the counter *without* respawning them would have left the level unfinishable. Only the **session** list resets: anything already read stays in `save.knowledge.collected`, so a catch costs maze progress, never a lesson.
+2. **Blocked passages.** Bots with no patrol route were standing in **1-tile-wide corridors**, which seals the route outright rather than threatening it — Level 3's Angler sat in the top-depot riser and its Caller in the east riser; Level 2's Angler sat in the E corridor. All three moved into the adjoining *rooms* they guard. Verified by re-rendering each `wallGrid` as ASCII.
+3. **Tutorial's toggle gate was pointless** — the gated side room held only a checkpoint, so there was no reason to flip the switch. `tut_key_2` moved from the open bottom hall into the gated room.
+4. **Joystick stuck after a card modal.** Pausing the scene stops pointer events reaching the joystick while a touch is still down, so the last vector survived the pause and the player kept walking on resume. Added `VirtualJoystick.reset()` / `InputSystem.reset()`, called when a key is collected and again on `card:dismissed`.
+5. **Mode-dependent quiz questions.** With Explorer now dropping keys, *two* tutorial questions taught the wrong rule in one mode — the checkpoint-respawn one (Explorer has no checkpoints) and the keys-on-catch one. Added an optional `modes` field to the question schema and a `mode` filter in `createQuiz`; authored Explorer variants of both (`q_tut_003_explorer`, `q_tut_004_explorer`), fully translated. 3 new tests cover the filter, including that untagged questions still appear in every mode.
+6. **"Report a Scam"** (`ui/components/HelpModal.ts`) added to the Main Menu — the real-world exit this whole game points at (GDD §29). **1930** national cybercrime helpline, **cybercrime.gov.in**, plus 112 and 181, as live `tel:`/`https:` links rather than text to copy. Numbers stay in Latin digits deliberately: they are identifiers to dial, not quantities.
+7. **Removed the pulsing fullscreen button** — the outlined treatment carries it on its own.
+8. **Mission streak UI fixed on mobile** — it was a baseline flex row, so the count and its caption fought for one line and clipped. Now stacked, wrapping, and dropping to its own full-width row under 430px.
+- **Layout knock-on**: the new help link pushed the menu past both a 720p desktop (733px) and a phone. Fixed structurally by pairing the two advisory links in one `.menu-links-row` at *every* size, which also let the short-viewport grid hack be deleted. Measured after: desktop 673px (no scroll, 56px buttons), 568×320 phone 305px (no scroll, 48px buttons).
+- **Measurement gotcha worth remembering**: the Browser pane doesn't composite, so CSS animations freeze at their `from` keyframe — the menu's entry animation parked the panel 14px low and faked a 11px overflow in every measurement. Neutralising `animation`/`transform` before measuring gives the real layout.
+- 187/187 tests green (3 new); typecheck/lint/build/validate all green; i18n report regenerated (556 strings, 92% per language).
+- **Not playtested**: Explorer's key-drop is a significant difficulty increase on top of no-checkpoints and fog — worth a difficulty read, and the dial is `keysLostOnCatch`.
+
 ### 2026-08-05 — Session 2 (cont.): closed the remaining English-only gaps
 - User spotted four places still rendering English after a language switch. Each had a different cause:
   1. **Security rank** — the real bug. `securityTitle(xp)` wrote *English display text into the save* (`profile.title`), so it could never be re-translated, and an old save would keep whatever language it was created in forever. Added `securityRankKey(xp)` returning an i18n key; the UI now derives the rank from XP at render time. `profile.title` still stores the English string for schema compatibility, but nothing renders it any more.

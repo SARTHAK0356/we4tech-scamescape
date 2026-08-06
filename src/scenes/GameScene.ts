@@ -63,6 +63,8 @@ export class GameScene extends Phaser.Scene {
   private doors = new Map<string, Door>();
   private switches: SwitchEntity[] = [];
   private traps: FirewallBeamTrap[] = [];
+  private keySprites: KnowledgeKey[] = [];
+  private keyBlueprints: LevelBlueprint['keys'] = [];
   private enemies: Enemy[] = [];
   private fog?: FogOfWar;
 
@@ -84,6 +86,8 @@ export class GameScene extends Phaser.Scene {
     this.switches = [];
     this.traps = [];
     this.enemies = [];
+    this.keySprites = [];
+    this.keyBlueprints = [];
     this.fog = undefined;
     this.catchCooldownUntil = 0;
   }
@@ -131,6 +135,7 @@ export class GameScene extends Phaser.Scene {
     this.busUnsubs.push(
       bus.on('card:dismissed', () => {
         if (this.scene.isPaused()) this.scene.resume();
+        this.inputSystem.reset();
       }),
     );
 
@@ -162,9 +167,18 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnKeys(blueprint: LevelBlueprint): void {
-    for (const k of blueprint.keys) {
+    this.keyBlueprints = blueprint.keys;
+    this.placeKeys();
+  }
+
+  /** (Re)creates every key pickup in the level from the stored blueprint. */
+  private placeKeys(): void {
+    for (const key of this.keySprites) key.destroy();
+    this.keySprites = [];
+    for (const k of this.keyBlueprints) {
       const key = new KnowledgeKey(this, k.x, k.y, k.id);
       this.physics.add.overlap(this.player, key, () => this.handleKeyCollected(key));
+      this.keySprites.push(key);
     }
   }
 
@@ -236,6 +250,9 @@ export class GameScene extends Phaser.Scene {
     const collectedInLevel = store.getState().session.keysCollected.length;
     bus.emit('key:collected', { keyId: key.keyId, levelId: this.levelId, collectedInLevel, totalInLevel: this.totalKeys });
     this.hud.update(collectedInLevel, this.totalKeys);
+    // Drop any held direction before the card modal suspends the update loop,
+    // or the player resumes still walking that way.
+    this.inputSystem.reset();
     this.scene.pause();
   }
 
@@ -298,6 +315,7 @@ export class GameScene extends Phaser.Scene {
       collectedKeyIds: state.session.keysCollected,
       lifetimeAccuracy: computeLifetimeAccuracy(state.save.knowledge.collected),
       hintPolicy: difficulty.quiz.hintPolicy,
+      mode: this.mode,
     });
 
     this.scene.pause();
@@ -358,12 +376,22 @@ export class GameScene extends Phaser.Scene {
   private handleCatch(): void {
     if (this.time.now < this.catchCooldownUntil) return;
     this.catchCooldownUntil = this.time.now + CATCH_COOLDOWN_MS;
-    store.dispatch({ type: 'PLAYER_CAUGHT' });
+    const dropKeys = difficultyConfig[this.mode].keysLostOnCatch;
+    store.dispatch({ type: 'PLAYER_CAUGHT', dropKeys });
     bus.emit('player:caught', { levelId: this.levelId, catchCount: store.getState().session.catchCount });
     playSfx('caught');
     this.cameras.main.flash(150, 255, 107, 107);
     this.checkpointSystem.respawn(this.player);
     for (const enemy of this.enemies) enemy.reset();
+    this.inputSystem.reset();
+    if (dropKeys) {
+      // The run's keys are forfeit, so put every pickup back in the maze —
+      // clearing the counter without respawning them would leave the level
+      // impossible to finish.
+      this.placeKeys();
+      this.hud.update(0, this.totalKeys);
+      showToast(t('toast.keysLost'));
+    }
   }
 
   private pauseGame(): void {

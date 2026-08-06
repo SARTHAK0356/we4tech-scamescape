@@ -45,10 +45,18 @@ export interface DifficultyConfig {
    * keeps them — respawning mid-maze is what makes a catch cost time and
    * position rather than the whole run. Explorer drops them, so the only
    * respawn anchor is the level entrance: getting caught costs the full
-   * traversal back, which is the mode's whole point. Keys stay collected
-   * either way (§7.3 "keys retained"), so this is never lost progress.
+   * traversal back, which is the mode's whole point. See `keysLostOnCatch`
+   * for what a catch costs beyond position.
    */
   checkpointsEnabled: boolean;
+  /**
+   * Whether a catch costs the keys collected so far *in this run*. Guided keeps
+   * them (GDD §7.3 "keys retained"); Explorer drops them, so being caught means
+   * re-walking the maze rather than just re-walking the distance. Cards already
+   * read stay in the Knowledge Library either way — the lesson is never lost,
+   * only the progress.
+   */
+  keysLostOnCatch: boolean;
   interactRadiusPx: number;
   /**
    * Player's fog-of-war reveal radius in tiles (GDD §7.6, §9). `null` = no fog,
@@ -73,6 +81,7 @@ const guided: DifficultyConfig = {
   ui: { scale: 1.25, joystickScale: 1.2 },
   ghostWalkAvailable: true,
   checkpointsEnabled: true,
+  keysLostOnCatch: false,
   interactRadiusPx: 48,
   fogRevealTiles: null, // Guided: entire maze visible (GDD §9)
 };
@@ -92,6 +101,7 @@ const explorer: DifficultyConfig = {
   ui: { scale: 1.0, joystickScale: 1.0 },
   ghostWalkAvailable: false,
   checkpointsEnabled: false, // Explorer: respawn at the level entrance only
+  keysLostOnCatch: true,
   interactRadiusPx: 48,
   fogRevealTiles: 5, // Explorer: ~5-tile reveal around the player (GDD §7.6)
 };

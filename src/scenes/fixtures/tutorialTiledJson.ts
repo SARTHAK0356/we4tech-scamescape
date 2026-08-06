@@ -53,7 +53,7 @@ export function buildTutorialTiledMap(): TiledMapJSON {
   const items: TiledObjectLayer = {
     type: 'objectgroup',
     name: 'items',
-    objects: [o.key('tut_key_1', 3, 11), o.key('tut_key_2', 16, 11)],
+    objects: [o.key('tut_key_1', 3, 11), o.key('tut_key_2', 16, 3)],
   };
 
   const logic: TiledObjectLayer = {

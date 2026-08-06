@@ -33,6 +33,7 @@ function mkQuestion(
     feedback: { correct: { en: 'Right', hi: '', mr: '' }, wrong: { en: 'Wrong', hi: '', mr: '' } },
     imageId: null,
     hotspots: null,
+    modes: null,
   };
 }
 
@@ -306,5 +307,47 @@ describe('computeLifetimeAccuracy', () => {
 
   it('returns 0 when every answer was wrong', () => {
     expect(computeLifetimeAccuracy({ key_1: card(0, 5) })).toBe(0);
+  });
+});
+
+describe('mode-restricted questions', () => {
+  const guidedOnly = { ...mkQuestion('g1', 1, ['k1']), modes: ['guided'] as ('guided' | 'explorer')[] };
+  const explorerOnly = { ...mkQuestion('e1', 1, ['k1']), modes: ['explorer'] as ('guided' | 'explorer')[] };
+  const shared = mkQuestion('s1', 1, ['k1']);
+  const pool = [guidedOnly, explorerOnly, shared];
+
+  const idsFor = (mode: 'guided' | 'explorer'): string[] =>
+    createQuiz({
+      levelId: 'l',
+      pool,
+      count: 3,
+      collectedKeyIds: ['k1'],
+      lifetimeAccuracy: null,
+      hintPolicy: 'perQuiz',
+      mode,
+      rng: seededRng(1),
+    }).questions.map((q) => q.question.id);
+
+  it('excludes questions not tagged for the current mode', () => {
+    expect(idsFor('guided')).not.toContain('e1');
+    expect(idsFor('explorer')).not.toContain('g1');
+  });
+
+  it('keeps untagged questions in every mode', () => {
+    expect(idsFor('guided')).toContain('s1');
+    expect(idsFor('explorer')).toContain('s1');
+  });
+
+  it('uses the whole pool when no mode is given', () => {
+    const ids = createQuiz({
+      levelId: 'l',
+      pool,
+      count: 3,
+      collectedKeyIds: ['k1'],
+      lifetimeAccuracy: null,
+      hintPolicy: 'perQuiz',
+      rng: seededRng(1),
+    }).questions.map((q) => q.question.id);
+    expect(ids).toHaveLength(3);
   });
 });

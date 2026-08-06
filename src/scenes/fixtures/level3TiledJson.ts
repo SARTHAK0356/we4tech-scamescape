@@ -50,9 +50,10 @@ export function buildLevel3TiledMap(): TiledMapJSON {
       o.player(2, 16), // SW entry depot — walled off from every patrol route
       o.patrolEnemy('yard_patrol_lower', 'patrol_g1', 20, 12), // far end of the lower pipeline
       o.patrolEnemy('yard_patrol_upper', 'patrol_g2', 5, 5), // west end of the upper pipeline
-      // Sweeps the neck of the top depot, so the deepest key costs a timed run.
-      o.angler('yard_angler', 12, 4, { sweepDegPerSec: 22, arcDeg: 110, facingDeg: 90 }),
-      o.caller('yard_caller', null, 21, 10), // listens on the east riser
+      // Sweeps *inside* the top depot rather than in the 1-wide riser feeding it —
+      // a stationary bot in a single-tile passage makes the route impassable.
+      o.angler('yard_angler', 14, 1, { sweepDegPerSec: 22, arcDeg: 110, facingDeg: 180 }),
+      o.caller('yard_caller', null, 19, 13), // listens from the lower hall, beside the east riser's foot
     ],
   };
 

@@ -110,6 +110,10 @@
 .menu-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: 10px; background: none; color: rgb(255 193 69 / .82); font: .74rem var(--font-display); letter-spacing: .08em; cursor: pointer; transition: color 200ms ease, background 200ms ease; }
 .menu-link:hover { color: #ffc145; background: rgb(255 193 69 / .08); }
 .menu-link:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+/* Daily Brief + Report a Scam sit side by side at every size. */
+.menu-links-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.menu-links-row .menu-link { width: auto; min-width: 0; padding: 8px 6px; }
+.menu-links-row .menu-link span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Device controls (fullscreen / install). Outlined and phosphor-lit rather than
    ghost links: fullscreen is the highest-impact control on a phone, and as a
    faint link it was being missed entirely. */
@@ -129,21 +133,15 @@
 .menu-device-btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
 .menu-device-btn > span:first-child { font-size: 1em; }
 
-/* On touch devices fullscreen matters most, so give it full width and a
-   pulse on first paint to draw the eye once. */
+/* On touch devices fullscreen matters most, so give it the full width. The
+   outlined treatment alone carries it — no attention pulse. */
 @media (pointer: coarse) {
   .menu-device-btn { flex: 1 0 100%; min-height: 48px; font-size: .82rem; }
-  .menu-device-row > .menu-device-btn:first-child { animation: device-btn-attention 2.6s ease-out 3; }
 }
 
-@keyframes device-btn-attention {
-  0%, 100% { box-shadow: inset 0 0 12px rgb(34 255 136 / .07); }
-  50% { box-shadow: 0 0 18px rgb(34 255 136 / .45), inset 0 0 12px rgb(34 255 136 / .12); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-device-row > .menu-device-btn:first-child { animation: none; }
-}
+/* "Report a Scam" — amber like the Daily Brief, since both are advisory. */
+.menu-link--help { color: rgb(255 193 69 / .85); }
+.menu-link--help:hover { color: #ffc145; background: rgb(255 193 69 / .1); }
 
 /* Language picker — a segmented control. Each option is labelled in its own
    language, so it stays recognisable to someone who can't read the current one. */
@@ -207,6 +205,8 @@
     min-width: 0;
   }
 
+  .menu-links-row .menu-link { padding: 4px 6px; font-size: 0.68rem; min-height: 36px; }
+
   .screen--menu .screen-title {
     margin-top: 0;
     font-size: clamp(20px, 6.5vh, 34px);
@@ -249,13 +249,13 @@
   }
 
   .screen {
-    padding: 8px 14px;
-    gap: 6px;
+    padding: 6px 14px;
+    gap: 5px;
   }
 
   .screen--menu {
     column-gap: 14px;
-    padding: 8px 14px;
+    padding: 6px 14px;
   }
 
   .menu-col {
@@ -280,15 +280,50 @@
     margin-top: 2px;
     font-size: 0.75rem;
   }
+
+  /* ~320px-tall phones. Primary actions come down from 56px to 48px — still
+     above the 44px WCAG target-size guidance, and the only remaining way to fit
+     the full menu without scrolling at this height. */
+  .screen--menu .menu-action {
+    min-height: 48px;
+    padding: 6px 12px;
+  }
+
+  .menu-device-btn {
+    min-height: 40px;
+    padding: 5px 12px;
+  }
+
+  .menu-lang__btn {
+    min-height: 30px;
+  }
+
+  .menu-summary {
+    gap: 6px;
+    font-size: 0.9em;
+  }
 }
 .screen--menu .screen-subtitle { margin: 0 0 12px; color: rgb(180 255 213 / .7); font-family: var(--font-display); font-size: .85rem; line-height: 1.6; letter-spacing: .04em; }
 .menu-action { display: flex; align-items: center; justify-content: center; gap: 12px; border-color: rgb(34 255 136 / .35); border-radius: 12px; background: linear-gradient(110deg, rgb(25 38 31 / .7), rgb(9 18 13 / .62)); box-shadow: inset 0 1px 0 rgb(197 255 220 / .06); transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background 250ms ease; animation: action-in 600ms cubic-bezier(.2,.8,.2,1) both; }
 .menu-action:nth-of-type(2) { animation-delay: 100ms; }
 .menu-action:hover { transform: translateY(-3px) scale(1.015); border-color: #6cffb2; background: linear-gradient(110deg, rgb(34 255 136 / .18), rgb(9 18 13 / .7)); box-shadow: 0 0 22px rgb(34 255 136 / .25), inset 0 1px 0 rgb(197 255 220 / .13); }
 .menu-action__icon { color: #6cffb2; font-size: .9em; text-shadow: 0 0 8px rgb(34 255 136 / .7); }
-.menu-summary { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 9px; padding-top: 4px; text-align: left; }
-.menu-summary small { display: block; } .library-orb { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; color: #d9ffe9; font: .7rem var(--font-display); background: radial-gradient(circle, #07150d 57%, transparent 59%), conic-gradient(#22ff88 var(--progress), rgb(34 255 136 / .14) 0); } .library-orb b { font-weight: 700; }
-.streak { border-left: 1px solid rgb(34 255 136 / .16); padding-left: 9px; display: flex; align-items: baseline; gap: 6px; } .streak b { color: #6cffb2; font: 700 .82rem var(--font-display); }
+.menu-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 9px; padding-top: 4px; text-align: left; }
+.menu-summary > span { min-width: 0; }
+.menu-summary small { display: block; }
+.library-orb { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; color: #d9ffe9; font: .7rem var(--font-display); background: radial-gradient(circle, #07150d 57%, transparent 59%), conic-gradient(#22ff88 var(--progress), rgb(34 255 136 / .14) 0); } .library-orb b { font-weight: 700; }
+/* The streak was laid out as a baseline row, so on a narrow phone the count and
+   its caption fought for the same line and clipped. Stack them like the intel
+   block beside it and let the caption wrap instead. */
+.streak { border-left: 1px solid rgb(34 255 136 / .16); padding-left: 9px; display: block; min-width: 0; }
+.streak b { display: block; color: #6cffb2; font: 700 .82rem var(--font-display); }
+.streak small { display: block; overflow-wrap: anywhere; }
+
+/* Very narrow phones: drop to two rows so nothing is squeezed to a sliver. */
+@media (max-width: 430px) {
+  .menu-summary { grid-template-columns: auto minmax(0, 1fr); row-gap: 8px; }
+  .streak { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgb(34 255 136 / .16); padding: 7px 0 0; }
+}
 .menu--accepted { animation: access-granted 220ms ease both; }
 @keyframes terminal-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes action-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

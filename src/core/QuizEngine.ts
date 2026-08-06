@@ -10,6 +10,7 @@ import { quizConfig } from '@/config/quizConfig';
 import { shuffle } from '@/utils/random';
 import type { QuizQuestion } from '@/types/content';
 import type { CollectedCard } from '@/types/save';
+import type { Mode } from '@/types/save';
 
 export interface QuizSessionQuestion {
   question: QuizQuestion;
@@ -45,6 +46,13 @@ export interface CreateQuizParams {
   /** Player's rolling lifetime accuracy (0–1), or null with no history yet — biases difficulty (§12.6). */
   lifetimeAccuracy: number | null;
   hintPolicy: 'perQuestion' | 'perQuiz';
+  /**
+   * Drops questions whose `modes` excludes this run. A handful of rules genuinely
+   * differ per mode (checkpoints exist only in Guided; Explorer drops your keys
+   * when caught), so asking a Guided-only question in Explorer would mark the
+   * *correct* real-world answer wrong. Omit to use the whole pool.
+   */
+  mode?: Mode;
   /** Injectable for deterministic tests; defaults to Math.random. */
   rng?: () => number;
 }
@@ -88,7 +96,8 @@ function pickWeighted<T>(items: readonly T[], weightFn: (item: T) => number, rng
  * ties stay randomized rather than following pool order.
  */
 export function createQuiz(params: CreateQuizParams): QuizSession {
-  const { levelId, pool, count, collectedKeyIds, lifetimeAccuracy, hintPolicy, rng = Math.random } = params;
+  const { levelId, count, collectedKeyIds, lifetimeAccuracy, hintPolicy, mode, rng = Math.random } = params;
+  const pool = mode ? params.pool.filter((q) => !q.modes || q.modes.includes(mode)) : params.pool;
   const n = Math.min(count, pool.length);
   const weight = (q: QuizQuestion): number => difficultyWeight(q.difficulty, lifetimeAccuracy);
 

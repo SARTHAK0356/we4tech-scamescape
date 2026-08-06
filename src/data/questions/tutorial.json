@@ -61,7 +61,8 @@
         }
       },
       "imageId": null,
-      "hotspots": null
+      "hotspots": null,
+      "modes": null
     },
     {
       "id": "q_tut_002",
@@ -107,7 +108,8 @@
         }
       },
       "imageId": null,
-      "hotspots": null
+      "hotspots": null,
+      "modes": null
     },
     {
       "id": "q_tut_003",
@@ -153,7 +155,75 @@
         }
       },
       "imageId": null,
-      "hotspots": null
+      "hotspots": null,
+      "modes": [
+        "guided"
+      ]
+    },
+    {
+      "id": "q_tut_003_explorer",
+      "type": "tf",
+      "difficulty": 1,
+      "relatedKeyIds": [
+        "tut_key_1"
+      ],
+      "prompt": {
+        "en": "In Explorer mode, what happens to the keys you've collected when a bot catches you?",
+        "hi": "खोजी मोड में, जब कोई बॉट आपको पकड़ लेता है तो आपकी इकट्ठी की गई चाबियों का क्या होता है?",
+        "mr": "शोधक मोडमध्ये, बॉटने पकडल्यावर तुम्ही गोळा केलेल्या चाव्यांचे काय होते?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "You drop them and must collect them again",
+            "hi": "वे गिर जाती हैं और आपको उन्हें दोबारा इकट्ठा करना पड़ता है",
+            "mr": "त्या पडतात आणि तुम्हाला त्या पुन्हा गोळा कराव्या लागतात"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "You keep all of them",
+            "hi": "सभी आपके पास ही रहती हैं",
+            "mr": "सर्व तुमच्याकडेच राहतात"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "You lose only the last one",
+            "hi": "सिर्फ़ आख़िरी चाबी जाती है",
+            "mr": "फक्त शेवटची चावी जाते"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The level ends immediately",
+            "hi": "स्तर तुरंत ख़त्म हो जाता है",
+            "mr": "स्तर लगेच संपतो"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Right — Explorer drops this run’s keys. Cards you have already read stay in your Library forever.",
+          "hi": "सही — खोजी मोड में इस दौर की चाबियाँ गिर जाती हैं। जो कार्ड आप पढ़ चुके हैं, वे हमेशा आपके पुस्तकालय में रहते हैं।",
+          "mr": "बरोबर — शोधक मोडमध्ये या फेरीतील चाव्या पडतात. तुम्ही वाचलेली कार्डे मात्र कायम तुमच्या ग्रंथालयात राहतात."
+        },
+        "wrong": {
+          "en": "In Explorer a catch costs this run’s keys — but never a card you have already read.",
+          "hi": "खोजी मोड में पकड़े जाने पर इस दौर की चाबियाँ चली जाती हैं — पर पढ़ा हुआ कार्ड कभी नहीं।",
+          "mr": "शोधक मोडमध्ये पकडले गेल्यास या फेरीतील चाव्या जातात — पण वाचलेले कार्ड कधीही नाही."
+        }
+      },
+      "imageId": null,
+      "hotspots": null,
+      "modes": [
+        "explorer"
+      ]
     },
     {
       "id": "q_tut_004",
@@ -215,7 +285,75 @@
         }
       },
       "imageId": null,
-      "hotspots": null
+      "hotspots": null,
+      "modes": [
+        "guided"
+      ]
+    },
+    {
+      "id": "q_tut_004_explorer",
+      "type": "mcq",
+      "difficulty": 1,
+      "relatedKeyIds": [
+        "tut_key_2"
+      ],
+      "prompt": {
+        "en": "Explorer mode has no checkpoints. Where do you restart after getting caught?",
+        "hi": "खोजी मोड में कोई चेकपॉइंट नहीं होते। पकड़े जाने के बाद आप कहाँ से दोबारा शुरू करते हैं?",
+        "mr": "शोधक मोडमध्ये चेकपॉइंट नसतात. पकडले गेल्यावर तुम्ही कुठून पुन्हा सुरू करता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At the level entrance",
+            "hi": "स्तर के प्रवेश-द्वार पर",
+            "mr": "स्तराच्या प्रवेशद्वारावर"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At your last checkpoint",
+            "hi": "अपने आख़िरी चेकपॉइंट पर",
+            "mr": "तुमच्या शेवटच्या चेकपॉइंटवर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nowhere — the level ends",
+            "hi": "कहीं नहीं — स्तर ख़त्म हो जाता है",
+            "mr": "कुठेही नाही — स्तर संपतो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Wherever you were caught",
+            "hi": "जहाँ पकड़े गए वहीं",
+            "mr": "जिथे पकडले गेलात तिथेच"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Right — that long walk back is exactly what makes Explorer tense.",
+          "hi": "सही — वही लंबा रास्ता वापस चलना खोजी मोड को तनावपूर्ण बनाता है।",
+          "mr": "बरोबर — तोच लांब परतीचा प्रवास शोधक मोड तणावपूर्ण बनवतो."
+        },
+        "wrong": {
+          "en": "Explorer has no checkpoint pads at all, so a catch sends you back to where the level began.",
+          "hi": "खोजी मोड में चेकपॉइंट पैड होते ही नहीं, इसलिए पकड़े जाने पर आप वहीं लौटते हैं जहाँ से स्तर शुरू हुआ था।",
+          "mr": "शोधक मोडमध्ये चेकपॉइंट पॅड नसतातच, त्यामुळे पकडले गेल्यावर तुम्ही स्तर जिथे सुरू झाला तिथे परत जाता."
+        }
+      },
+      "imageId": null,
+      "hotspots": null,
+      "modes": [
+        "explorer"
+      ]
     },
     {
       "id": "q_tut_005",
@@ -277,7 +415,8 @@
         }
       },
       "imageId": null,
-      "hotspots": null
+      "hotspots": null,
+      "modes": null
     }
   ]
 }
